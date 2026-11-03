@@ -1,4 +1,6 @@
 (() => {
+ // OAuth callbacks for Android belong to the APK, not a browser session.
+ if(new URLSearchParams(location.search).get('returnToApp')==='1'&&!window.AirsoftNativeVoice)return;
  let client,checking=false,overlay;
  async function check(){
   if(checking)return;checking=true;

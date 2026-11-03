@@ -136,18 +136,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         handleIntent(intent)
+        if (pendingAuthUrl != null) recreate()
     }
 
     private fun handleIntent(intent: Intent?) {
         val data = intent?.data
-        if (data != null) {
-            val urlStr = data.toString()
-            pendingAuthUrl = if (urlStr.startsWith("airsoftops://auth-callback")) {
-                urlStr.replace("airsoftops://auth-callback", "https://warm-hummingbird-8988f6.netlify.app/")
-            } else {
-                urlStr
-            }
+        if (data != null && data.scheme == "airsoftops" && data.host == "auth-callback") {
+            pendingAuthUrl = data.buildUpon().scheme("https")
+                .authority("warm-hummingbird-8988f6.netlify.app").path("/index.html")
+                .build().toString()
+        } else if (data != null && data.scheme == "https" &&
+            data.host == "warm-hummingbird-8988f6.netlify.app") {
+            pendingAuthUrl = data.toString()
         }
     }
 }

@@ -105,15 +105,17 @@ const AirsoftPortal = (() => {
     target.dataset.tone = tone;
   }
 
-  function getRedirectUrl(flow) {
+  function getRedirectUrl(flow, returnToApp = false) {
     if (typeof window !== 'undefined' && window.location.protocol === 'file:' && flow !== 'recovery') {
       return 'airsoftops://auth-callback';
     }
     const url = new URL(window.location.protocol === 'file:' || window.location.hostname === 'airsoft.local'
       ? (config.webRedirectUrl || 'https://warm-hummingbird-8988f6.netlify.app/') : window.location.href);
     url.hash = '';
+    url.searchParams.delete('returnToApp');
     for (const key of ['code', 'error', 'error_code', 'error_description']) url.searchParams.delete(key);
     url.searchParams.set('flow', flow || (destination === 'registration' ? 'registration' : 'dashboard'));
+    if (returnToApp && window.AirsoftNativeVoice) url.searchParams.set('returnToApp', '1');
     if (destination === 'registration') {
       const code = new URLSearchParams(window.location.search).get('registration') || document.getElementById('preRegistrationForm')?.elements.code.value;
       if (code && /^[A-Za-z0-9]{6}$/.test(code)) url.searchParams.set('registration', code.toUpperCase());
@@ -198,7 +200,7 @@ const AirsoftPortal = (() => {
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: getRedirectUrl()
+          redirectTo: getRedirectUrl(undefined, true)
         }
       });
       if (error) throw error;
@@ -806,6 +808,34 @@ const AirsoftPortal = (() => {
   };
 })();
 
+function returnGoogleLoginToApp() {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('returnToApp') !== '1' || window.AirsoftNativeVoice) return false;
+  const hash = new URLSearchParams(url.hash.slice(1));
+  if (!url.searchParams.has('code') && !hash.has('access_token') &&
+      !url.searchParams.has('error') && !hash.has('error')) return false;
+  url.searchParams.delete('returnToApp');
+  url.searchParams.set('android', '1');
+  const target = 'airsoftops://auth-callback' + url.search + url.hash;
+  const main = document.querySelector('main');
+  main.replaceChildren();
+  const box = document.createElement('section');
+  box.className = 'portalBox';
+  const title = document.createElement('h2');
+  title.textContent = 'Volte ao Montanha Bomb System';
+  const text = document.createElement('p');
+  text.textContent = 'Para concluir o acesso, abra o aplicativo. Se ele não abrir automaticamente, toque abaixo.';
+  const link = document.createElement('a');
+  link.className = 'btnPrimary';
+  link.textContent = 'Voltar ao app';
+  link.href = target;
+  box.append(title, text, link);
+  main.append(box);
+  // The browser must not establish a separate session with the APK's callback.
+  window.location.replace(target);
+  return true;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  AirsoftPortal.initAuth();
+  if (!returnGoogleLoginToApp()) AirsoftPortal.initAuth();
 });

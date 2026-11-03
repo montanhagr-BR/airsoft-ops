@@ -47,6 +47,25 @@ function fixture(user = { id: 'owner', email: 'owner@example.com' }) {
     assert.ok(html.includes(`src="${script}`));
   }
   const f = fixture();
+  const googleAndroid = fixture(null);
+  googleAndroid.context.window.AirsoftNativeVoice = {};
+  googleAndroid.context.window.location.href = 'https://warm-hummingbird-8988f6.netlify.app/index.html?android=1';
+  let googleOptions;
+  googleAndroid.client.auth.signInWithOAuth = async options => { googleOptions = options; return {}; };
+  await googleAndroid.api.loginWithGoogle();
+  const googleRedirect = new URL(googleOptions.options.redirectTo);
+  assert.equal(googleRedirect.searchParams.get('returnToApp'), '1', 'Native Google login requests a return to the APK');
+  assert.equal(googleRedirect.searchParams.get('flow'), 'dashboard');
+  let returnedUrl;
+  const relay = fixture(null);
+  relay.context.window.location.href = googleRedirect.href + '#access_token=test-token&refresh_token=test-refresh';
+  relay.context.window.location.replace = url => { returnedUrl = url; };
+  relay.context.document.querySelector = () => ({ replaceChildren() {}, append() {} });
+  assert.equal(vm.runInContext('returnGoogleLoginToApp()', relay.context), true);
+  assert.equal(new URL(returnedUrl).protocol, 'airsoftops:');
+  assert.equal(new URL(returnedUrl).hostname, 'auth-callback');
+  assert.equal(new URL(returnedUrl).hash, '#access_token=test-token&refresh_token=test-refresh');
+  assert.equal(new URL(returnedUrl).searchParams.has('returnToApp'), false);
   const startupAndroid = fixture();
   startupAndroid.context.window.location.search = '?android=1';
   await startupAndroid.api.initAuth();
