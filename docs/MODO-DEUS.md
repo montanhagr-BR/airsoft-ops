@@ -6,8 +6,8 @@ Em **Controle total**, escolha o que deseja gerenciar. A busca percorre os regis
 
 - **Ver dados** mostra o conteúdo gravado e permite baixar o registro.
 - **Editar** permite corrigir os campos do registro. Nos jogos, é possível mudar nome, forças, tempo restante, situação e configurações. O estado completo também está disponível para ajustes avançados.
-- **Encerrar jogo** finaliza a partida e fecha as inscrições, sem apagar o histórico. Para arquivar, altere a situação do jogo ou use “Encerrar e arquivar” na lista de jogos recentes.
-- **Apagar** exige digitar APAGAR. Ao apagar um jogo, também são removidos seus participantes, inscrições, bombas e eventos. Para apagar uma conta, digite o e-mail dela; seus jogos e demais registros vinculados também são removidos.
+- **Encerrar jogo** finaliza e arquiva a partida, fecha as inscrições e desconecta os aparelhos, sem apagar o histórico. O comando funciona mesmo quando o jogo está recebendo atualizações. Para finalizar mantendo a tela de resultados, use Editar e altere a situação para finished.
+- **Apagar** exige digitar APAGAR. Encerre jogos em andamento antes de apagá-los. Ao apagar um jogo, também são removidos seus participantes, inscrições, bombas e eventos. Para apagar uma conta, digite o e-mail dela; seus jogos e demais registros vinculados também são removidos.
 - **Mensalidades e validade** permite ajustar até quando uma conta terá acesso. **Períodos de teste** permite ajustar a validade do teste sem recriar seu início.
 - **Pagamentos registrados** permite corrigir ou excluir um recebimento. Isso não altera a validade da assinatura automaticamente; ajuste-a separadamente.
 

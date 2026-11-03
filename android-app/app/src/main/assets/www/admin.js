@@ -48,7 +48,7 @@
        button(actions,'Ver dados',()=>openRecord(resource,record,data.spec,false));
        if(resource==='users'||data.spec.fields.length)button(actions,'Editar',()=>openRecord(resource,record,data.spec,true));
        if(resource==='game_sessions'&&!['finished','archived'].includes(record.status))button(actions,'Encerrar jogo',()=>finishGame(record),true);
-       if((!data.spec.read_only&&!['app_trials','app_subscriptions'].includes(resource))||resource==='users')button(actions,'Apagar',()=>{openRecord(resource,record,data.spec,false);$('deletePanel').hidden=false;$('deleteConfirmation').focus();},true);
+       if(((!data.spec.read_only&&!['app_trials','app_subscriptions'].includes(resource))||resource==='users')&&!(resource==='game_sessions'&&record.status==='running'))button(actions,'Apagar',()=>{openRecord(resource,record,data.spec,false);$('deletePanel').hidden=false;$('deleteConfirmation').focus();},true);
        card.append(actions);$('records').append(card);
      }
      $('dataStatus').textContent=data.total+' registro(s) encontrado(s).';
@@ -92,9 +92,9 @@
    finally{mutating=false;buttons.forEach(b=>b.disabled=false);}
  }
  async function finishGame(record){
-   if(mutating||!confirm('Encerrar o jogo '+(record.state?.operationName||record.join_code)+' agora?'))return;
+   if(mutating||!confirm('Encerrar e arquivar o jogo '+(record.state?.operationName||record.join_code)+' agora? Todos os aparelhos sairão da sala. O histórico será preservado.'))return;
    editor={resource:'game_sessions',record,spec:{keys:['id']}};
-   await change(()=>rpc('admin_data_write',{resource:'game_sessions',record_key:{id:record.id},patch:{status:'finished'},expected_record:record}));
+   await change(()=>rpc('admin_archive_game',{target_game:record.id}));
  }
  $('recordForm').onsubmit=e=>{
    e.preventDefault();if(!editor||mutating)return;

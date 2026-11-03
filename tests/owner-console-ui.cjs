@@ -20,6 +20,7 @@ rpc:async(name,args)=>{
   else window.game={...window.game,...args.patch,state_version:window.game.state_version+1};
   return {data:window.game||{}};
  }
+ if(name==='admin_archive_game'){window.mutations.push(args);window.game={...window.game,status:'archived',state:{...window.game.state,running:false,finished:true}};return {data:null};}
  if(name==='admin_user_action'){window.mutations.push(args);return {data:null};}
  return {error:{message:'RPC inesperada'}};
 }})};
@@ -42,7 +43,7 @@ rpc:async(name,args)=>{
  await page.locator('#records').getByRole('heading',{name:'Nome corrigido'}).waitFor();
  const edited=await page.evaluate(()=>window.mutations[0]);assert.equal(edited.record_key.id,'game-other-owner');assert.equal(edited.patch.state.operationName,'Nome corrigido');assert.equal(edited.expected_record.state_version,2);
  await page.getByRole('button',{name:'Encerrar jogo',exact:true}).click();
- await page.waitForFunction(()=>window.mutations.length===2);assert.equal(await page.evaluate(()=>window.mutations[1].patch.status),'finished');
+ await page.waitForFunction(()=>window.mutations.length===2);assert.equal(await page.evaluate(()=>window.mutations[1].target_game),'game-other-owner');
  await page.locator('#records').getByRole('button',{name:'Apagar',exact:true}).click();
  await page.locator('#deleteConfirmation').fill('errado');await page.getByRole('button',{name:'Apagar definitivamente',exact:true}).click();
  assert.equal(await page.evaluate(()=>window.mutations.length),2);
