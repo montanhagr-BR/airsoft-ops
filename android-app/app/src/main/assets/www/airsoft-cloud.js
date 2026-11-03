@@ -356,6 +356,13 @@ const AirsoftCloud = (() => {
     await publishControllerState(proposed).catch(error => setStatus(error.message, 'error'));
   }
   async function consumeSession(payload) {
+    if (payload.eventType === 'DELETE') {
+      if (connection && payload.old?.id === connection.sessionId) {
+        alert('Este jogo foi apagado pela administração.');
+        await leaveRoom();
+      }
+      return;
+    }
     if (!payload.new) return;
     if (payload.new.status === 'archived') {
       alert('A sala foi fechada pelo Controlador.');
@@ -404,6 +411,7 @@ const AirsoftCloud = (() => {
     if (channel) await client.removeChannel(channel);
     channel = client.channel('airsoft-' + connection.sessionId)
       .on('postgres_changes', { event:'UPDATE', schema:'public', table:'game_sessions', filter:'id=eq.' + connection.sessionId }, consumeSession)
+      .on('postgres_changes', { event:'DELETE', schema:'public', table:'game_sessions' }, consumeSession)
       .on('postgres_changes', { event:'INSERT', schema:'public', table:'game_events', filter:'session_id=eq.' + connection.sessionId }, consumeEvent)
       .subscribe(status => {
         if (status === 'SUBSCRIBED') setStatus('Realtime conectado', 'ok');

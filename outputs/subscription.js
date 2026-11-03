@@ -11,6 +11,7 @@
    if(!session||session.user.is_anonymous){overlay?.remove();overlay=null;return;}
    const result=await client.rpc('my_app_access');if(result.error)throw result.error;
    const access=result.data;if(!access||typeof access.allowed!=='boolean')return;
+   const adminLink=document.getElementById('adminAccess');if(adminLink)adminLink.hidden=!access.admin;
    if(access.allowed){overlay?.remove();overlay=null;return;}
    if(overlay)return;
    overlay=document.createElement('section');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');

@@ -1,1 +1,41 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração · Montanha Bomb System</title><link rel="stylesheet" href="portal.css?v=20261007-admin"><script src="supabase-config.js"></script><script src="supabase.js"></script><script src="admin.js?v=20261007-admin" defer></script></head><body><header class="portalHeader"><b>MONTANHA BOMB SYSTEM · ADMINISTRAÇÃO</b></header><main class="portalMain"><a href="index.html?flow=dashboard">Voltar ao painel</a><p id="status" role="status">Verificando seu acesso…</p><section id="panel" hidden><h1>Administração geral</h1><p>Mensalidades e pagamentos registrados manualmente. Nenhuma cobrança é realizada por esta tela.</p><div id="metrics" class="roleActionGrid"></div><h2>Usuários e mensalidades</h2><form id="searchForm"><input class="portalInput" id="search" placeholder="Buscar nome ou e-mail"><button class="btnSecondary">Buscar</button></form><div id="users"></div><div class="roleActionGrid"><button id="prev" class="btnSecondary">Anterior</button><button id="next" class="btnSecondary">Próxima página</button></div><section id="paymentPanel" hidden class="opCard"><h2>Registrar pagamento</h2><p id="paymentUser"></p><form id="paymentForm"><label>Valor recebido (R$)<input class="portalInput" id="amount" type="number" min="0.01" step="0.01" required></label><label>Pago até<input class="portalInput" id="validUntil" type="date" required></label><label>Observação<input class="portalInput" id="note" maxlength="500"></label><button class="btnPrimary">Salvar pagamento recebido</button><button class="btnSecondary" id="cancelPayment" type="button">Cancelar</button></form></section><h2>Jogos recentes</h2><div id="games"></div><h2>Pagamentos recentes</h2><div id="payments"></div><h2>Histórico administrativo</h2><div id="audit"></div></section></main></body></html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modo Deus · Montanha Bomb System</title>
+<link rel="stylesheet" href="portal.css?v=20261103-owner"><link rel="stylesheet" href="admin.css?v=20261103-owner">
+<script src="supabase-config.js"></script><script src="supabase.js"></script><script src="admin.js?v=20261103-owner" defer></script>
+</head><body><header class="portalHeader"><b>MONTANHA BOMB SYSTEM · MODO DEUS</b></header>
+<main class="portalMain"><a href="index.html?flow=dashboard">Voltar ao painel</a>
+<p id="status" role="status">Verificando seu acesso…</p>
+<section id="panel" hidden><h1>Seu centro de comando</h1>
+<p>Gerencie contas, jogos e dados de toda a plataforma. As alterações ficam registradas no histórico administrativo.</p>
+<div id="metrics" class="roleActionGrid"></div>
+<section class="opCard" aria-labelledby="dataTitle"><h2 id="dataTitle">Controle total</h2>
+<form id="dataSearchForm" class="adminToolbar">
+<label>O que deseja gerenciar?<select id="resource" class="portalInput">
+<option value="game_sessions">Todos os jogos</option><option value="users">Contas de usuários</option>
+<option value="game_registrations">Inscrições e forças</option><option value="game_members">Participantes conectados</option>
+<option value="game_bomb_devices">Bombas e dispositivos</option><option value="game_events">Eventos dos jogos</option>
+<option value="game_organizers">Equipe de organizadores</option><option value="app_subscriptions">Mensalidades e validade</option>
+<option value="app_trials">Períodos de teste</option><option value="app_payments">Pagamentos registrados</option>
+<option value="admin_audit">Histórico administrativo</option><option value="platform_admins">Administradores</option></select></label>
+<label>Buscar em todos os registros<input id="dataSearch" class="portalInput" maxlength="120" placeholder="Nome, e-mail, código ou identificador"></label>
+<button class="btnPrimary">Atualizar lista</button></form>
+<p id="dataStatus" role="status"></p><div id="records" class="adminRecords"></div>
+<div class="adminActions"><button id="dataPrev" class="btnSecondary">Anterior</button><span id="dataPage"></span><button id="dataNext" class="btnSecondary">Próxima</button></div>
+</section>
+<section id="recordPanel" class="opCard" hidden aria-labelledby="recordTitle"><h2 id="recordTitle">Dados do registro</h2>
+<p id="recordHint"></p><p id="recordStatus" role="status"></p>
+<form id="recordForm"><div id="recordFields" class="adminFields"></div><div class="adminActions"><button id="saveRecord" class="btnPrimary">Salvar alterações</button><button id="closeRecord" type="button" class="btnSecondary">Fechar</button></div></form>
+<details><summary>Ver todos os dados gravados</summary><pre id="recordJson"></pre><button id="exportRecord" class="btnSecondary" type="button">Baixar dados deste registro</button></details>
+<section id="deletePanel" hidden><h3>Apagar definitivamente</h3><p id="deleteWarning"></p>
+<label id="deleteLabel" for="deleteConfirmation">Confirmação</label><input id="deleteConfirmation" class="portalInput" autocomplete="off">
+<button id="confirmDelete" class="btnDanger" type="button">Apagar definitivamente</button></section></section>
+<details open><summary>Usuários e recebimentos</summary><h2>Usuários e mensalidades</h2>
+<form id="searchForm"><label>Nome ou e-mail<input class="portalInput" id="search" placeholder="Buscar nome ou e-mail"></label><button class="btnSecondary">Buscar</button></form>
+<div id="users"></div><div class="adminActions"><button id="prev" class="btnSecondary">Anterior</button><button id="next" class="btnSecondary">Próxima página</button></div>
+<section id="paymentPanel" hidden class="opCard"><h2>Registrar pagamento</h2><p id="paymentUser"></p>
+<form id="paymentForm"><label>Valor recebido (R$)<input class="portalInput" id="amount" type="number" min="0.01" step="0.01" required></label>
+<label>Pago até<input class="portalInput" id="validUntil" type="date" required></label><label>Observação<input class="portalInput" id="note" maxlength="500"></label>
+<button class="btnPrimary">Salvar pagamento recebido</button><button class="btnSecondary" id="cancelPayment" type="button">Cancelar</button></form></section>
+<h2>Jogos recentes</h2><div id="games"></div><h2>Pagamentos recentes</h2><div id="payments"></div><h2>Histórico administrativo</h2><div id="audit"></div>
+<p>O registro de recebimentos é manual; esta tela não realiza cobranças.</p></details></section></main></body></html>

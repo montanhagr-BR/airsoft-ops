@@ -1,0 +1,14 @@
+.adminToolbar,.adminFields { display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0;align-items:end; }
+.adminToolbar label,.adminFields label { display:grid;gap:8px;min-width:0; }
+.adminActions { display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0; }
+.adminActions button { width:auto;min-height:44px; }
+.adminRecords .opCard { margin:16px 0;overflow-wrap:anywhere; }
+#recordPanel { border:1px solid var(--portal-orange);scroll-margin-top:16px; }
+#recordPanel pre { white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#080a0b;padding:16px;font-size:13px; }
+#recordPanel textarea { width:100%;min-height:150px;background:#100e0a;color:var(--portal-ink);border:1px solid var(--portal-border);padding:12px;box-sizing:border-box; }
+#recordPanel details { margin-top:20px; }
+#deletePanel { border-top:1px solid #b54a36;margin-top:24px;padding-top:16px; }
+#deletePanel input { margin:12px 0; }
+#dataStatus,#recordStatus { overflow-wrap:anywhere; }
+#panel > details { margin:24px 0; }
+@media(max-width:600px) { .adminToolbar,.adminFields { grid-template-columns:1fr; } .adminActions button { flex:1; } }
