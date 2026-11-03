@@ -12,8 +12,10 @@
   <script src="portal.js?v=20261103-google-return" defer></script>
   <script src="pre-registration.js?v=20261008-fluxo" defer></script>
   <script src="subscription.js?v=20261103-google-return" defer></script>
+  <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
+  <script src="app-layout.js?v=20261103-intuitive" defer></script>
 </head>
-<body>
+<body class="portalPage">
 
   <!-- HEADER -->
   <header class="portalHeader">
@@ -55,7 +57,7 @@
     <section class="portalBox authContainer" id="authSection" hidden>
       <button class="btnSecondary" type="button" onclick="AirsoftPortal.home()">Voltar ao início</button>
       <h2>Acesse sua conta</h2>
-      <p>Acesse com sua conta para gerenciar suas partidas e salas.</p>
+      <p>Entre para jogar, reservar sua vaga ou organizar um evento.</p>
 
       <!-- Google OAuth Sign In -->
       <button class="btnGoogle" onclick="AirsoftPortal.loginWithGoogle()" type="button">
@@ -72,9 +74,9 @@
 
       <div class="authNav">
         <button class="active" id="tabLoginBtn" onclick="AirsoftPortal.switchAuthTab('login')" type="button">Entrar</button>
-        <button id="tabSignupBtn" onclick="AirsoftPortal.switchAuthTab('signup')" type="button">Cadastrar</button>
-        <button id="tabResetBtn" onclick="AirsoftPortal.switchAuthTab('reset')" type="button">Recuperar</button>
-        <button id="tabConfirmBtn" onclick="AirsoftPortal.switchAuthTab('confirm')" type="button">Confirmar e-mail</button>
+        <button id="tabSignupBtn" onclick="AirsoftPortal.switchAuthTab('signup')" type="button">Criar conta</button>
+        <button id="tabResetBtn" onclick="AirsoftPortal.switchAuthTab('reset')" type="button">Esqueci minha senha</button>
+        <button id="tabConfirmBtn" onclick="AirsoftPortal.switchAuthTab('confirm')" type="button">Reenviar confirmação</button>
       </div>
 
       <!-- Form: Login -->
@@ -159,8 +161,13 @@
     <!-- TELA 2: DASHBOARD (EXIBIDA APÓS O LOGIN) -->
     <section class="portalBox" id="dashboardSection" hidden>
       <a id="adminAccess" class="btnPrimary" href="admin.html" hidden>Modo Deus · Administração geral</a>
-      <h1>Painel de operações</h1>
-      <details class="opCard">
+      <h1>O que você quer fazer?</h1>
+      <p>Escolha uma opção para ver os próximos passos.</p>
+      <nav class="taskTabs" aria-label="O que deseja fazer">
+        <button class="active" type="button" data-portal-task="play" aria-controls="playArea" aria-pressed="true">Quero jogar</button>
+        <button type="button" data-portal-task="organize" aria-controls="organizeArea" aria-pressed="false">Quero organizar</button>
+      </nav>
+      <details class="opCard" id="devicePreferences">
         <summary>Sons e voz do aparelho</summary>
         <p id="soundStatus" role="status">Toque em um teste para conferir o som. Ajuste o volume de mídia do aparelho.</p>
         <div class="roleActionGrid">
@@ -177,8 +184,9 @@
         </div>
       </details>
       <p id="sessionsStatus" role="status"></p>
+      <section id="organizeArea" class="dashboardTask" hidden aria-label="Organizar eventos">
       <div class="opCard enrollmentStart">
-        <h2>1 · Abrir inscrições antecipadas</h2>
+        <h2>Criar um evento</h2>
         <p>Crie o evento e compartilhe o link. Modo de jogo, campo e cronômetros serão configurados depois.</p>
         <form id="createEnrollmentForm" onsubmit="event.preventDefault(); AirsoftPortal.createGameSession(document.getElementById('newGameName').value);">
           <label for="newGameName">Nome do evento</label><input id="newGameName" class="portalInput" required minlength="3" maxlength="60" placeholder="Ex.: Operação Fronteira">
@@ -194,20 +202,33 @@
           </div>
         </div>
       </div>
-      <h2>Participar de um evento</h2>
+      <div class="opCard">
+        <h2>Ajudo a organizar outro evento</h2>
+        <p>Use o código recebido do organizador principal.</p>
+        <label for="organizerRoomCode">Código do evento</label>
+        <input id="organizerRoomCode" class="portalInput" maxlength="6" placeholder="A1B2C3" autocapitalize="characters">
+        <button class="btnSecondary" type="button" onclick="PreRegistration.openByCode(document.getElementById('organizerRoomCode').value)">Gerenciar inscrições pelo código</button>
+      </div>
+      </section>
+      <section id="playArea" class="dashboardTask" aria-label="Jogar ou reservar vaga">
+      <h2>Entrar em um jogo</h2>
       <div class="opCard">
         <label for="joinRoomCode">Código da sala</label>
         <input id="joinRoomCode" class="portalInput" aria-label="Código da sala" maxlength="6" placeholder="A1B2C3">
-        <div class="roleActionGrid">
-          <button class="btnPrimary" type="button" onclick="AirsoftPortal.joinGameSession(document.getElementById('joinRoomCode').value, 'player')">Jogador</button>
-          <button class="btnSecondary" type="button" onclick="AirsoftPortal.joinGameSession(document.getElementById('joinRoomCode').value, 'artifact')">Bomba</button>
-          <button class="btnSecondary" type="button" onclick="AirsoftPortal.joinGameSession(document.getElementById('joinRoomCode').value, 'controller')">Controle</button>
+        <p class="muted">Peça este código ao organizador. Escolha abaixo como este aparelho será usado.</p>
+        <div class="roleActionGrid playerEntry">
+          <button class="btnPrimary" type="button" onclick="AirsoftPortal.joinGameSession(document.getElementById('joinRoomCode').value, 'player')">Entrar como jogador</button>
         </div>
+        <details class="otherDeviceRoles"><summary>Usar este aparelho como bomba ou controle</summary><div class="roleActionGrid">
+          <button class="btnSecondary" type="button" onclick="AirsoftPortal.joinGameSession(document.getElementById('joinRoomCode').value, 'artifact')">Usar como bomba</button>
+          <button class="btnSecondary" type="button" onclick="AirsoftPortal.joinGameSession(document.getElementById('joinRoomCode').value, 'controller')">Abrir o Controle</button>
+        </div></details>
         <button class="btnSecondary" type="button" onclick="AirsoftPortal.newRegistration()">Inscrição antecipada</button>
-        <h2>Jogos com inscrição aberta</h2><div id="openRegistrationEvents"></div>
-        <button class="btnSecondary" type="button" onclick="PreRegistration.openByCode(document.getElementById('joinRoomCode').value)">Organizar inscrições deste jogo</button>
-        <h2>Minhas inscrições</h2><div id="myWaitlistEvents"></div>
+        <p class="muted">O jogo ainda não começou? Toque em Inscrição antecipada para reservar sua vaga.</p>
       </div>
+      <div class="opCard"><h2>Jogos com inscrição aberta</h2><div id="openRegistrationEvents"></div></div>
+      <div class="opCard"><h2>Minhas inscrições</h2><div id="myWaitlistEvents"></div></div>
+      </section>
     </section>
     <section id="preRegistrationSection" class="portalBox" hidden>
       <button type="button" class="btnSecondary" onclick="AirsoftPortal.menu()">Voltar ao painel</button>

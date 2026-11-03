@@ -207,22 +207,25 @@
   <link rel="stylesheet" href="airsoft-theme.css?v=20260928-map-symbols-1">
   <link rel="stylesheet" href="airsoft-brand.css?v=20260930-1">
   <script src="subscription.js?v=20261007-trial" defer></script>
+  <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
+  <script src="app-layout.js?v=20261103-intuitive" defer></script>
 </head>
 <body>
 <main>
   <div class="controlTitle">
     <div>
-      <h1>Controle do Controlador</h1>
-      <p>Console operacional para configurar, iniciar e acompanhar os modos de jogo.</p>
+      <h1>Controle do jogo</h1>
+      <p>Prepare os jogadores, configure a partida e acompanhe o jogo ao vivo.</p>
     </div>
     <span class="opsStatus">Controlador online</span>
   </div>
   <nav class="controlTabs" aria-label="Áreas do controle">
-    <button class="active" data-control-tab="operation">Operação</button>
-    <button data-control-tab="config">Configuração</button>
-    <button data-control-tab="teams">Pré-cadastro / Equipes</button>
+    <button data-control-tab="teams">1. Jogadores</button>
+    <button data-control-tab="config">2. Configuração</button>
+    <button class="active" data-control-tab="operation">3. Partida</button>
     <button data-control-tab="map">Mapa</button>
   </nav>
+  <p class="appHint" id="controlStepHint" aria-live="polite">Acompanhe os tempos e use Iniciar jogo quando tudo estiver pronto.</p>
   <div class="grid">
     <section class="panel">
       <div class="statusDeck">
@@ -721,6 +724,8 @@
   }
   function showControlTab(name) {
     document.querySelectorAll('[data-control-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.controlTab === name));
+    document.querySelectorAll('[data-control-tab]').forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.controlTab === name)));
+    document.getElementById('controlStepHint').textContent={teams:'1. Confira os jogadores, organize os times e aprove os aparelhos de bomba.',config:'2. Escolha o modo de jogo e ajuste o tempo e as regras da partida.',operation:'3. Confira os tempos e toque em Iniciar jogo quando todos estiverem prontos.',map:'Veja a posição dos jogadores e configure a área da partida.'}[name]||'';
     const primary = document.querySelector('.grid > section.panel');
     document.querySelector('.grid').classList.toggle('singleView', name !== 'operation');
     const registration = playerRoster.closest('.section');

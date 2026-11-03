@@ -65,6 +65,7 @@ if (require.main === module) (async()=>{
   await page.evaluate(()=>window.__reviewLogin());await page.evaluate(()=>AirsoftPortal.access());await capture(page,`web-${width}-painel`);
   await page.getByRole('button',{name:'Inscrição antecipada',exact:true}).click();await capture(page,`web-${width}-inscricao`);
   await page.getByRole('button',{name:'Voltar ao painel',exact:true}).click();
+  await page.locator('[data-portal-task="organize"]').click();
   await page.getByRole('button',{name:'Inscrições e reservas',exact:true}).click();await page.locator('#forceSummary').waitFor();await capture(page,`web-${width}-organizador`);
   const stagedPlayer=page.locator('.registrationRow').filter({hasText:'Jogador teste A'});
   const force2Name=await page.locator('#registrationForce2Name').inputValue();

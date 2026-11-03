@@ -141,11 +141,13 @@
   </style>
   <link rel="stylesheet" href="airsoft-brand.css?v=20260930-1">
   <script src="subscription.js?v=20261007-trial" defer></script>
+  <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
+  <script src="app-layout.js?v=20261103-intuitive" defer></script>
 </head>
 <body class="playerPage">
 <section class="phone">
   <header>
-    <div><h1>Jogador</h1><p class="muted">Celular operacional</p></div>
+    <div><h1>Meu jogo</h1><p class="muted">Sua missão, seu time e suas ações</p></div>
     <div>
       <span class="badge" id="roleBadge">Sem time</span>
       <select id="role" hidden><option value="ct">CT</option><option value="terrorist">Terrorista</option></select>
@@ -153,15 +155,15 @@
   </header>
   <div class="setup" id="setup">
     <h2>Inscrição do jogador</h2>
-    <p class="muted">A inscrição antecipada e a inscrição do jogo usam a mesma ficha. Seu cadastro e sua força acompanham você até o início da partida.</p>
+    <p class="muted">Preencha sua inscrição e aguarde a aprovação do organizador. Se você já reservou sua vaga, seus dados serão usados aqui.</p>
     <div class="registrationState"><strong id="registrationStateTitle">Cadastro não enviado</strong><p class="muted" id="registrationStatus">Abra a ficha única para reservar sua vaga ou consultar sua inscrição.</p></div>
     <div class="registrationActions"><button class="primary" id="requestRegistration">Enviar cadastro</button></div>
     <p class="muted">A ficha fica vinculada à inscrição desta operação. Sua equipe será definida pelo Controlador.</p>
   </div>
   <nav class="tabs">
     <button class="active" data-tab="objectives">Objetivos</button>
-    <button data-tab="terminal">Terminal</button>
-    <button data-tab="locator">Localizador</button>
+    <button data-tab="terminal">Ações</button>
+    <button data-tab="locator">Localizar</button>
     <button data-tab="squad">Equipe</button>
   </nav>
   <main>
@@ -299,6 +301,7 @@
   popupLayer.addEventListener('click', e => { if (e.target === popupLayer) hidePopup(); });
   document.querySelectorAll('[data-tab]').forEach(btn => btn.onclick = () => {
     document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed',String(b===btn)));
     document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(btn.dataset.tab).classList.add('active');

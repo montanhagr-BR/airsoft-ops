@@ -12,3 +12,49 @@
 #dataStatus,#recordStatus { overflow-wrap:anywhere; }
 #panel > details { margin:24px 0; }
 @media(max-width:600px) { .adminToolbar,.adminFields { grid-template-columns:1fr; } .adminActions button { flex:1; } }
+.adminPage { background:#0c0d09;background-image:none; }
+.adminPage #panel { display:grid;gap:24px; }
+.adminPage #panel > h1,.adminPage #panel > p { margin:0; }
+.adminPage #metrics { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+.adminPage #metrics .opCard { margin:0;padding:18px; }
+.adminPage #metrics p { margin:0;font-size:15px; }
+.adminNavigation { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px; }
+.adminNavigation button { display:grid;gap:5px;text-align:left;padding:18px;background:#171711;border:1px solid #4a4434;color:#e9dfc9; }
+.adminNavigation strong { font-size:19px; }
+.adminNavigation span { font-size:13px;font-weight:400;color:#c3b8a1; }
+.adminNavigation button.active { border-color:#ef6817;background:#302012;box-shadow:inset 0 3px #ef6817; }
+.adminPage #workArea > h2 { font-size:24px;margin:0; }
+.adminPage #areaHelp { color:#c4baa3;margin:8px 0 20px; }
+.adminToolbar { grid-template-columns:minmax(160px,.8fr) minmax(180px,1.2fr) auto;border-bottom:1px solid #443e31;padding-bottom:20px; }
+.adminPage #records { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start; }
+.adminPage #records .opCard { margin:0;padding:20px; }
+.adminPage #records h3 { font-size:20px;margin:0 0 10px;line-height:1.35; }
+.adminPage #records p { margin:6px 0;color:#c4baa3;font-size:14px; }
+.adminPage #records .adminActions { gap:8px; }
+.adminPage #records button { font-size:14px;padding:10px 14px; }
+.adminPage #records details { border-top:1px solid #494232;margin-top:12px;padding-top:6px; }
+.adminPage #records details button { width:100%;margin-top:8px; }
+.adminPage #recordPanel { margin-top:20px;border:0;padding:0;background:transparent; }
+.adminPage #recordTitle { margin:0;font-size:24px;line-height:1.35; }
+.adminPage #backToList { margin:16px 0;width:auto; }
+.adminPage #recordFields > details { grid-column:1/-1;border-top:1px solid #494232;padding-top:12px; }
+.adminPage #recordFields > details > div { display:grid;gap:18px; }
+.adminPage #recordFields input[type=checkbox] { width:24px;height:24px;min-height:24px; }
+.recordSummary { display:grid;gap:12px;margin:16px 0 24px; }
+.recordSummary > div { border-bottom:1px solid #39382e;padding-bottom:10px; }
+.recordSummary dt { font-size:13px;color:#b5aa92; }
+.recordSummary dd { margin:4px 0 0;font-size:16px;overflow-wrap:anywhere; }
+.adminFeedback { padding:14px 18px;background:#172719;border:1px solid #516847;border-radius:10px;color:#d4ecc4; }
+.adminPage #paymentDirectory { border:1px solid #494232;border-radius:12px;padding:16px 20px;margin:0; }
+.adminPage #paymentDirectory summary { font-size:18px;font-weight:700; }
+.adminPage #paymentDirectory form { display:grid;gap:14px;margin:18px 0; }
+.adminPage #paymentDirectory .opCard { margin:16px 0; }
+@media(max-width:760px) { .adminNavigation { grid-template-columns:1fr 1fr; } .adminToolbar { grid-template-columns:1fr; } .adminPage #records { grid-template-columns:1fr; } }
+@media(max-width:420px) { .adminPage #metrics { grid-template-columns:1fr;gap:8px; } .adminPage #metrics .opCard { padding:12px 16px; } .adminNavigation button { padding:14px 10px; } .adminNavigation strong { font-size:17px; } .adminNavigation span { font-size:12px; } }
+.adminPage a { color:#efb275;text-underline-offset:4px; }
+.adminPage #metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.adminPage #metrics .metric { display:grid;gap:8px;align-content:start; }
+.metric strong { font-size:26px;line-height:1.25;overflow-wrap:anywhere; }
+.metric span { font-size:12px;line-height:1.5;color:#bdb49f; }
+.adminPage #recordFields > details { order:9; }
+@media(max-width:600px) { .adminPage #metrics .metric { padding:12px 10px;gap:6px; } .metric strong { font-size:18px; } .metric span { font-size:11px; } }

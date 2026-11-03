@@ -1,0 +1,121 @@
+/* Shared layout. Keep the existing identity and all operational controls. */
+:root { --app-surface:#15140f; --app-border:#494232; --app-muted:#c4baa3; }
+.portalPage { background:#0c0d09;background-image:none; }
+[hidden] { display:none!important; }
+.portalPage,.controlPage,.playerPage,.adminPage { line-height:1.5; }
+.portalPage button,.controlPage button,.playerPage button,.adminPage button,.cloudGate button { border-radius:8px;min-height:48px;line-height:1.35;text-transform:none!important;letter-spacing:0!important; }
+.portalPage input:not([type=checkbox]),.portalPage select,.adminPage input:not([type=checkbox]),.adminPage select { min-height:48px;border-radius:8px;font-size:16px; }
+.portalPage label,.adminPage label { line-height:1.5; }
+.portalPage p,.adminPage p { line-height:1.6; }
+.portalPage .portalMain,.adminPage .portalMain { max-width:1120px;padding:28px 20px;gap:24px;align-content:start; }
+.portalPage .portalBox,.adminPage .portalBox { border-radius:14px;padding:28px;gap:20px;box-shadow:none; }
+.portalPage .opCard,.adminPage .opCard { border:1px solid var(--app-border);border-radius:12px;padding:20px;background:#14120e;box-shadow:none; }
+.portalPage .opCard h2 { margin:0 0 10px;font-size:21px;text-transform:none; }
+.portalPage .portalBox h1,.adminPage h1 { font-family:Segoe UI,Arial,sans-serif;font-size:28px;letter-spacing:-.5px;text-transform:none;line-height:1.25; }
+.portalPage .portalBox p { color:var(--app-muted); }
+.portalPage .authContainer { max-width:560px; }
+.portalPage .authNav { display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0; }
+.portalPage .authNav button { font-size:15px; }
+.portalPage #tabResetBtn,.portalPage #tabConfirmBtn { border-color:transparent;background:transparent;font-weight:400;font-size:13px;color:#d6b98d; }
+.portalPage .formGroup { margin-bottom:16px; }
+.portalPage .formGroup label { display:block;margin-bottom:7px;font-size:15px; }
+.portalPage #formSignup button,.portalPage #signupConfirmation button { margin-top:12px; }
+.taskTabs { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px; }
+.taskTabs button { border:1px solid #65573f;background:#1b1912;color:#e8ddc8;font-size:17px;padding:16px;font-weight:700; }
+.taskTabs button.active { border-color:#ef6817;background:#ef6817;color:#1c1009; }
+.dashboardTask { display:grid;gap:20px;min-width:0; }
+.dashboardTask form { display:grid;gap:10px; }
+.dashboardTask .roleActionGrid { display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0; }
+.dashboardTask > .opCard > .btnSecondary { margin-top:12px; }
+.dashboardTask .playerEntry { grid-template-columns:1fr; }
+.dashboardTask > h2 { text-transform:none;font:700 22px/1.3 Segoe UI,Arial,sans-serif; }
+.otherDeviceRoles { border-top:1px solid #494232;padding-top:8px; }
+.otherDeviceRoles summary { font-size:13px;color:#c5b694; }
+.portalPage #controllerCard { width:100%;max-width:none!important;margin:0!important; }
+.portalPage #controllerCard > div { margin-top:0!important; }
+.portalPage .sessionCard { display:grid;grid-template-columns:minmax(0,1fr);padding:20px;gap:14px;border-radius:10px; }
+.portalPage .sessionCard > div:last-child { display:flex;flex-wrap:wrap;gap:8px!important; }
+.portalPage .sessionCard button { width:auto;flex:1 1 150px;font-size:14px;padding:10px; }
+.portalPage .sessionCard h3 { margin:0 0 6px; }
+.portalPage #adminAccess { display:block;border:1px solid #786238;background:#201b10;color:#ebd4a6;padding:14px 18px;text-decoration:none;border-radius:10px;font-size:15px; }
+.portalPage #devicePreferences { padding:16px; }
+.portalPage summary,.adminPage summary { cursor:pointer;min-height:44px;padding:8px 0;line-height:1.5; }
+.portalPage .registrationGroup { border-radius:10px;padding:18px; }
+.portalPage .registrationGroup label { font-size:15px; }
+.portalPage .registrationRow { gap:12px; }
+.portalPage .enrollmentFlow { margin-top:16px;font-size:13px;line-height:1.8; }
+.appHint { margin:12px 0 20px;padding:12px 16px;border-left:3px solid #ef6817;background:#18160f;color:#dfd2b8;font:14px/1.6 Segoe UI,Arial,sans-serif; }
+.controlPage main { max-width:1280px;margin:0 auto; }
+.controlPage .controlTitle h1 { font-size:28px;line-height:1.25; }
+.controlPage .controlTitle p { max-width:680px;line-height:1.6; }
+.controlPage .controlTabs { padding:8px;border-radius:12px;gap:8px; }
+.controlPage .controlTabs button { min-height:52px;font-size:15px;padding:10px; }
+.controlPage .section,.controlPage .panel { padding:20px;border-radius:12px; }
+.controlPage .sectionHead { align-items:start;gap:12px; }
+.controlPage .sectionHead h2 { font-size:20px;line-height:1.3; }
+.controlPage .sectionHead p { font-size:14px;line-height:1.6;color:#c2b9a4; }
+.controlPage .section label { font-size:14px;line-height:1.6; }
+.controlPage input:not([type=checkbox]),.controlPage select { min-height:48px;font-size:16px;border-radius:8px; }
+.controlPage .stat { border-radius:8px;padding:14px; }
+.appAdvancedActions { display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px; }
+.controlPage .quickActions > details { grid-column:1/-1;border-top:1px solid #5a4b34;padding-top:12px; }
+.controlPage .quickActions summary { cursor:pointer;padding:10px 0;min-height:44px;color:#d6c5a4; }
+.playerPage .phone { width:100%!important;max-width:620px;min-height:0!important;max-height:none!important;height:auto!important;border-radius:14px;overflow:visible!important; }
+.playerPage .phone > main { height:auto!important;max-height:none!important;overflow:visible!important; }
+.playerPage .phone > header,.playerPage .module,.playerPage .setup { padding:20px; }
+.playerPage .tabs { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px; }
+.playerPage .tabs button { min-height:48px;font-size:13px;padding:8px 4px; }
+html.mobileApp body.playerPage .tabs button { font-size:13px!important;min-height:48px!important;padding:8px 4px!important; }
+.playerPage .phone > header h1 { font-size:26px; }
+.playerPage .module h2 { font-size:22px;line-height:1.3; }
+.playerPage .muted { font-size:14px;line-height:1.6; }
+.playerPage .stat { border-radius:10px;padding:16px; }
+.playerPage .registrationActions { grid-template-columns:1fr; }
+.playerPage .appHint { margin:0 12px 12px; }
+.playerPage .tabs[hidden] + .appHint { display:none; }
+.cloudGateBox { border-radius:14px;gap:18px; }
+.cloudGate input { font-size:22px;border-radius:8px; }
+.cloudGate p { line-height:1.6; }
+.deviceSetup { border-radius:12px;max-height:calc(100vh - 32px); }
+.deviceSetup label { font-size:14px;line-height:1.5; }
+.deviceSetup input,.deviceSetup select,.deviceSetup button { min-height:48px;border-radius:8px; }
+.deviceSetupStatus { border-radius:8px;line-height:1.6; }
+.portalPage :focus-visible,.controlPage :focus-visible,.playerPage :focus-visible,.adminPage :focus-visible { outline:3px solid #ffa15f;outline-offset:3px; }
+@media(max-width:600px) {
+ .portalPage .portalMain,.adminPage .portalMain { padding:18px 12px;gap:18px; }
+ .portalPage .portalBox { padding:20px 16px; }
+ .portalPage .portalHeaderInner { flex-wrap:wrap;gap:12px; }
+ .portalPage .userBadge { padding:8px;width:100%;gap:8px; }
+ .portalPage .userBadge button { width:auto;padding:10px 12px; }
+ .portalPage .userInfo small { display:none; }
+ .portalPage .userAvatar { flex-shrink:0; }
+ .portalPage .userInfo { min-width:0;flex:1;overflow-wrap:anywhere; }
+ .taskTabs button { padding:13px 8px;font-size:15px; }
+ .dashboardTask .roleActionGrid { grid-template-columns:1fr; }
+ .portalPage .opCard { padding:18px 14px; }
+ .controlPage .controlTabs { grid-template-columns:1fr 1fr; }
+ .controlPage .controlTabs button { font-size:14px; }
+ .controlPage .section,.controlPage .panel { padding:16px 12px; }
+ .controlPage .sectionHead { flex-wrap:wrap; }
+ .controlPage .sectionTag { font-size:12px; }
+ .controlPage .two,.controlPage .quickActions { gap:12px; }
+ .controlPage .quickActions { grid-template-columns:1fr 1fr; }
+ .playerPage .phone > header,.playerPage .module,.playerPage .setup { padding:16px; }
+}
+@media(max-width:360px) { .playerPage .tabs,html.mobileApp body.playerPage .tabs { grid-template-columns:1fr 1fr!important; } }
+/* Replace the old fixed phone frame with a page that grows with its content. */
+body.playerPage,html.mobileApp body.playerPage { display:block!important;height:auto!important;min-height:100vh!important;padding:12px!important; }
+html.cloudActive body.playerPage,html.cloudActive.mobileApp body.playerPage { padding-top:calc(var(--cloud-header-height,64px) + 12px)!important; }
+body.playerPage .phone { margin:0 auto!important; }
+body.playerPage .phone,html.mobileApp body.playerPage .phone { display:block!important;width:100%!important;max-width:620px!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;background-image:none!important; }
+body.playerPage .phone > header,body.playerPage .phone > .setup,body.playerPage .phone > main,body.playerPage .phone > .tabs { position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important; }
+body.playerPage .phone > header { display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px!important; }
+body.playerPage .phone > header h1 { font:700 26px/1.3 Segoe UI,Arial,sans-serif!important;margin:0; }
+body.playerPage .phone > header .muted { display:block;font-size:13px!important; }
+body.playerPage .phone > .tabs { padding:12px!important;background:#151710!important; }
+body.playerPage .phone > .tabs button { height:auto!important;white-space:normal!important;overflow-wrap:normal;font-size:13px!important;line-height:1.3!important;text-transform:none!important;min-height:48px!important; }
+body.playerPage .phone > main { padding:0!important; }
+.controlPage .appOptions > summary { cursor:pointer;min-height:44px;padding:10px 0;color:#e9cfaa;font-size:15px; }
+.controlPage .appOptions > div { display:grid;gap:16px;padding-top:12px; }
+.controlPage .bombCommonGrid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+@media(max-width:600px) { .controlPage .bombCommonGrid { grid-template-columns:1fr!important; } }
