@@ -545,7 +545,7 @@ const AirsoftPortal = (() => {
         requested_device_id: deviceId,
         requested_role: role,
         requested_name: name,
-        requested_metadata: { platform: 'web-portal', appVersion: '0.7.0' }
+        requested_metadata: { platform: 'web-portal', appVersion: window.AIRSOFT_APP_VERSION || '1.0.0-beta.8' }
       });
 
       if (result.error) throw result.error;

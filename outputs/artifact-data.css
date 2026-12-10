@@ -1,0 +1,175 @@
+/* Notebook body.dataMode .device.notebookMode .laptopScreen simulation. All overrides are confined to the data artifact. */
+body.dataMode, html.mobileApp body.dataMode { overflow:auto !important; background:#101b30 !important; }
+body.dataMode main { padding:0 !important; min-height:100dvh; display:block; background:#101b30 !important; }
+body.dataMode .device.notebookMode { width:100% !important; min-height:100dvh; margin:0; padding:0; border:0 !important; border-radius:0; outline:0; display:block; background:transparent !important; box-shadow:none !important; }
+body.dataMode .device.notebookMode::before,body.dataMode .device.notebookMode::after,body.dataMode .device.notebookMode .center::before { display:none !important; }
+body.dataMode .device.notebookMode .center { display:block !important; min-height:0 !important; width:100% !important; padding:0 !important; overflow:visible !important; background:none !important; border:0 !important; box-shadow:none !important; }
+body.dataMode .artifactStatusBar,body.dataMode .device.notebookMode #phase,body.dataMode .device.notebookMode .timers,body.dataMode .dataWorkflow,body.dataMode .device.notebookMode > .badges,body.dataMode .device.notebookMode .keypad { display:none !important; }
+body.dataMode .device.notebookMode .laptopScreen { position:relative; width:100% !important; height:100dvh; min-height:600px !important; overflow:hidden; display:block; padding:0; border:0; border-radius:0; box-shadow:none; color:#202020 !important; font:14px 'Segoe UI',Arial,sans-serif; text-align:left; background:radial-gradient(ellipse at 75% 35%,#529ed7 0,transparent 50%),linear-gradient(140deg,#081e4b,#075888 55%,#182b55) !important; }
+html.cloudActive body.dataMode .device.notebookMode .laptopScreen { height:calc(100dvh - var(--cloud-header-height,64px)); }
+body.dataMode .device.notebookMode .laptopScreen *,body.dataMode .device.notebookMode .laptopScreen *::before,body.dataMode .device.notebookMode .laptopScreen *::after { box-sizing:border-box; text-shadow:none !important; }
+body.dataMode .device.notebookMode .laptopScreen [hidden] { display:none !important; }
+body.dataMode .device.notebookMode .laptopScreen button,body.dataMode .device.notebookMode .laptopScreen input { font:14px 'Segoe UI',Arial,sans-serif; text-transform:none !important; border-radius:3px; box-shadow:none !important; }
+body.dataMode .device.notebookMode .laptopScreen button { min-height:32px; padding:6px 12px; font-weight:400 !important; color:#222 !important; background:#f6f6f6 !important; border:1px solid #ccc !important; cursor:pointer; }
+body.dataMode .device.notebookMode .laptopScreen button:hover { background:#e6f1fc !important; border-color:#99c9ef !important; }
+body.dataMode .device.notebookMode .laptopScreen button:focus-visible,body.dataMode .device.notebookMode .laptopScreen input:focus-visible { outline:2px solid #0078d4 !important; outline-offset:1px; }
+body.dataMode .device.notebookMode .laptopScreen input { color:#222 !important; background:white !important; border:1px solid #b6b6b6 !important; min-height:36px; padding:8px 10px; min-width:0; max-width:100%; }
+body.dataMode .device.notebookMode .laptopScreen .osWindow { position:absolute; inset:7% 11% 12%; background:#fff; display:flex; flex-direction:column; border:1px solid #a9b7c6; box-shadow:0 18px 70px #001a3b77; overflow:hidden; }
+body.dataMode .device.notebookMode .laptopScreen .laptopTopbar { display:flex; align-items:center; justify-content:initial; min-height:34px; gap:10px; padding:0 0 0 12px; background:#fafafa !important; border-bottom:1px solid #e5e5e5; color:#222 !important; }
+body.dataMode .device.notebookMode .laptopScreen #laptopName { flex:1; text-align:left; font-weight:400; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen .osWindowControls { display:flex; align-self:stretch; }
+body.dataMode .device.notebookMode .laptopScreen .osWindowControls button { border:0 !important; background:transparent !important; border-radius:0; width:42px; min-height:34px; }
+body.dataMode .device.notebookMode .laptopScreen #osCloseWindow:hover { color:#fff !important; background:#e81123 !important; }
+body.dataMode .device.notebookMode .laptopScreen .laptopView { display:none !important; min-height:0 !important; padding:0 !important; flex:1; background:#fff !important; color:#222 !important; overflow:auto; }
+body.dataMode .device.notebookMode .laptopScreen .laptopView.active { display:flex !important; flex-direction:column; }
+body.dataMode .device.notebookMode .laptopScreen .osDesktopIcons { position:absolute; left:18px; top:24px; display:grid; gap:18px; }
+body.dataMode .device.notebookMode .laptopScreen .osDesktopIcons button { width:76px; background:transparent !important; border:0 !important; color:white !important; font-size:12px; text-align:center; display:grid; gap:6px; }
+body.dataMode .device.notebookMode .laptopScreen .osDesktopIcons button span { font-size:34px; color:#e3f5ff; }
+body.dataMode .device.notebookMode .laptopScreen .osTaskbar { position:absolute; bottom:0; left:0; right:0; height:44px; padding:0 12px 0 0; display:flex; align-items:center; gap:6px; background:#13263ded; color:white; backdrop-filter:blur(12px); }
+body.dataMode .device.notebookMode .laptopScreen .osTaskbar button { height:44px; border:0 !important; color:white !important; background:transparent !important; border-radius:0; font-size:14px; }
+body.dataMode .device.notebookMode .laptopScreen .osTaskbar button:hover { background:#ffffff20 !important; }
+body.dataMode .device.notebookMode .laptopScreen .osTaskSpacer { flex:1; }
+body.dataMode .device.notebookMode .laptopScreen #osClock,body.dataMode .device.notebookMode .laptopScreen #laptopSignal { background:none; border:0; font-size:12px; padding:0 8px; white-space:nowrap; color:#fff; }
+body.dataMode .device.notebookMode .laptopScreen #osStart { font-size:26px; padding:0 16px; }
+body.dataMode .device.notebookMode .laptopScreen .osStartMenu { position:absolute; left:0; bottom:44px; width:300px; padding:22px; background:#16293df5; color:#fff; display:grid; gap:14px; box-shadow:0 4px 30px #0006; }
+body.dataMode .device.notebookMode .laptopScreen .osStartMenu button { text-align:left; background:#ffffff10 !important; border:0 !important; color:white !important; }
+body.dataMode .device.notebookMode .laptopScreen .osStartMenu span { font-size:12px; color:#b8cada; }
+body.dataMode .device.notebookMode .laptopScreen.osMinimized .osWindow { display:none; }
+body.dataMode .device.notebookMode .laptopScreen.osMaximized .osWindow { inset:0 0 44px; }
+body.dataMode .device.notebookMode .laptopScreen .osMenu { padding:8px 14px; display:flex; gap:28px; background:#f9f9f9; border-bottom:1px solid #e5e5e5; font-size:12px; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen .fileToolbar { display:flex; min-height:46px; padding:8px 12px; gap:12px; align-items:center; background:white !important; border-bottom:1px solid #e5e5e5; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen .fileToolbar b { font-size:12px; font-weight:400; flex:1; border:1px solid #ddd; padding:7px 10px; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen .fileToolbar input { min-height:30px; width:190px; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen .fileManager { display:grid; grid-template-columns:170px minmax(0,1fr); flex:1; min-height:0; background:white !important; }
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar { display:flex; flex-direction:column; gap:5px; padding:18px 0; background:#fafafa !important; border-right:1px solid #eee; color:#555; }
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar b { padding:8px 16px; color:#555; font-size:12px; font-weight:400; }
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar button { padding:8px 18px; border:0 !important; background:transparent !important; font-size:12px; border-radius:0; text-align:left; }
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar button.selected { background:#e5f1fb !important; }
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar span { padding:10px 18px; color:#555; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen .fileWorkspace { display:block; min-width:0; background:white !important; }
+body.dataMode .device.notebookMode .laptopScreen .folderGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:30px 20px; background:white !important; }
+body.dataMode .device.notebookMode .laptopScreen .folderCard { display:flex; flex-direction:column; align-items:center; justify-content:start; gap:12px; border:1px solid transparent !important; padding:14px 6px; background:transparent !important; color:#222 !important; min-height:126px; border-radius:0; }
+body.dataMode .device.notebookMode .laptopScreen .folderCard.selected { border-color:#93c9f4 !important; background:#d9edff !important; }
+body.dataMode .device.notebookMode .laptopScreen .folderCard b { font-size:12px; font-weight:400; color:#222; overflow-wrap:anywhere; }
+body.dataMode .device.notebookMode .laptopScreen .folderIcon { position:relative; width:60px; height:43px; margin:12px 0 0; border:0; border-radius:3px; background:linear-gradient(#ffe38c,#f6be47); box-shadow:0 2px 3px #0002; }
+body.dataMode .device.notebookMode .laptopScreen .folderIcon::before { content:''; position:absolute; left:0; top:-8px; width:25px; height:10px; border:0; border-radius:3px 3px 0 0; background:#efbc4a; }
+body.dataMode .device.notebookMode .laptopScreen .osStatus { display:flex; justify-content:space-between; align-items:center; min-height:38px; padding:4px 14px; border-top:1px solid #eee; font-size:12px; color:#555; }
+body.dataMode .device.notebookMode .laptopScreen .osFileItem { padding:28px; display:grid; gap:14px; }
+body.dataMode .device.notebookMode .laptopScreen .osFileItem button { display:flex; align-items:center; gap:18px; width:100%; padding:12px; background:#f9fcff !important; border:1px solid #d7e6f3 !important; text-align:left; }
+body.dataMode .device.notebookMode .laptopScreen .osFileItem>div { display:flex; gap:24px; color:#777; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen .osFileItem b { color:#777; font-size:11px; font-weight:400; }
+body.dataMode .device.notebookMode .laptopScreen .osDocumentIcon { display:grid; place-items:center; width:44px; height:54px; border:1px solid #b8c8d5; background:#e7f3fd; color:#2679b7; font-size:11px; }
+body.dataMode .device.notebookMode .laptopScreen .osEmpty { padding:50px; text-align:center; color:#777; }
+body.dataMode .device.notebookMode .laptopScreen .osTransferPanel,body.dataMode .device.notebookMode .laptopScreen .osDecryptPanel { width:min(100%,540px); margin:auto; padding:38px; }
+body.dataMode .device.notebookMode .laptopScreen h2 { color:#222 !important; font-size:22px !important; font-weight:400; text-transform:none !important; margin:14px 0; }
+body.dataMode .device.notebookMode .laptopScreen p { color:#555 !important; font-size:14px; line-height:1.6; }
+body.dataMode .device.notebookMode .laptopScreen .osLargeIcon { font-size:42px; color:#0078d4; }
+body.dataMode .device.notebookMode .laptopScreen .osTransferRoute { display:flex; justify-content:space-between; padding:20px; margin:24px 0; border:1px solid #ddd; background:#fafafa; }
+body.dataMode .device.notebookMode .laptopScreen .osTransferFile { display:flex; justify-content:space-between; gap:12px; font-size:13px; }
+body.dataMode .device.notebookMode .laptopScreen .osTransferFile b { font-weight:400; color:#777; }
+body.dataMode .device.notebookMode .laptopScreen .osAppHint { color:#777 !important; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen .osSecurityInfo { display:grid; gap:8px; padding:20px; margin:20px 0; background:#f4f7fa; border-left:3px solid #0078d4; font-size:13px; }
+body.dataMode .device.notebookMode .laptopScreen .osSecurityInfo b { font-weight:600; }
+body.dataMode .device.notebookMode .laptopScreen .osSecurityInfo span { color:#666; line-height:1.5; }
+body.dataMode .device.notebookMode .laptopScreen .osCredentialPanel { display:grid; gap:8px; margin:16px 0; }
+body.dataMode .device.notebookMode .laptopScreen .osCredentialPanel label { color:#555; font-size:13px; text-transform:none; }
+body.dataMode .device.notebookMode .laptopScreen .osInputRow { display:flex; gap:6px; }
+body.dataMode .device.notebookMode .laptopScreen .osInputRow input { flex:1; width:100%; }
+body.dataMode .device.notebookMode .laptopScreen .osInputRow button { background:#0078d4 !important; color:white !important; border:1px solid #0078d4 !important; min-height:36px; }
+body.dataMode .device.notebookMode .laptopScreen .osCredentialPanel small { font-size:12px; color:#777; min-height:16px; }
+body.dataMode .device.notebookMode .laptopScreen .openFile { display:flex; flex-direction:column; min-height:100% !important; background:white !important; border:0; padding:0; margin:0; box-shadow:none; }
+body.dataMode .device.notebookMode .laptopScreen .openFile header { padding:12px 24px; background:#fff !important; border:0; color:#333; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen .editorToolbar { background:#fafafa !important; display:flex; gap:20px; padding:8px 16px; color:#333; border-bottom:1px solid #eee; }
+body.dataMode .device.notebookMode .laptopScreen .editorToolbar b { margin-left:auto; font-weight:400; color:#777; font-size:11px; }
+body.dataMode .device.notebookMode .laptopScreen #osDocumentText { flex:1; padding:16px 24px; font:14px/1.8 Consolas,monospace; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen .openFile>p { margin:0; padding:8px 24px; border-top:1px solid #eee; font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen #osCompose { align-self:start; margin:14px 24px; background:#0078d4 !important; color:white !important; border:0 !important; }
+body.dataMode .device.notebookMode .laptopScreen .osMailApp { display:grid; grid-template-columns:180px minmax(0,1fr); flex:1; }
+body.dataMode .device.notebookMode .laptopScreen .osMailSidebar { display:flex; flex-direction:column; gap:4px; background:#f2f5f8; padding:24px 0; }
+body.dataMode .device.notebookMode .laptopScreen .osMailSidebar b { padding:0 20px 20px; font-weight:600; font-size:20px; color:#0078d4; }
+body.dataMode .device.notebookMode .laptopScreen .osMailSidebar span { padding:12px 20px; font-size:13px; color:#555; }
+body.dataMode .device.notebookMode .laptopScreen .osMailSidebar .selected { background:#dbeafa; color:#0078d4; }
+body.dataMode .device.notebookMode .laptopScreen .osMessage { padding:30px; min-width:0; }
+body.dataMode .device.notebookMode .laptopScreen .osMailSubject { border-top:1px solid #eee; border-bottom:1px solid #eee; padding:14px 0; display:flex; gap:20px; color:#666; font-size:13px; }
+body.dataMode .device.notebookMode .laptopScreen .osMailSubject b { font-weight:400; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen .osAttachment { display:flex; align-items:center; gap:12px; border:1px solid #ddd; padding:12px 16px; margin:24px 0; background:#fafafa; width:fit-content; max-width:100%; }
+body.dataMode .device.notebookMode .laptopScreen .osAttachment>span { font-size:30px; color:#0078d4; }
+body.dataMode .device.notebookMode .laptopScreen .osAttachment div { display:grid; gap:4px; }
+body.dataMode .device.notebookMode .laptopScreen .osAttachment b { font-weight:400; font-size:13px; overflow-wrap:anywhere; }
+body.dataMode .device.notebookMode .laptopScreen .osAttachment small { color:#777; }
+body.dataMode .device.notebookMode .laptopScreen .osSentCheck { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#e0f3e8; color:#24945b; font-size:28px; }
+body.dataMode .device.notebookMode .laptopScreen .osConnectionPanel { position:absolute; z-index:7; top:50px; right:24px; width:250px; padding:18px; background:#fff; border:1px solid #ccc; box-shadow:0 8px 30px #0004; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen .osConnectionTitle { display:flex; justify-content:space-between; align-items:center; font-weight:600; }
+body.dataMode .device.notebookMode .laptopScreen .osConnectionTitle button { border:0 !important; background:none !important; }
+body.dataMode .device.notebookMode .laptopScreen .osConnectionPanel p { font-size:12px; }
+body.dataMode .device.notebookMode .laptopScreen #osQrSlot { display:grid; justify-items:center; gap:10px; padding:16px 0; }
+body.dataMode .device.notebookMode .laptopScreen .qrTitle { display:block !important; position:static !important; font-size:11px; color:#666; }
+body.dataMode .device.notebookMode .laptopScreen .qr { position:relative !important; inset:auto !important; transform:none !important; width:140px !important; height:140px !important; margin:0 !important; padding:12px; border-radius:0; background:#fff !important; box-shadow:none !important; }
+body.dataMode .device.notebookMode .laptopScreen .qr::before { display:none !important; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .osWindow { inset:0 0 44px; background:transparent; border:0; box-shadow:none; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .laptopTopbar,body.dataMode .device.notebookMode .laptopScreen.osLogin .osDesktopIcons { display:none; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin #laptopLogin { background:transparent !important; align-items:center; justify-content:center; }
+body.dataMode .device.notebookMode .laptopScreen #laptopLogin .loginPanel { display:grid; justify-items:center; width:min(100%,360px) !important; padding:24px !important; margin:0 !important; background:none !important; text-align:center; gap:0; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .loginPanel h2 { color:#fff !important; font-size:30px !important; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .loginPanel p { color:#d5e6f5 !important; margin:0 0 18px; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .loginAvatar { display:grid !important; place-items:center; width:92px; height:92px; border-radius:50%; background:#ffffff25; border:1px solid #ffffff55; margin:0 0 12px; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .loginAvatar span { width:28px; height:28px; border:0; border-radius:50%; position:relative; background:#d5e5f4; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .loginAvatar span::after { content:''; position:absolute; width:54px; height:26px; border-radius:50% 50% 20% 20%; top:32px; left:-13px; background:#d5e5f4; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin #osLoginSlot { width:100%; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .osCredentialPanel { width:100%; margin:0; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .osCredentialPanel label { display:none; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .osCredentialPanel small { color:#d5e6f5; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .osLoginNote { color:#afcce5; font-size:11px; margin-top:22px; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin .osTaskbar { background:#071c3688; }
+body.dataMode .device.notebookMode .laptopScreen.osLogin #osTaskFiles,body.dataMode .device.notebookMode .laptopScreen.osLogin #osTaskMail,body.dataMode .device.notebookMode .laptopScreen.osLogin #osStart { visibility:hidden; }
+body.dataMode .popupLayer { background:#00162b45; }
+body.dataMode .popup { color:#222 !important; border:1px solid #a8b9c9 !important; border-radius:0; background:#fff !important; box-shadow:0 18px 70px #0005 !important; padding:24px; }
+body.dataMode .popup h2 { color:#222 !important; text-transform:none; font-size:22px; font-weight:400; }
+body.dataMode .popup p,body.dataMode .popup strong { color:#555 !important; }
+body.dataMode .popup button { color:#333 !important; background:#f3f3f3 !important; border:1px solid #bbb !important; min-height:36px; }
+body.dataMode .popup button.primary { color:#fff !important; background:#0078d4 !important; border-color:#0078d4 !important; }
+body.dataMode .progressTrack { background:#e5e5e5 !important; border:0 !important; }
+body.dataMode .progressFill { background:#06b025 !important; }
+body.dataMode .progressMeta { color:#666; }
+@media(max-width:1000px) {
+ body.dataMode .device.notebookMode .laptopScreen .osWindow { inset:5% 4% 12% 100px; }
+ body.dataMode .device.notebookMode .laptopScreen .folderGrid { grid-template-columns:repeat(2,minmax(0,1fr)); padding:16px; }
+ body.dataMode .device.notebookMode .laptopScreen .fileToolbar input { width:140px; }
+ body.dataMode .device.notebookMode .laptopScreen .fileSidebar { display:flex; }
+}
+@media(max-height:600px) and (min-width:641px) {
+ body.dataMode .device.notebookMode .laptopScreen { min-height:350px !important; }
+ body.dataMode .device.notebookMode .laptopScreen .osWindow { inset:12px 30px 56px 100px; }
+ body.dataMode .device.notebookMode .laptopScreen .osTransferPanel,body.dataMode .device.notebookMode .laptopScreen .osDecryptPanel { padding:18px; }
+ body.dataMode .device.notebookMode .laptopScreen .osTransferRoute,body.dataMode .device.notebookMode .laptopScreen .osSecurityInfo { margin:10px 0; padding:12px; }
+ body.dataMode .device.notebookMode .laptopScreen #laptopLogin .loginPanel { padding:12px !important; }
+ body.dataMode .device.notebookMode .laptopScreen.osLogin .loginAvatar { width:64px; height:64px; }
+ body.dataMode .device.notebookMode .laptopScreen.osLogin .loginAvatar span { transform:scale(.65); }
+ body.dataMode .device.notebookMode .laptopScreen.osLogin .loginPanel h2 { margin:8px 0; }
+}
+@media(max-width:640px) {
+ body.dataMode .device.notebookMode .laptopScreen .osWindow { inset:12px 10px 56px; }
+ body.dataMode .device.notebookMode .laptopScreen .osDesktopIcons { display:none; }
+ body.dataMode .device.notebookMode .laptopScreen .fileManager { grid-template-columns:minmax(0,1fr); }
+ body.dataMode .device.notebookMode .laptopScreen .fileSidebar { display:none; }
+ body.dataMode .device.notebookMode .laptopScreen .fileToolbar { flex-wrap:wrap; gap:6px; }
+ body.dataMode .device.notebookMode .laptopScreen .fileToolbar b { flex-basis:70%; }
+ body.dataMode .device.notebookMode .laptopScreen .fileToolbar input { width:100%; }
+ body.dataMode .device.notebookMode .laptopScreen .osMailApp { grid-template-columns:minmax(0,1fr); }
+ body.dataMode .device.notebookMode .laptopScreen .osMailSidebar { display:none; }
+ body.dataMode .device.notebookMode .laptopScreen .osMessage,body.dataMode .device.notebookMode .laptopScreen .osTransferPanel,body.dataMode .device.notebookMode .laptopScreen .osDecryptPanel { padding:20px; }
+ body.dataMode .device.notebookMode .laptopScreen .osTaskbar button span,body.dataMode .device.notebookMode .laptopScreen #laptopSignal { display:none; }
+ body.dataMode .device.notebookMode .laptopScreen .osTaskbar button { padding:6px 10px; }
+ body.dataMode .device.notebookMode .laptopScreen .osConnectionPanel { right:10px; top:20px; }
+ body.dataMode .device.notebookMode .laptopScreen #osDocumentText { font-size:12px; padding:14px; }
+}
+
+
+body.dataMode .device.notebookMode .laptopScreen .laptopTopbar,
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar b { text-transform:none !important; }
+body.dataMode .device.notebookMode .laptopScreen #laptopName,
+body.dataMode .device.notebookMode .laptopScreen .folderCard b,
+body.dataMode .device.notebookMode .laptopScreen .fileSidebar,
+body.dataMode .device.notebookMode .laptopScreen .osCredentialPanel label { font-family:'Segoe UI',Arial,sans-serif !important; color:#333; }
+body.dataMode .device.notebookMode .laptopScreen #laptopLogin .loginPanel { border:0; box-shadow:none; }
+body.dataMode .device.notebookMode .laptopScreen .laptopView.active { min-height:0 !important; }

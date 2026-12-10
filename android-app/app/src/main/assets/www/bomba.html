@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="airsoft-cloud.css?v=20261005-paridade">
   <script src="supabase-config.js?v=20260930-1"></script>
   <script src="supabase.js?v=20260930-1"></script>
-  <script src="airsoft-shared.js?v=20261002-9"></script>
+  <script src="airsoft-shared.js?v=20261209-senhas"></script>
   <script src="airsoft-audio.js?v=20261007-explosao"></script>
-  <script src="airsoft-cloud.js?v=20261006-bomba" defer></script>
+  <script src="airsoft-cloud.js?v=20261209-senhas" defer></script>
   <style>
     body { margin: 0; min-height: 100vh; background: #050708; color: #e8f0ed; font-family: Segoe UI, Arial, sans-serif; }
     main { min-height: 100vh; display: grid; place-items: center; padding: 18px; box-sizing: border-box; background: radial-gradient(circle at 20% 0%, #12382a, transparent 28rem), linear-gradient(135deg, #050708, #111719); }
@@ -159,6 +159,19 @@
     }
   </script>
   <link rel="stylesheet" href="airsoft-brand.css?v=20260930-1">
+  <link rel="stylesheet" href="artifact-data.css?v=20261013-os2">
+  <link rel="stylesheet" href="artifact-terminal.css?v=20261013-1">
+  <script src="artifact-terminal.js?v=20261013-1"></script>
+  <script src="artifact-os.js?v=20261013-keyboard3"></script>
+  <style id="physical-keyboard-feedback">
+    body.bombMode .device .keypad:not(.locked) .display {
+      display:grid !important; position:absolute; left:0; bottom:calc(100% + 4px);
+      width:100%; height:22%; min-height:22px; box-sizing:border-box;
+      border:1px solid #655542 !important; outline:0; background:#080c08 !important;
+      color:#aee898 !important; font:700 clamp(12px,2vw,26px) Consolas,monospace;
+      letter-spacing:2px; box-shadow:0 3px 8px #0009 !important;
+    }
+  </style>
   <script src="subscription.js?v=20261007-trial" defer></script>
   <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
   <script src="app-layout.js?v=20261103-intuitive" defer></script>
@@ -181,77 +194,52 @@
         <div class="timerBox"><span class="label">Tempo de jogo</span><div class="timer" id="gameTimer">18:00</div></div>
         <div class="timerBox"><span class="label" id="resultTimerLabel">Tempo da bomba</span><div class="timer small" id="bombTimer">--:--</div></div>
       </div>
-      <section class="laptopScreen" id="laptopScreen" hidden aria-label="Notebook cenográfico">
-        <div class="laptopTopbar">
-          <span class="windowDots"><i></i><i></i><i></i></span>
-          <span id="laptopName">NBK-17 Operações</span>
-          <span id="laptopSignal">LOCKED</span>
-        </div>
-        <div class="laptopView active" id="laptopLogin">
-          <div class="loginPanel">
-            <div class="loginAvatar"><span></span></div>
-            <span class="terminalTag">SECURE OS</span>
-            <h2 id="loginUser">Operador bloqueado</h2>
-            <p id="loginHint">Escaneie o QR e solicite acesso pelo celular.</p>
-            <div class="loginFields">
-              <span>Credencial de acesso</span>
-              <div class="fakeInput">********</div>
-              <span>Chave operacional</span>
-              <div class="fakeInput mutedInput">Aguardando validação</div>
-            </div>
-            <div class="passwordLine"><span></span><span></span><span></span><span></span></div>
+      <section class="dataWorkflow" id="dataWorkflow" hidden aria-label="Etapas da captura de dados">
+        <div class="dataHeading"><span>ARTEFATO / CAPTURA DE DADOS</span><b id="dataStepCount">ETAPA 01 / 05</b></div>
+        <ol id="dataSteps"><li>Acesso</li><li>Pasta alvo</li><li>Download</li><li>Descriptografia</li><li>Envio</li></ol>
+        <p id="dataNextAction" aria-live="polite">Aguardando início da operação.</p>
+      </section>
+      <section class="laptopScreen" id="laptopScreen" hidden aria-label="Sistema operacional do notebook">
+        <div class="osDesktopIcons"><button id="osFilesShortcut"><span>▣</span>Arquivos</button><button id="osMailShortcut"><span>✉</span>Correio</button></div>
+        <div class="osWindow">
+          <div class="laptopTopbar"><span id="osAppIcon">▣</span><span id="laptopName">Arquivos</span><div class="osWindowControls"><button id="osMinimize" aria-label="Minimizar">—</button><button id="osMaximize" aria-label="Maximizar">□</button><button id="osCloseWindow" aria-label="Fechar janela">×</button></div></div>
+          <div class="laptopView active" id="laptopLogin">
+            <div class="loginPanel"><div class="loginAvatar"><span></span></div><h2 id="loginUser">Operador</h2><p id="loginHint">Entre para acessar este computador.</p><div id="osLoginSlot"></div><span class="osLoginNote">Acesso à rede corporativa • Sessão protegida</span></div>
           </div>
-        </div>
-        <div class="laptopView" id="laptopFolders">
-          <div class="fileManager">
-            <aside class="fileSidebar">
-              <b>Locais</b>
-              <span>Home</span>
-              <span>Documentos</span>
-              <span>Downloads</span>
-              <span>Rede segura</span>
-              <b>Dispositivos</b>
-              <span>Partição básica</span>
-              <span>Volume criptografado</span>
-            </aside>
-            <section class="fileWorkspace">
-              <div class="fileToolbar">
-                <span>‹</span><span>›</span><b>Home / operações / dados</b><em>Pesquisar</em>
-              </div>
-              <div class="folderGrid" id="folderGrid"></div>
-              <div class="fileStrip"><span id="folderFileName">rotas-extracao.enc</span><b id="folderFileState">CRIPTOGRAFADO</b></div>
-            </section>
+          <div class="laptopView" id="laptopFolders">
+            <div class="osMenu"><span>Arquivo</span><span>Início</span><span>Compartilhar</span><span>Exibir</span></div>
+            <div class="fileToolbar"><button id="osBack" aria-label="Voltar">←</button><span>↑</span><b id="osPath">Este computador › Operações › Dados</b><input id="osSearch" type="search" placeholder="Pesquisar nesta pasta" aria-label="Pesquisar arquivos"></div>
+            <div class="fileManager"><aside class="fileSidebar"><b>Acesso rápido</b><button data-os-location="desktop">▦ Área de trabalho</button><button data-os-location="documents">▤ Documentos</button><button data-os-location="downloads">↓ Downloads</button><b>Este computador</b><button data-os-location="data">▣ Dados (D:)</button><span>Rede corporativa</span></aside><section class="fileWorkspace"><div class="folderGrid" id="folderGrid"></div><div class="osFileItem" id="osFileItem" hidden><button id="osOpenFile"><span class="osDocumentIcon">ENC</span><span id="folderFileName">rotas-extracao.enc</span></button><div><span id="osFileSize">48 MB</span><b id="folderFileState">CRIPTOGRAFADO</b></div></div><div class="osEmpty" id="osEmpty" hidden>Esta pasta está vazia.</div></section></div>
+            <div class="osStatus"><span id="osSelection">4 itens</span><button id="osOpenSelected" disabled>Abrir</button></div>
           </div>
+          <div class="laptopView" id="osTransfer">
+            <div class="osTransferPanel"><span class="osLargeIcon">↓</span><h2>Transferência de arquivos</h2><p id="osTransferDescription">Preparar cópia do volume seguro para Downloads.</p><div class="osTransferRoute"><span>Dados (D:)</span><b>→</b><span>Downloads</span></div><div class="osTransferFile"><span id="osTransferName"></span><b id="osTransferSize"></b></div><p class="osAppHint" id="osTransferHint"></p></div>
+          </div>
+          <div class="laptopView" id="osDecrypt">
+            <div class="osDecryptPanel"><span class="osLargeIcon">▣</span><h2>Arquivo protegido</h2><p id="osDecryptName"></p><div class="osSecurityInfo"><b id="osDecryptStatus">Criptografia ativa</b><span id="osDecryptHint">Informe a chave para abrir este arquivo.</span></div><div id="osDecryptSlot"></div></div>
+          </div>
+          <div class="laptopView" id="laptopFile"><article class="openFile"><div class="editorToolbar"><span>Arquivo</span><span>Editar</span><span>Formatar</span><span>Exibir</span><b>Somente leitura</b></div><header><span id="openFileName"></span></header><pre id="osDocumentText"></pre><p id="payloadInfo"></p><button id="osCompose">Compartilhar por email</button></article></div>
+          <div class="laptopView" id="osComposeView"><div class="osMailApp"><aside class="osMailSidebar"><b>Correio</b><span>Caixa de entrada</span><span>Rascunhos</span><span>Enviados</span></aside><article class="osMessage"><h2>Nova mensagem</h2><div id="osMailSlot"></div><div class="osMailSubject">Assunto <b>Transferência de pacote operacional</b></div><div class="osAttachment"><span>▤</span><div><b id="osAttachmentName"></b><small id="osAttachmentSize"></small></div></div><p>Segue o arquivo solicitado em anexo.</p><p class="osAppHint" id="osMailHint"></p></article></div></div>
+          <div class="laptopView" id="laptopMail"><div class="osMailApp"><aside class="osMailSidebar"><b>Correio</b><span>Caixa de entrada</span><span>Rascunhos</span><span class="selected">Enviados</span></aside><article class="osMessage"><span class="osSentCheck">✓</span><h2>Mensagem enviada</h2><p id="mailRecipient"></p><div class="osAttachment"><span>▤</span><div><b id="osSentFile"></b><small>Entrega confirmada</small></div></div><p>Transferência de pacote operacional</p></article></div></div>
         </div>
-        <div class="laptopView" id="laptopFile">
-          <article class="openFile">
-            <header><span id="openFileName">rotas-extracao.enc</span><b>ARQUIVO ABERTO</b></header>
-            <div class="editorToolbar"><span>Arquivo</span><span>Editar</span><span>Ver</span><span>Criptografia</span><b>somente leitura</b></div>
-            <div class="fileLines">
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <p id="payloadInfo">Pacote pronto para envio.</p>
-          </article>
-        </div>
-        <div class="laptopView" id="laptopMail">
-          <div class="mailSentIcon"><span></span></div>
-          <h2>Email enviado</h2>
-          <p id="mailRecipient">Destino confirmado.</p>
-        </div>
+        <div class="osConnectionPanel" id="osConnectionPanel"><div class="osConnectionTitle">Vincular dispositivo <button id="osHideConnection" aria-label="Fechar conexão">×</button></div><div id="osQrSlot"></div><p id="osConnectionHint">Leia este código pelo celular para autorizar a interação.</p></div>
+        <form id="osCredentialPanel" class="osCredentialPanel"><label id="osCredentialLabel" for="osCredential">Senha</label><div class="osInputRow"><input id="osCredential" type="password" autocomplete="off" placeholder="Senha" aria-label="Senha de acesso"><button id="osSubmit" type="submit" aria-label="Entrar">→</button></div><small id="osCredentialHint"></small></form>
+        <div class="osTaskbar"><button id="osStart" aria-label="Menu iniciar">▦</button><button id="osTaskFiles">▣ <span>Arquivos</span></button><button id="osTaskMail">✉ <span>Correio</span></button><span class="osTaskSpacer"></span><button id="osConnect">▧ Conexão</button><span id="laptopSignal">Bloqueado</span><span id="osClock"></span></div>
+        <div id="osStartMenu" class="osStartMenu" hidden><b>Operador</b><button id="osStartFiles">▣ Explorador de arquivos</button><button id="osStartMail">✉ Correio</button><span id="osDeviceName"></span></div>
       </section>
       <section class="terminalScreen" id="terminalScreen" hidden aria-label="Terminal de dominação">
-        <div class="terminalHeader">
-          <span id="terminalName">TERMINAL AX-07</span>
-          <b id="terminalOwner">NEUTRO</b>
+        <header class="domHeader"><div class="domAppIcon">▥</div><div><span class="domEyebrow">SISTEMA DE CONTROLE DE ACESSO</span><h2 id="terminalName">TERMINAL AX-07</h2></div><span class="domSession" id="domSession">Aguardando operação</span></header>
+        <nav class="domNav" aria-label="Aplicações do terminal"><button id="domMonitorTab" aria-pressed="true">Monitor de domínio</button><button id="domEventsTab" aria-pressed="false">Registro de eventos</button><span>CONSOLE / CONTROLE DE TERRITÓRIO</span></nav>
+        <div class="domTelemetry"><div><span>TEMPO DE OPERAÇÃO</span><b id="domGameTime">18:00</b></div><div><span id="domValidationLabel">PRÓXIMA REVALIDAÇÃO</span><b id="domValidationTime">--:--</b></div><div><span>META DE DOMÍNIO</span><b id="domTargetTime">05:00</b></div></div>
+        <div class="domLayout">
+          <div class="domMonitor" id="domMonitor">
+            <section class="domOwnership"><div class="domOwnerHeading"><span class="domEyebrow">CONTROLE DO TERMINAL</span><b id="captureRing">NEUTRO</b></div><div class="domServer"><i></i><i></i><i></i></div><span class="domOwnerLabel" id="domOwnerLabel">Nenhuma equipe conectada</span><h2 id="terminalOwner">NEUTRO</h2><p id="terminalHint">Aguardando captura com dupla confirmação.</p><div class="domLease"><span id="domLeaseLabel">Canal disponível para captura</span><div><i id="domLeaseFill"></i></div></div></section>
+            <section class="terminalScores" aria-label="Tempo acumulado de domínio"><article class="domTeam ct"><div><span class="domTeamDot"></span><span id="terminalTeam1Name">Time 1</span><b id="domTeam1Status">Em espera</b></div><strong id="terminalTeam1Time">00:00</strong><div class="domScoreTrack"><i id="domTeam1Fill"></i></div><p id="domTeam1Remaining"></p></article><article class="domTeam terrorist"><div><span class="domTeamDot"></span><span id="terminalTeam2Name">Time 2</span><b id="domTeam2Status">Em espera</b></div><strong id="terminalTeam2Time">00:00</strong><div class="domScoreTrack"><i id="domTeam2Fill"></i></div><p id="domTeam2Remaining"></p></article></section>
+          </div>
+          <section class="domEvents" id="domEvents" hidden aria-label="Registro de eventos"><div class="domSectionTitle"><h3>Registro de eventos</h3><span>SESSÃO ATUAL</span></div><ol id="domEventList"></ol></section>
+          <aside class="domAccess"><div class="domSectionTitle"><h3>Autenticação local</h3><span id="domAccessState">EM ESPERA</span></div><p id="domAccessHint">Leia o código no celular para solicitar a captura deste terminal.</p><div id="domQrSlot"></div><form id="domCredentialForm"><label for="domCredential" id="domCredentialLabel">Senha de captura</label><input id="domCredential" type="password" inputmode="numeric" autocomplete="off" placeholder="Aguardando solicitação" maxlength="8"><button type="submit" id="domCredentialSubmit">Autenticar</button><small id="domCredentialHint">Confirmação no celular e neste terminal.</small></form><div class="domProtocol"><span>PROTOCOLO DE SEGURANÇA</span><p id="domProtocolText">Captura autorizada pelo celular e confirmada neste terminal.</p></div></aside>
         </div>
-        <div class="terminalCore">
-          <div class="captureRing" id="captureRing">DOMÍNIO</div>
-          <p id="terminalHint">Aguardando captura com dupla confirmação.</p>
-        </div>
-        <div class="terminalScores">
-          <div><span id="terminalTeam1Name">Time 1</span><b id="terminalTeam1Time">00:00</b></div>
-          <div><span id="terminalTeam2Name">Time 2</span><b id="terminalTeam2Time">00:00</b></div>
-        </div>
+        <footer class="domFooter"><span><i></i> CONSOLE OPERACIONAL</span><span id="domFooterState">Aguardando início</span><span id="domClock">--:--</span></footer>
       </section>
       <section class="locatorScreen" id="locatorScreen" hidden aria-label="Localizador de artefato">
         <div class="locatorBeacon">
@@ -326,6 +314,7 @@
 </div>
 <script>
   let entry = '';
+  let activeKeyboardRequest = '';
   let popupTimer = null;
   let progressTimer = null;
   let progressTimeout = null;
@@ -373,6 +362,7 @@
     operationalSoundTimer = setInterval(() => playOperationalSound(nextMode), nextMode === 'armed' ? 1000 : 2400);
   }
   function renderSevenSegment(element, value) {
+    if (!document.body.classList.contains('bombMode')) { element.textContent = value; return; }
     const activeSegments = {
       '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg',
       '4': 'bcfg', '5': 'acdfg', '6': 'acdefg', '7': 'abc',
@@ -533,32 +523,48 @@
     if (s.pending) return 'PASSWORD';
     return 'LOCKED';
   }
-  function setLaptopView(view) {
-    [laptopLogin, laptopFolders, laptopFile, laptopMail].forEach(el => el.classList.remove('active'));
-    view.classList.add('active');
-  }
   function renderLaptop(s) {
     laptopScreen.hidden = !isDataMode(s);
+    document.getElementById('dataWorkflow').hidden = !isDataMode(s);
     if (!isDataMode(s)) return;
+    const stages = ['locked', 'folderPick', 'accessed', 'downloaded', 'decrypted', 'sent'];
+    const current = s.dataStage === 'decryptQr' ? 3 : Math.max(0, stages.indexOf(s.dataStage));
+    document.getElementById('dataStepCount').textContent = current === 5 ? 'CAPTURA CONCLUÍDA' : 'ETAPA ' + String(current + 1).padStart(2, '0') + ' / 05';
+    document.querySelectorAll('#dataSteps li').forEach((el, index) => {
+      el.classList.toggle('complete', index < current);
+      el.classList.toggle('current', index === current);
+      if (index === current) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
+    });
+    const hints = {
+      locked: 'Escaneie o QR pelo celular e solicite acesso. Depois, digite a senha neste artefato.',
+      folderPick: 'Selecione a pasta alvo no notebook para liberar o download.',
+      accessed: 'Solicite o download pelo celular e confirme neste artefato.',
+      downloaded: 'Solicite a descriptografia pelo celular e digite a chave neste artefato.',
+      decryptQr: 'Valide a descriptografia pelo celular para liberar o envio.',
+      decrypted: 'Solicite o envio pelo celular e digite o email de destino neste artefato.',
+      sent: 'Pacote enviado. Captura de dados concluída.'
+    };
+    document.getElementById('dataNextAction').textContent = !s.running && !s.finished ? 'Aguardando o Controlador iniciar a operação.' : s.pending ? s.pending.label + ' · siga a solicitação neste artefato.' : hints[s.dataStage] || hints.locked;
     laptopName.textContent = s.dataNotebookName || 'NBK-17 Operações';
     laptopSignal.textContent = dataSignal(s);
     const folders = s.dataFolderOptions || ['SYSTEM_CACHE', 'OP_BLACKBOX', 'FIELD_LOGS', 'ARCHIVE_09'];
     const correctFolder = Number.isInteger(s.dataCorrectFolder) ? s.dataCorrectFolder : 1;
-    folderGrid.innerHTML = folders.slice(0, 4).map((name, index) => {
-      const active = s.dataStage === 'folderPick' ? '' : (index === correctFolder ? ' activeFolder' : ' mutedFolder');
-      const hint = s.dataStage === 'folderPick' ? 'abrir pasta' : (index === correctFolder ? 'alvo localizado' : 'sem acesso');
-      return '<button class="folderCard' + active + '" data-folder-index="' + index + '"><span class="folderIcon"></span><b>' + name + '</b><small>' + hint + '</small></button>';
-    }).join('');
+    const folderSignature = JSON.stringify([folders, s.dataStage]);
+    if (folderGrid.dataset.signature !== folderSignature) {
+      folderGrid.dataset.signature = folderSignature;
+      folderGrid.replaceChildren(...folders.slice(0, 4).map((name, index) => {
+        const card = document.createElement('button'); card.className = 'folderCard'; card.dataset.folderIndex = index;
+        const icon = document.createElement('span'); icon.className = 'folderIcon';
+        const title = document.createElement('b'); title.textContent = name;
+        card.append(icon, title); return card;
+      }));
+    }
     folderFileName.textContent = s.dataFileName || 'rotas-extracao.enc';
     openFileName.textContent = s.dataFileName || 'rotas-extracao.enc';
     payloadInfo.textContent = 'Pacote ' + (s.dataPayloadSize || '48 MB') + ' pronto para ' + (s.dataRecipient || 'relay@darknet.ops') + '.';
     mailRecipient.textContent = 'Enviado para ' + (s.dataRecipient || 'relay@darknet.ops') + ' / pacote ' + (s.dataPayloadSize || '48 MB') + '.';
     loginHint.textContent = s.pending ? 'Digite a senha no teclado do notebook.' : 'Escaneie o QR e solicite acesso pelo celular.';
     folderFileState.textContent = s.dataStage === 'decryptQr' ? 'VALIDAÇÃO PENDENTE' : s.dataStage === 'downloaded' ? 'BAIXADO NO NOTEBOOK' : s.dataStage === 'decrypted' ? 'ARQUIVO ABERTO' : 'CRIPTOGRAFADO';
-    if (s.dataStage === 'sent') setLaptopView(laptopMail);
-    else if (s.dataStage === 'decrypted') setLaptopView(laptopFile);
-    else if (s.dataStage === 'folderPick' || s.dataStage === 'accessed' || s.dataStage === 'downloaded' || s.dataStage === 'decryptQr') setLaptopView(laptopFolders);
-    else setLaptopView(laptopLogin);
   }
   function renderTerminal(s) {
     terminalScreen.hidden = !isTerminalMode(s);
@@ -826,7 +832,11 @@
     }
   };
   popupLayer.addEventListener('click', e => { if (e.target === popupLayer) hidePopup(); });
+  let lastKeyboardLayout = '';
   function renderKeys(s) {
+    const layout = s.pending && s.pending.type === 'dataEmail' ? 'email' : 'numeric';
+    if (lastKeyboardLayout === layout) return;
+    lastKeyboardLayout = layout;
     if (s.pending && s.pending.type === 'dataEmail') {
       keys.classList.add('emailKeys');
       keys.innerHTML = [
@@ -884,10 +894,14 @@
     qrDefuse.textContent = qrEnabled ? (isDataMode(s) ? 'QR defesa: ' : isTerminalMode(s) ? 'QR Time 1: ' : isLocatorMode(s) ? 'GPS Time 1: ' : 'QR desarme: ') + s.qrDefuse + '/' + s.defuseFactors : 'QR defesa: dispensado';
     renderKeys(s);
     const keyboardPending = isKeyboardPending(s);
+    const keyboardRequest = keyboardPending ? JSON.stringify([s.resetId, s.mode, s.pending.type, s.pending.team || '']) : '';
+    if (keyboardRequest !== activeKeyboardRequest) { entry = ''; activeKeyboardRequest = keyboardRequest; }
     keypad.classList.toggle('locked', !keyboardPending);
     keys.querySelectorAll('button').forEach(btn => btn.disabled = !keyboardPending);
     if (!keyboardPending && entry) { entry = ''; updateDisplay(); }
-    if (!keyboardPending) display.textContent = 'BLOQ';
+    if (keyboardPending) updateDisplay(); else display.textContent = 'BLOQ';
+    ArtifactOS.render(s, keyboardPending, entry);
+    ArtifactTerminal.render(s, keyboardPending, entry);
     if (canOperateDevice(s) && s.notice && s.noticeId !== lastNoticeId) {
       if (s.pending && (s.pending.type === 'dataDecodeConfirm' || s.pending.type === 'dataDownloadConfirm' || s.pending.type === 'terminalCaptureConfirm' || s.pending.type === 'terminalValidationConfirm')) showConfirm(s.notice.title, s.notice.body, s.notice.kind || 'Solicitação');
       else showPopup(s.notice.title, s.notice.body, s.notice.kind || 'Solicitação');
@@ -920,16 +934,48 @@
   setInterval(() => {
     if (onlineDevice() && (AirsoftBus.read().bombDevices || []).some(item=>item.id===bombDeviceId)) AirsoftCloud.touchBombDevice(bombDeviceId).catch(()=>{});
   }, 10000);
-  function updateDisplay() { display.textContent = isKeyboardPending(AirsoftBus.read()) ? (entry || '----') : 'BLOQ'; }
-  function validate() {
+  function updateDisplay() {
+    const s = AirsoftBus.read();
+    display.textContent = isKeyboardPending(s) ? (entry || '----') : 'BLOQ';
+    const field = isDataMode(s) ? document.getElementById('osCredential') : isTerminalMode(s) ? document.getElementById('domCredential') : null;
+    if (field && field.value !== entry) field.value = entry;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    const target = e.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    const s = AirsoftBus.read();
+    if (!isKeyboardPending(s) || !popupLayer.hidden) return;
+    const email = s.pending.type === 'dataEmail';
+    if (e.key === 'Enter') { e.preventDefault(); validate(); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); entry = entry.slice(0, -1); }
+    else if (e.key === 'Delete') { e.preventDefault(); entry = ''; }
+    else if ((email ? /^[a-zA-Z0-9@._+\-]$/ : /^[0-9]$/).test(e.key)) {
+      e.preventDefault(); if (entry.length < (email ? 254 : 8)) entry += e.key;
+    } else return;
+    updateDisplay();
+  });
+  let validating = false;
+  const secretForPending = { arm:'armCode', defuse:'defuseCode', dataAccess:'armCode', dataAdmin:'defuseCode', dataDecrypt:'dataDecryptCode', terminalCaptureCode:'terminalCaptureCode', terminalValidationCode:'terminalValidationCode' };
+  async function validate() {
+    if (validating) return;
     const s = AirsoftBus.read();
     if (!canOperateDevice(s)) { showPopup('Aparelho bloqueado', 'Aguarde a aprovação, o vínculo correto e o início da partida.', 'Bomba'); return; }
     if (!s.pending) { showPopup('Sem solicitação', 'Nenhuma ação está aguardando senha nesta bomba.', 'Bloqueado'); entry = ''; updateDisplay(); return; }
     if (!s.running || s.finished) { showPopup('Jogo inativo', 'O teclado só valida senha durante uma partida ativa.', 'Bloqueado'); entry = ''; updateDisplay(); return; }
     if (!isDataMode(s) && s.pending.type === 'arm' && s.bombSeconds != null) { showPopup('Arme bloqueado', 'A bomba já está em contagem.', 'Bloqueado'); entry = ''; updateDisplay(); return; }
     if (!isDataMode(s) && s.pending.type === 'defuse' && s.bombSeconds == null) { showPopup('Desarme bloqueado', 'A bomba ainda não está armada.', 'Bloqueado'); entry = ''; updateDisplay(); return; }
-    const expected = s.pending.type === 'dataAccess' ? s.armCode : s.pending.type === 'dataAdmin' ? s.defuseCode : s.pending.type === 'dataDecrypt' ? s.dataDecryptCode : s.pending.type === 'dataEmail' ? s.dataRecipient : s.pending.type === 'terminalCaptureCode' ? s.terminalCaptureCode : s.pending.type === 'terminalValidationCode' ? s.terminalValidationCode : s.pending.type === 'arm' ? s.armCode : s.defuseCode;
-    const validEntry = s.pending.type === 'dataEmail' ? entry.toLowerCase() === String(expected).toLowerCase() : entry === expected;
+    // Online the real code stays on the server; AirsoftSecrets asks it without revealing the value.
+    let validEntry;
+    if (s.pending.type === 'dataEmail') validEntry = entry.toLowerCase() === String(s.dataRecipient).toLowerCase();
+    else {
+      validating = true;
+      try { validEntry = await AirsoftSecrets.check(secretForPending[s.pending.type] || 'defuseCode', entry, s); }
+      catch (error) { showPopup('Não foi possível conferir', error.message || 'Tente novamente.', 'Alerta'); entry = ''; updateDisplay(); return; }
+      finally { validating = false; }
+      // The request may have changed while the server answered.
+      if (JSON.stringify(AirsoftBus.read().pending) !== JSON.stringify(s.pending)) { entry = ''; updateDisplay(); return; }
+    }
     if (!validEntry) {
       AirsoftBus.update(st => {
         if (st.penaltyEnabled && st.penaltySeconds > 0) {
@@ -1072,11 +1118,11 @@
     else if (entry.length < 32) entry += e.target.textContent;
     updateDisplay();
   });
-  laptopFolders.addEventListener('click', e => {
+  laptopFolders.addEventListener('dblclick', e => {
     const card = e.target.closest('[data-folder-index]');
     if (!card) return;
     const s = AirsoftBus.read();
-    if (!isDataMode(s) || s.dataStage !== 'folderPick') return;
+    if (!canOperateDevice(s) || !isDataMode(s) || s.dataStage !== 'folderPick') return;
     const selected = Number(card.dataset.folderIndex);
     const correct = Number.isInteger(s.dataCorrectFolder) ? s.dataCorrectFolder : 1;
     if (selected !== correct) {
@@ -1092,6 +1138,25 @@
       st.notice = { kind: 'Notebook', title: 'Pasta correta', body: 'A pasta alvo foi aberta. O download pode ser solicitado pelo celular.' };
     });
     AirsoftBus.log('Pasta alvo selecionada no notebook.');
+  });
+  document.getElementById('osCredential').addEventListener('input', e => {
+    if (!isKeyboardPending(AirsoftBus.read())) return;
+    entry = e.target.value; updateDisplay();
+  });
+  document.getElementById('osCredentialPanel').addEventListener('submit', e => {
+    e.preventDefault(); if (!isKeyboardPending(AirsoftBus.read())) return;
+    entry = document.getElementById('osCredential').value; validate();
+    document.getElementById('osCredential').value = entry;
+  });
+  document.getElementById('domCredential').addEventListener('input', e => {
+    if (!isTerminalMode(AirsoftBus.read()) || !isKeyboardPending(AirsoftBus.read())) return;
+    entry = e.target.value; updateDisplay();
+  });
+  document.getElementById('domCredentialForm').addEventListener('submit', e => {
+    e.preventDefault(); const s = AirsoftBus.read();
+    if (!isTerminalMode(s) || !isKeyboardPending(s)) return;
+    entry = document.getElementById('domCredential').value; validate();
+    document.getElementById('domCredential').value = entry;
   });
   AirsoftBus.subscribe(render);
 </script>

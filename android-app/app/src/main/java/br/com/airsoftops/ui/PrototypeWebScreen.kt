@@ -94,18 +94,13 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
                     view: WebView,
                     request: WebResourceRequest
                 ): Boolean {
-                    val url = request.url.toString()
-                    if (url.contains("airsoft.local") || url.contains("netlify.app")) {
-                        return false
-                    }
-                    if (url.contains("accounts.google.com") || url.contains("supabase.co/auth") || url.contains("provider=google")) {
-                        try {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                            context.startActivity(intent)
-                        } catch (_: Exception) {}
-                        return true
-                    }
-                    return false
+                    // Only the app's own pages run inside the WebView (they can call the native bridges).
+                    // Anything else, including Google/Supabase sign-in, opens in the system browser.
+                    if (!request.isForMainFrame || isTrustedAppUrl(request.url)) return false
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, request.url))
+                    } catch (_: Exception) {}
+                    return true
                 }
                 override fun shouldInterceptRequest(
                     view: WebView,
@@ -204,6 +199,10 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
 
                 override fun onPermissionRequest(request: PermissionRequest) {
                     activity?.runOnUiThread {
+                        if (!isTrustedAppUrl(request.origin)) {
+                            request.deny()
+                            return@runOnUiThread
+                        }
                         val requestsCamera = request.resources.contains(
                             PermissionRequest.RESOURCE_VIDEO_CAPTURE
                         )
@@ -222,7 +221,7 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
                     origin: String,
                     callback: GeolocationPermissions.Callback
                 ) {
-                    val granted = context.checkSelfPermission(
+                    val granted = isTrustedAppUrl(Uri.parse(origin)) && context.checkSelfPermission(
                         Manifest.permission.ACCESS_FINE_LOCATION
                     ) == PackageManager.PERMISSION_GRANTED
                     callback.invoke(origin, granted, false)
@@ -314,13 +313,24 @@ private class AppSoundBridge(context: Context) {
                 "locator" -> 160
                 else -> 45
             }
-            val generator = ToneGenerator(stream, if (kind == "button") 55 else 100)
+            // ToneGenerator can fail when the audio system is busy; a missing beep must not crash the app.
+            val generator = runCatching { ToneGenerator(stream, if (kind == "button") 55 else 100) }.getOrNull()
+                ?: return@post
             generator.startTone(tone, duration)
             handler.postDelayed({
                 generator.release()
             }, duration.toLong() + 80L)
         }
     }
+}
+
+private const val APP_HOST = "warm-hummingbird-8988f6.netlify.app"
+
+/** True only for https pages served by the app itself (bundled assets or the official site). */
+internal fun isTrustedAppUrl(uri: Uri?): Boolean {
+    if (uri == null || uri.scheme != "https") return false
+    val host = uri.host ?: return false
+    return host == "airsoft.local" || host == APP_HOST
 }
 
 private fun bundledAssetResponse(

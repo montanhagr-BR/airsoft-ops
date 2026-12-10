@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Montanha Bomb System — Teste integrado</title>
+<script src="local-test-runtime.js"></script><script src="airsoft-shared.js?v=20261209-senhas"></script>
+<link rel="stylesheet" href="teste-integrado.css?v=20261013-1">
+<script src="teste-integrado.js?v=20261013-1" defer></script>
+</head>
+<body>
+<header class="testHeader"><div><span class="eyebrow">MONTANHA BOMB SYSTEM / LABORATÓRIO LOCAL</span><h1>Teste integrado do sistema</h1><p>Controle, Artefato e Jogador na mesma operação. Alterações restritas a esta demonstração.</p></div><span id="testStatus" role="status">Carregando telas…</span></header>
+<section class="testToolbar" aria-label="Configurar demonstração"><label>Modo<select id="testMode"><option value="Bomba clássica">Bomba clássica</option><option value="Roubo de dados">Captura de dados</option><option value="Dominação de terminal">Dominação de terminal</option></select></label><label>Jogador em teste<select id="testTeam"><option value="terrorist">Bravo / Time 2</option><option value="ct">Alpha / Time 1</option></select></label><label class="check"><input id="testQuick" type="checkbox" checked>Ações rápidas</label><label class="check"><input id="testQr" type="checkbox" checked>Validar QR</label><label class="check"><input id="testAudio" type="checkbox">Áudio</label><button id="testPrepare">Preparar cenário</button><button class="primary" id="testStart" disabled>Iniciar pelo Controle</button><button id="testGive" disabled>Entregar senha pelo Controle</button><button id="testReset">Reiniciar teste</button><a class="manualLink" href="manual-usuario.html" target="_blank" rel="noopener">Manual de instruções</a><button id="testAll" hidden>Mostrar as três telas</button></section>
+<div class="testSummary"><span id="testPhase">Aguardando início</span><span id="testState">Preparação</span><span id="testTime">18:00</span></div>
+<details class="testGuide" open><summary>Como testar a interação</summary><div><p>1. Escolha o modo e clique em <b>Preparar cenário</b>. Inicie pelo botão acima ou pela tela Controle.</p><p>2. Entregue a senha pelo Controle ou use <b>Decodificar</b> no Jogador. Na aba <b>Terminal</b>, peça a ação. Confirme ou digite a credencial na tela Artefato.</p><p>3. Acompanhe o resultado nas três telas. Use <b>Ampliar</b> para operar cada painel com mais espaço. Clique dentro da tela para usar o teclado do PC; <b>Enter</b> confirma e <b>Backspace</b> apaga.</p><p id="testCredentials"></p></div></details>
+<main class="testWorkspace" id="testWorkspace">
+<section class="testPanel" data-panel="controller"><div class="panelHeader"><div><b>01 / Controle</b><small>Configuração e cronômetro</small></div><button data-focus="controller">Ampliar</button></div><iframe id="controllerFrame" title="Controle da operação" sandbox="allow-scripts allow-same-origin allow-forms" allow="autoplay" referrerpolicy="no-referrer"></iframe></section>
+<section class="testPanel" data-panel="artifact"><div class="panelHeader"><div><b>02 / Artefato</b><small>Bomba, notebook ou terminal</small></div><button data-focus="artifact">Ampliar</button></div><iframe id="artifactFrame" title="Artefato da operação" sandbox="allow-scripts allow-same-origin allow-forms" allow="autoplay" referrerpolicy="no-referrer"></iframe></section>
+<section class="testPanel" data-panel="player"><div class="panelHeader"><div><b>03 / Jogador</b><small id="playerPanelTeam">Bravo / Time 2</small></div><button data-focus="player">Ampliar</button></div><iframe id="playerFrame" title="Celular do jogador" sandbox="allow-scripts allow-same-origin allow-forms" allow="autoplay" referrerpolicy="no-referrer"></iframe></section>
+</main>
+<p id="testError" role="alert" hidden></p>
+<footer>Teste local • QR validado pelo fluxo de demonstração • GPS e serviços online desativados</footer>
+</body></html>

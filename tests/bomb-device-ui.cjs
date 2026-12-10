@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root=path.resolve(__dirname,'../outputs'),evidence=path.resolve(__dirname,'../work/revisao-bombas');fs.mkdirSync(evidence,{recursive:true});
-let state={operationName:'Teste de bomba',mode:'Bomba clássica',running:false,finished:false,bombDevices:[],players:[],team1Name:'Azul',team2Name:'Vermelho',qrStageNonce:1,resetId:1,resultSeconds:90,armCode:'1234',defuseCode:'5678',bombSequenceIndex:0,bombSequence:[{id:'b1',name:'Alpha',armCode:'1234',defuseCode:'5678',resultSeconds:90},{id:'b2',name:'Bravo',armCode:'4444',defuseCode:'9999',resultSeconds:120}]},revision=0;
+let state={operationName:'Teste de bomba',mode:'Bomba clássica',running:false,finished:false,bombDevices:[],players:[{id:'P-player',name:'Operador CT',status:'approved',team:'ct'}],team1Name:'Azul',team2Name:'Vermelho',qrStageNonce:1,resetId:1,resultSeconds:90,armCode:'1234',defuseCode:'5678',bombSequenceIndex:0,bombSequence:[{id:'b1',name:'Alpha',armCode:'1234',defuseCode:'5678',resultSeconds:90},{id:'b2',name:'Bravo',armCode:'4444',defuseCode:'9999',resultSeconds:120}]},revision=0;
 const events=[],history=[];
 async function waitServer(predicate){const deadline=Date.now()+10000;while(!predicate()&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));assert.ok(predicate(),'Backend did not confirm the action')}
 const result=()=>({data:{state,controller_id:'owner',status:state.finished?'finished':state.running?'running':'setup',state_version:revision}});

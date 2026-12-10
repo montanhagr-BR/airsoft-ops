@@ -1,0 +1,25 @@
+.billingPage #metrics { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px; }
+.billingPage #metrics .opCard { margin:0;padding:16px; }
+.billingPage #metrics strong { display:block;font-size:26px; }
+.billingTabs { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.billingToolbar { grid-template-columns:minmax(180px,1.2fr) minmax(150px,.8fr) auto; }
+.billingList { display:grid;gap:12px;margin-top:12px; }
+.billRow { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid #3d382b;background:#14140f; }
+.billRow b { font-size:17px; }
+.billRow small { display:block;color:#c3b8a1;margin-top:4px;overflow-wrap:anywhere; }
+.billRow .adminActions { margin:0;justify-content:flex-end; }
+.billRow .adminActions button { min-height:40px;padding:8px 12px; }
+.tag { display:inline-block;padding:2px 8px;margin-left:8px;font-size:12px;font-weight:700;text-transform:uppercase;border:1px solid currentColor;vertical-align:middle; }
+.tag.paid,.tag.admin { color:#7fd17f; } .tag.trial { color:#d9c065; } .tag.expired,.tag.pending { color:#ff8a6b; }
+.tag.courtesy,.tag.waived { color:#8fc4ff; } .tag.none { color:#aaa; }
+.eventSummary { display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;color:#d8cdb4; }
+.billingFilter { display:grid;gap:8px;max-width:260px;margin-top:16px; }
+.billingDialog { max-width:440px;width:calc(100% - 32px);background:#14130e;color:#f0e6cf;border:1px solid #ef6817;padding:22px; }
+.billingDialog::backdrop { background:#000b; }
+.billingDialog textarea { width:100%;box-sizing:border-box;font:13px Consolas,monospace;resize:none; }
+.billingDialog label { display:grid;gap:6px; }
+.chargeQr { display:grid;place-items:center;margin:8px 0 14px; }
+.chargeQr svg { max-width:100%;height:auto; }
+.checkLine { display:flex !important;align-items:center;gap:10px; }
+.checkLine input { width:20px;height:20px; }
+@media(max-width:600px) { .billRow { grid-template-columns:1fr; } .billRow .adminActions { justify-content:stretch; } .billingToolbar { grid-template-columns:1fr; } }

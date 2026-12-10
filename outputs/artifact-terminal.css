@@ -1,0 +1,122 @@
+/* Domination console: computer UI scoped to the artifact's terminal mode. */
+html.mobileApp body.terminalMode,body.terminalMode { overflow:auto !important; background:#0b111b !important; }
+body.terminalMode main { padding:0; display:block; background:#0b111b !important; }
+body.terminalMode .device { display:block; width:100% !important; min-height:100dvh; padding:0; margin:0; border:0 !important; outline:0; border-radius:0; background:none !important; box-shadow:none !important; }
+body.terminalMode .device::before,body.terminalMode .device::after,body.terminalMode .device .center::before { display:none !important; }
+body.terminalMode .device .center { display:block !important; width:100%; min-height:0; padding:0 !important; background:none !important; box-shadow:none !important; border:0 !important; }
+body.terminalMode .artifactStatusBar,body.terminalMode .device #phase,body.terminalMode .device .timers,body.terminalMode .device > .badges,body.terminalMode .device .keypad { display:none !important; }
+body.terminalMode .device .terminalScreen { --dom-accent:#8da8c2; display:flex; flex-direction:column; width:100%; min-height:100dvh; padding:0; border:0; border-radius:0; background:#0b111b !important; box-shadow:none; color:#e7edf5; text-align:left; font:14px 'Segoe UI',Arial,sans-serif; }
+body.terminalMode .device .terminalScreen[data-owner=ct] { --dom-accent:#58a9fa; }
+body.terminalMode .device .terminalScreen[data-owner=terrorist] { --dom-accent:#f5a060; }
+body.terminalMode .device .terminalScreen[data-state=validation] { --dom-accent:#f4bf55; }
+html.cloudActive body.terminalMode .device .terminalScreen { min-height:calc(100dvh - var(--cloud-header-height,64px)); }
+body.terminalMode .device .terminalScreen *,body.terminalMode .device .terminalScreen *::before,body.terminalMode .device .terminalScreen *::after { box-sizing:border-box; text-shadow:none !important; }
+body.terminalMode .device .terminalScreen [hidden] { display:none !important; }
+body.terminalMode .device .terminalScreen button,body.terminalMode .device .terminalScreen input { font:14px 'Segoe UI',Arial,sans-serif; text-transform:none; border-radius:5px; }
+body.terminalMode .device .terminalScreen button { background:#192332 !important; color:#c8d5e6 !important; border:1px solid #304258 !important; padding:10px 16px; min-height:40px; font-weight:500; }
+body.terminalMode .device .terminalScreen button:disabled { opacity:.45; }
+body.terminalMode .device .terminalScreen button:focus-visible,body.terminalMode .device .terminalScreen input:focus-visible { outline:2px solid #75baff !important; outline-offset:2px; }
+body.terminalMode .device .terminalScreen .domHeader { display:flex; align-items:center; gap:14px; padding:20px 30px; border-bottom:1px solid #263347; background:#121b28; }
+body.terminalMode .device .terminalScreen .domAppIcon { display:grid; place-items:center; width:44px; height:44px; background:#24364c; color:#8abfff; border:1px solid #3a526e; border-radius:9px; font-size:28px; }
+body.terminalMode .device .terminalScreen .domEyebrow { color:#8fa2b8; font:11px Consolas,monospace; letter-spacing:1.3px; }
+body.terminalMode .device .terminalScreen .domHeader h2 { margin:5px 0 0; font-size:20px; font-weight:600; color:#e7edf5; text-transform:none; }
+body.terminalMode .device .terminalScreen .domSession { margin-left:auto; color:#a8bed6; border:1px solid #30445c; background:#172437; padding:7px 10px; border-radius:4px; font:11px Consolas,monospace; }
+body.terminalMode .device .terminalScreen .domNav { display:flex; align-items:center; gap:8px; padding:0 30px; min-height:54px; background:#0f1723; border-bottom:1px solid #263347; }
+body.terminalMode .device .terminalScreen .domNav button { height:54px; background:none !important; border:0 !important; border-bottom:2px solid transparent !important; border-radius:0; font-size:13px; }
+body.terminalMode .device .terminalScreen .domNav button[aria-pressed=true] { color:#87bfff !important; border-bottom-color:#75baff !important; }
+body.terminalMode .device .terminalScreen .domNav>span { margin-left:auto; color:#61758d; font:10px Consolas,monospace; letter-spacing:1px; }
+body.terminalMode .device .terminalScreen .domTelemetry { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:24px 30px; border:1px solid #263347; background:#121b28; border-radius:8px; }
+body.terminalMode .device .terminalScreen .domTelemetry>div { padding:18px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px; border-right:1px solid #263347; }
+body.terminalMode .device .terminalScreen .domTelemetry>div:last-child { border-right:0; }
+body.terminalMode .device .terminalScreen .domTelemetry span { color:#8fa2b8; font-size:10px; letter-spacing:.8px; }
+body.terminalMode .device .terminalScreen .domTelemetry b { color:#e7edf5; font:24px Consolas,monospace; }
+body.terminalMode .device .terminalScreen[data-state=validation] #domValidationTime { color:#f4bf55; }
+body.terminalMode .device .terminalScreen .domLayout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:22px; padding:0 30px 24px; flex:1; align-items:start; }
+body.terminalMode .device .terminalScreen .domMonitor { display:grid; gap:20px; min-width:0; }
+body.terminalMode .device .terminalScreen .domOwnership { border:1px solid #2b3c51; border-radius:8px; background:radial-gradient(ellipse at 50% 20%,#20374c65,transparent 75%),#121b28; padding:24px; display:grid; justify-items:center; text-align:center; }
+body.terminalMode .device .terminalScreen .domOwnerHeading { display:flex; width:100%; align-items:center; justify-content:space-between; gap:12px; }
+body.terminalMode .device .terminalScreen #captureRing { display:block; width:auto; height:auto; padding:6px 10px; border:1px solid var(--dom-accent); border-radius:4px; background:none; box-shadow:none; font:10px Consolas,monospace; color:var(--dom-accent); }
+body.terminalMode .device .terminalScreen .domServer { display:grid; gap:5px; width:90px; margin:24px 0 20px; padding:8px; border:1px solid #465d76; border-radius:7px; background:#0b1420; }
+body.terminalMode .device .terminalScreen .domServer i { position:relative; display:block; height:18px; border:1px solid #33475f; border-radius:3px; background:#203044; }
+body.terminalMode .device .terminalScreen .domServer i::before { content:''; position:absolute; left:7px; top:6px; width:5px; height:5px; border-radius:50%; background:var(--dom-accent); box-shadow:10px 0 0 #52657b; }
+body.terminalMode .device .terminalScreen .domServer i::after { content:''; position:absolute; right:6px; top:6px; width:21px; height:4px; background:#4b5c70; }
+body.terminalMode .device .terminalScreen .domOwnerLabel { color:#8fa2b8; font-size:12px; }
+body.terminalMode .device .terminalScreen #terminalOwner { max-width:100%; overflow-wrap:anywhere; margin:10px 0; font-size:clamp(28px,3.4vw,44px); font-weight:600; color:var(--dom-accent); text-transform:none; }
+body.terminalMode .device .terminalScreen #terminalHint { color:#acbbcf; margin:0; max-width:540px; font-size:14px; line-height:1.6; }
+body.terminalMode .device .terminalScreen .domLease { margin-top:24px; width:min(100%,480px); text-align:left; }
+body.terminalMode .device .terminalScreen .domLease>span { color:#8fa2b8; font-size:11px; }
+body.terminalMode .device .terminalScreen .domLease>div { height:4px; background:#27364a; margin-top:10px; overflow:hidden; border-radius:4px; }
+body.terminalMode .device .terminalScreen .domLease i { display:block; height:100%; background:var(--dom-accent); transition:width .3s; }
+body.terminalMode .device .terminalScreen .terminalScores { align-items:stretch; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; border:0; background:none; padding:0; }
+body.terminalMode .device .terminalScreen .domTeam { padding:22px; border:1px solid #263347; background:#121b28; border-radius:8px; min-width:0; }
+body.terminalMode .device .terminalScreen .domTeam>div:first-child { border:0; padding:0; background:none; text-transform:none; display:flex; align-items:center; gap:8px; color:#b9c8da; font-size:12px; }
+body.terminalMode .device .terminalScreen .domTeam>div:first-child b { margin-left:auto; color:#8296ae; font:9px Consolas,monospace; }
+body.terminalMode .device .terminalScreen .domTeamDot { width:7px; height:7px; background:#58a9fa; border-radius:50%; flex-shrink:0; }
+body.terminalMode .device .terminalScreen .terrorist .domTeamDot { background:#f5a060; }
+body.terminalMode .device .terminalScreen .domTeam strong { display:block; margin:16px 0; font:36px Consolas,monospace; color:#58a9fa; }
+body.terminalMode .device .terminalScreen .terrorist strong { color:#f5a060; }
+body.terminalMode .device .terminalScreen .domScoreTrack { display:block; padding:0; border:0; gap:0; height:5px; overflow:hidden; border-radius:3px; background:#243247; }
+body.terminalMode .device .terminalScreen .domScoreTrack i { display:block; height:100%; background:#58a9fa; transition:width .3s; }
+body.terminalMode .device .terminalScreen .terrorist .domScoreTrack i { background:#f5a060; }
+body.terminalMode .device .terminalScreen .domTeam p { text-transform:none; margin:12px 0 0; font-size:11px; color:#8296ae; }
+body.terminalMode .device .terminalScreen .domAccess,body.terminalMode .device .terminalScreen .domEvents { padding:22px; background:#121b28; border:1px solid #263347; border-radius:8px; }
+body.terminalMode .device .terminalScreen .domSectionTitle { display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid #263347; padding-bottom:16px; }
+body.terminalMode .device .terminalScreen .domSectionTitle h3 { margin:0; font-weight:500; color:#e7edf5; font-size:14px; }
+body.terminalMode .device .terminalScreen .domSectionTitle>span { color:#8296ae; font:9px Consolas,monospace; }
+body.terminalMode .device .terminalScreen .domAccess>p { color:#a7b8cd; font-size:12px; line-height:1.6; margin:16px 0; }
+body.terminalMode .device .terminalScreen #domQrSlot { display:grid; justify-items:center; gap:12px; padding:12px 0 24px; }
+body.terminalMode .device .terminalScreen .qrTitle { display:block !important; position:static !important; color:#8296ae; font:10px Consolas,monospace; }
+body.terminalMode .device .terminalScreen .qr { position:relative !important; inset:auto !important; transform:none !important; width:144px !important; height:144px !important; margin:0 !important; padding:12px; border-radius:4px; border:1px solid #fff !important; background:#fff !important; box-shadow:none !important; }
+body.terminalMode .device .terminalScreen .qr::before { display:none !important; }
+body.terminalMode .device .terminalScreen #domCredentialForm { display:grid; gap:10px; }
+body.terminalMode .device .terminalScreen #domCredentialForm label { font-size:12px; color:#a7b8cd; text-transform:none; }
+body.terminalMode .device .terminalScreen #domCredential { width:100%; min-height:42px; background:#0b1420 !important; border:1px solid #344b65 !important; color:#e7edf5 !important; padding:10px 12px; font-size:14px; }
+body.terminalMode .device .terminalScreen #domCredentialSubmit { color:#081623 !important; background:#75baff !important; border-color:#75baff !important; }
+body.terminalMode .device .terminalScreen #domCredentialHint { color:#8296ae; font-size:11px; line-height:1.5; }
+body.terminalMode .device .terminalScreen .domProtocol { border-top:1px solid #263347; padding-top:20px; margin-top:20px; }
+body.terminalMode .device .terminalScreen .domProtocol>span { font:10px Consolas,monospace; color:#61758d; }
+body.terminalMode .device .terminalScreen .domProtocol p { color:#8296ae; font-size:11px; line-height:1.6; margin-bottom:0; }
+body.terminalMode .device .terminalScreen .domFooter { display:flex; align-items:center; gap:20px; justify-content:space-between; border-top:1px solid #263347; background:#0f1723; padding:12px 30px; font:10px Consolas,monospace; color:#61758d; }
+body.terminalMode .device .terminalScreen .domFooter i { display:inline-block; width:5px; height:5px; margin-right:5px; border-radius:50%; background:#6bc9a6; }
+body.terminalMode .device .terminalScreen #domEventList { list-style:none; padding:0; margin:0; }
+body.terminalMode .device .terminalScreen #domEventList li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid #263347; color:#b9c8da; font-size:13px; line-height:1.6; }
+body.terminalMode .device .terminalScreen #domEventList time { color:#61758d; font:12px Consolas,monospace; min-width:64px; padding-top:4px; }
+body.terminalMode .popup { background:#162232 !important; color:#e7edf5 !important; border:1px solid #3a526e !important; border-radius:8px; box-shadow:0 24px 80px #0009 !important; }
+body.terminalMode .popup h2 { color:#e7edf5 !important; text-transform:none; font-size:22px; font-weight:500; }
+body.terminalMode .popup p,body.terminalMode .popup strong { color:#a7b8cd !important; }
+body.terminalMode .popup button { min-height:42px; border-radius:4px; color:#e7edf5 !important; border:1px solid #3a526e !important; background:#24364c !important; }
+body.terminalMode .popup button.primary { background:#75baff !important; color:#081623 !important; }
+body.terminalMode .progressTrack { background:#293c51 !important; border:0 !important; }
+body.terminalMode .progressFill { background:#75baff !important; }
+body.terminalMode .progressMeta { color:#a7b8cd; }
+@media(max-width:1000px) {
+ body.terminalMode .device .terminalScreen .domLayout { grid-template-columns:minmax(0,1fr) 280px; gap:16px; padding:0 20px 20px; }
+ body.terminalMode .device .terminalScreen .domTelemetry { margin:20px; }
+ body.terminalMode .device .terminalScreen .domTelemetry>div { padding:16px; flex-direction:column; align-items:start; gap:8px; }
+ body.terminalMode .device .terminalScreen .domOwnership { padding:18px; }
+ body.terminalMode .device .terminalScreen .domTeam { padding:16px; }
+ body.terminalMode .device .terminalScreen .domOwnerHeading { flex-wrap:wrap; }
+ body.terminalMode .device .terminalScreen .domTeam>div:first-child { flex-wrap:wrap; min-height:38px; }
+}
+@media(max-width:640px) {
+ body.terminalMode .device .terminalScreen .domHeader { padding:16px; flex-wrap:wrap; }
+ body.terminalMode .device .terminalScreen .domHeader h2 { font-size:17px; }
+ body.terminalMode .device .terminalScreen .domSession { margin:0; }
+ body.terminalMode .device .terminalScreen .domNav { padding:0 8px; }
+ body.terminalMode .device .terminalScreen .domNav>span { display:none; }
+ body.terminalMode .device .terminalScreen .domNav button { padding:8px 12px; font-size:12px; }
+ body.terminalMode .device .terminalScreen .domTelemetry { margin:16px; }
+ body.terminalMode .device .terminalScreen .domTelemetry>div { padding:12px 8px; }
+ body.terminalMode .device .terminalScreen .domTelemetry span { font-size:8px; }
+ body.terminalMode .device .terminalScreen .domTelemetry b { font-size:22px; }
+ body.terminalMode .device .terminalScreen .domLayout { grid-template-columns:minmax(0,1fr); padding:0 16px 16px; }
+ body.terminalMode .device .terminalScreen .domFooter { padding:12px 16px; flex-wrap:wrap; gap:12px; }
+ body.terminalMode .device .terminalScreen .domTeam strong { font-size:30px; }
+}
+@media(max-height:500px) and (min-width:641px) {
+ body.terminalMode .device .terminalScreen .domHeader { padding:12px 20px; }
+ body.terminalMode .device .terminalScreen .domTelemetry { margin:14px 20px; }
+ body.terminalMode .device .terminalScreen .domTelemetry>div { padding:12px; flex-direction:row; align-items:center; }
+ body.terminalMode .device .terminalScreen .domServer { margin:16px 0; }
+}
+

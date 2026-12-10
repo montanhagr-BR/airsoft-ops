@@ -7,11 +7,13 @@
   <link rel="stylesheet" href="airsoft-cloud.css?v=20261005-paridade">
   <script src="supabase-config.js?v=20260930-1"></script>
   <script src="supabase.js?v=20260930-1"></script>
-  <script src="airsoft-shared.js?v=20261002-9"></script>
+  <script src="airsoft-shared.js?v=20261209-senhas"></script>
   <script src="airsoft-audio.js?v=20261007-explosao"></script>
-  <script src="maps-config.js?v=20261002-google-1"></script>
-  <script src="airsoft-maps.js?v=20261002-field-1"></script>
-  <script src="airsoft-cloud.js?v=20261006-forcas-paridade" defer></script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="maps-config.js?v=20261210-esri"></script>
+  <script src="airsoft-maps.js?v=20261210-esri"></script>
+  <script src="airsoft-cloud.js?v=20261209-senhas" defer></script>
   <style>
     * { box-sizing: border-box; }
     html { min-width: 0; overflow-x: hidden; }
@@ -96,7 +98,15 @@
     .mapMarker.terrorist { border-radius:2px; }
     .mapMarker.artifact { border-radius:2px; background:#c69b2b !important; color:#111; transform:translate(-50%,-50%) rotate(45deg); }
     .mapMarker.artifact span { transform:rotate(-45deg); }
-    .mapPlanner { display:grid; grid-template-columns:repeat(5,minmax(120px,1fr)); gap:8px; margin:12px 0; }
+    .mapTopBar { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:8px; margin:12px 0 8px; }
+    .mapTopBar select { width:100%; }
+    .areaLabel { position:absolute; transform:translate(-50%,-50%); color:#f4dda0; font:700 10px Consolas,monospace; pointer-events:none; text-shadow:0 1px 2px #000; }
+    .tacticalMap.placing { cursor:crosshair; outline:2px solid #e4b83f; outline-offset:-2px; }
+    .mapHelp { margin:6px 0 8px; color:#c9d3c2; font-size:13px; }
+    .mapLegend { margin-top:8px; }
+    .mapSecondary { margin-top:10px; }
+    .areaFields { display:grid; grid-template-columns:minmax(140px,1fr) minmax(110px,auto) minmax(120px,auto); gap:6px; align-items:center; min-width:0; flex:1; }
+    .mapPlanner { display:grid; grid-template-columns:repeat(3,minmax(120px,1fr)); gap:8px; margin:8px 0; }
     .mapPlanner label { min-width:0; }
     .mapPlanner input,.mapPlanner select { width:100%; }
     .mapPlannerActions { display:flex; min-width:0; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
@@ -168,6 +178,9 @@
       .modeHero label { grid-template-columns: minmax(150px, .55fr) 1fr; }
       .mapPlanner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .mapPlanner label:first-child { grid-column: 1 / -1; }
+      .mapTopBar { grid-template-columns:minmax(0,1fr); }
+      .areaFields { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+      .areaFields input { grid-column:1 / -1; }
       .panel, .section { min-width: 0; }
       aside.panel, .commandCenter { position: static; }
     }
@@ -317,19 +330,24 @@
       </div>
       <div class="section" id="mapControlSection">
         <div class="sectionHead"><div><h2>Rastreamento da partida</h2><p>Posições relativas recebidas dos celulares aprovados e do artefato.</p></div><span class="sectionTag">Mapa</span></div>
-        <div class="two"><label>Exibir no mapa <select id="mapTeamFilter"><option value="all">Todos</option><option value="ct">Time 1</option><option value="terrorist">Time 2</option></select></label><div class="mapLegend"><span>● Time 1</span><span>■ Time 2</span><span>◆ Artefato</span></div></div>
-        <div class="mapPlanner">
-          <label>Ferramenta<select id="mapPlacementTool"><option value="none">Somente visualizar</option><option value="boundary">1. Desenhar Limite do Campo (Campo)</option><option value="polygon_area">2. Desenhar Área (Safe Zone / Objetivo / Risco)</option><option value="ct">3. Base Time 1 (Início)</option><option value="terrorist">4. Base Time 2 (Início)</option><option value="artifact">5. Posição Inicial da Bomba</option></select></label>
+        <div class="mapTopBar"><label>Ferramenta<select id="mapPlacementTool"><option value="none">Somente visualizar</option><option value="boundary">1. Desenhar limite do campo</option><option value="polygon_area">2. Desenhar área (objetivo, risco, segura)</option><option value="ct">3. Base do Time 1</option><option value="terrorist">4. Base do Time 2</option><option value="artifact">5. Posição inicial da bomba</option><option value="field_image">6. Imagem do campo (drone ou croqui)</option></select></label><label>Exibir no mapa <select id="mapTeamFilter"><option value="all">Todos</option><option value="ct">Time 1</option><option value="terrorist">Time 2</option></select></label></div>
+        <div class="mapPlanner" id="areaFields" hidden>
           <label>Nome da área<input id="tacticalAreaName" maxlength="32" value="Ponto estratégico"></label>
           <label>Tipo<select id="tacticalAreaType"><option value="objective">Objetivo</option><option value="risk">Risco</option><option value="safe">Área segura</option><option value="restricted">Restrita</option></select></label>
           <label>Visível para<select id="tacticalAreaVisibility"><option value="all">Todos</option><option value="ct">Somente Time 1</option><option value="terrorist">Somente Time 2</option><option value="controller">Somente Controlador</option></select></label>
-          <label>Raio da área<select id="tacticalAreaRadius" hidden><option value="50" selected>50 metros</option></select></label>
+          <select id="tacticalAreaRadius" hidden aria-hidden="true"><option value="50" selected>50 metros</option></select>
         </div>
-        <div class="mapPlannerActions"><button id="centerMapOnMe" type="button">Minha localização</button><button id="clearStartPositions" type="button">Limpar bases</button><button id="clearTacticalAreas" class="danger" type="button">Limpar áreas</button><span class="muted">Use a imagem de satélite, escolha uma ferramenta e toque no local desejado.</span></div>
-        <div class="organizationLegend" id="organizationLegend"></div>
-        <p id="fieldDrawingHelp" class="muted" role="status">Escolha uma ferramenta e clique no mapa. Para os limites, marque pelo menos 3 pontos e feche o contorno.</p>
-        <div class="mapPlannerActions"><button id="finishFieldBoundary" type="button">Fechar contorno</button><button id="undoFieldBoundary" type="button">Desfazer último ponto</button><button id="clearFieldBoundary" type="button">Limpar limite</button></div>
+        <div class="mapPlanner" id="imageFields" hidden>
+          <label>Imagem do campo<input id="fieldImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label>Transparência<input id="fieldImageOpacity" type="range" min="0.2" max="1" step="0.05" value="0.85"></label>
+          <button id="removeFieldImage" class="danger" type="button">Remover imagem</button>
+        </div>
+        <p id="fieldDrawingHelp" class="mapHelp" role="status">Escolha uma ferramenta e clique no mapa. Para os limites, marque pelo menos 3 pontos e feche o contorno.</p>
+        <div class="mapPlannerActions" id="drawActions" hidden><button id="finishFieldBoundary" class="primary" type="button">Fechar contorno</button><button id="undoFieldBoundary" type="button">Desfazer último ponto</button><button id="clearFieldBoundary" type="button">Limpar limite</button></div>
         <div class="tacticalMap" id="controlTeamMap"></div>
+        <div class="mapLegend"><span>● Time 1</span><span>■ Time 2</span><span>◆ Artefato</span></div>
+        <div class="organizationLegend" id="organizationLegend"></div>
+        <div class="mapPlannerActions mapSecondary"><button id="fitMapField" type="button">Ver campo inteiro</button><button id="centerMapOnMe" type="button">Minha localização</button><button id="clearStartPositions" type="button">Limpar bases</button><button id="clearTacticalAreas" class="danger" type="button">Limpar áreas</button></div>
         <div class="areaList" id="tacticalAreaList"></div>
       </div>
       <div class="section">
@@ -642,8 +660,21 @@
     const minLat = Math.min(...lats), maxLat = Math.max(...lats), minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
     return points.map((p, index) => ({ ...p, x: maxLng === minLng ? 50 + (index % 3 - 1) * 9 : 8 + ((p.lng-minLng)/(maxLng-minLng))*84, y: maxLat === minLat ? 50 + (Math.floor(index/3)-.5)*9 : 92 - ((p.lat-minLat)/(maxLat-minLat))*84 }));
   }
+  // Contacts stay in the private registrations table; only the organizer loads them.
+  let playerContacts = {}, contactsKey = '', contactsLoading = false;
+  function refreshPlayerContacts(players) {
+    if (!window.AirsoftCloud || typeof AirsoftCloud.loadPlayerContacts !== 'function' || contactsLoading) return;
+    const key = players.map(p => p.id).join(',');
+    if (key === contactsKey) return;
+    contactsLoading = true; contactsKey = key;
+    AirsoftCloud.loadPlayerContacts().then(map => {
+      if (!map) { contactsKey = ''; return; } // not connected yet: try again on a later render
+      playerContacts = map; renderTeamControl(AirsoftBus.read());
+    }).catch(() => {}).finally(() => { contactsLoading = false; });
+  }
   function renderTeamControl(s) {
     const players = s.players || [];
+    refreshPlayerContacts(players);
     const now = Date.now();
     const search = playerSearch.value.trim().toLocaleLowerCase('pt-BR');
     const filtered = players.filter(p => !search || p.name.toLocaleLowerCase('pt-BR').includes(search) || (p.organization || '').toLocaleLowerCase('pt-BR').includes(search));
@@ -661,7 +692,8 @@
       const pending = p.status !== 'approved';
       const online = p.lastSeen && now - p.lastSeen < 30000;
       const selectedTeam = pendingPlayerTeams.get(p.id) || p.team;
-      return '<div class="playerRow" data-player-id="' + escapeHtml(p.id) + '"><div><b>' + escapeHtml(p.name) + '</b><br><small>' + escapeHtml(p.organization || 'Sem agremiação') + ' · ' + (pending ? 'Aguardando aprovação' : (online ? 'Online' : 'Sem sinal')) + (p.lastFix ? ' · GPS ' + escapeHtml(p.lastFix) : '') + '</small></div><select data-player-team><option value="ct"' + (selectedTeam === 'ct' ? ' selected' : '') + '>' + escapeHtml(s.team1Name) + '</option><option value="terrorist"' + (selectedTeam === 'terrorist' ? ' selected' : '') + '>' + escapeHtml(s.team2Name) + '</option></select><div><button class="primary" data-player-approve>' + (pending ? 'Aprovar' : 'Atualizar') + '</button> <button class="danger" data-player-remove>×</button></div><details class="playerData"><summary>Ver ficha básica</summary><p>Email: ' + escapeHtml(p.email || '----') + '<br>Celular: ' + escapeHtml(p.phone || '----') + '<br>Contato de emergência: ' + escapeHtml(p.emergencyName || '----') + '<br>Telefone de emergência: ' + escapeHtml(p.emergencyPhone || '----') + '</p></details></div>';
+      const contact = playerContacts[p.id] || p;
+      return '<div class="playerRow" data-player-id="' + escapeHtml(p.id) + '"><div><b>' + escapeHtml(p.name) + '</b><br><small>' + escapeHtml(p.organization || 'Sem agremiação') + ' · ' + (pending ? 'Aguardando aprovação' : (online ? 'Online' : 'Sem sinal')) + (p.lastFix ? ' · GPS ' + escapeHtml(p.lastFix) : '') + '</small></div><select data-player-team><option value="ct"' + (selectedTeam === 'ct' ? ' selected' : '') + '>' + escapeHtml(s.team1Name) + '</option><option value="terrorist"' + (selectedTeam === 'terrorist' ? ' selected' : '') + '>' + escapeHtml(s.team2Name) + '</option></select><div><button class="primary" data-player-approve>' + (pending ? 'Aprovar' : 'Atualizar') + '</button> <button class="danger" data-player-remove>×</button></div><details class="playerData"><summary>Ver ficha básica</summary><p>Email: ' + escapeHtml(contact.email || '----') + '<br>Celular: ' + escapeHtml(contact.phone || '----') + '<br>Contato de emergência: ' + escapeHtml(contact.emergencyName || '----') + '<br>Telefone de emergência: ' + escapeHtml(contact.emergencyPhone || '----') + '</p></details></div>';
     }).join('') : '<p class="muted">Nenhum jogador encontrado.</p>';
     const mapFilter = mapTeamFilter.value === 'all' ? null : mapTeamFilter.value;
     const field = s.fieldBoundary || { points: [], closed: false };
@@ -672,18 +704,30 @@
       undoFieldBoundary.disabled = !activePts.length;
       clearFieldBoundary.disabled = !activePts.length;
       fieldDrawingHelp.textContent = `Desenho da Área de Interesse: ${activePts.length} pontos marcados. Marque pelo menos 3 pontos e clique em Fechar Área de Interesse.`;
+    } else if (activeTool === 'field_image') {
+      fieldDrawingHelp.textContent = !s.fieldImage || !s.fieldImage.url ? 'Escolha a imagem do campo (foto de drone ou croqui).' :
+        (activePts.length === 1 ? 'Agora toque no canto inferior direito do campo.' : 'Toque no canto superior esquerdo do campo e depois no inferior direito para encaixar a imagem.');
+    } else if (activeTool === 'ct' || activeTool === 'terrorist' || activeTool === 'artifact') {
+      fieldDrawingHelp.textContent = (activeTool === 'artifact' ? 'Toque no mapa onde a bomba começa.' : 'Toque no mapa onde fica a base de saída do ' + (activeTool === 'ct' ? s.team1Name : s.team2Name) + '.') + ' Tocar de novo muda a posição.';
     } else {
       finishFieldBoundary.disabled = field.closed || (activePts.length < 3 && field.points.length < 3);
       undoFieldBoundary.disabled = !activePts.length && !field.points.length;
       clearFieldBoundary.disabled = !activePts.length && !field.points.length;
-      fieldDrawingHelp.textContent = (googleTacticalMap ? 'Mapa de satélite. ' : 'Mapa esquemático: posições relativas, sem coordenadas GPS. ') +
+      fieldDrawingHelp.textContent = (googleTacticalMap ? (googleTacticalMap.satellite ? 'Mapa de satélite. ' : 'Mapa sem satélite: use a ferramenta 6 para colocar a imagem do campo. ') : 'Mapa esquemático: posições relativas, sem coordenadas GPS. ') +
         (field.closed ? 'Limite do campo definido. Escolha uma ferramenta para posicionar bases, áreas e artefato.' : (activePts.length || field.points.length) + ' pontos marcados. Marque pelo menos 3 pontos e clique em Fechar contorno.');
     }
     if (googleTacticalMap) {
-      googleTacticalMap.render(s, { filter:mapFilter });
-    } else {
+      googleTacticalMap.render(s, { filter:mapFilter, autoFit: mapPlacementTool.value === 'none' });
+    } else if (!controlTeamMap.classList.contains('googleMapActive')) {
     const markers = markerPositions(s, mapFilter);
-    const areas = (s.tacticalAreas || []).map(a => '<div class="tacticalArea ' + escapeHtml(a.visibility) + '" style="left:' + a.x + '%;top:' + a.y + '%;width:' + (a.radius*2) + '%;aspect-ratio:1" title="' + escapeHtml(a.name + ' · ' + a.type) + '">' + escapeHtml(a.name) + '</div>').join('');
+    // Areas drawn as outlines (x/y points) and older circular areas (x, y, radius).
+    const areaColors = { objective:'#e4b83f', safe:'#3fa864', risk:'#dc703f', restricted:'#c94141' };
+    const schematicPoints = list => (list || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y));
+    const areaShapes = (s.tacticalAreas || []).filter(a => schematicPoints(a.points).length >= 3).map(a => '<polygon points="' + schematicPoints(a.points).map(p => p.x + ',' + p.y).join(' ') + '" fill="' + (areaColors[a.type] || '#d0b45c') + '" fill-opacity=".25" stroke="' + (areaColors[a.type] || '#d0b45c') + '" stroke-width=".5"><title>' + escapeHtml(a.name) + '</title></polygon>').join('');
+    const draft = schematicPoints(s.activeDrawingPoints);
+    const draftShape = draft.length ? '<polyline points="' + draft.map(p => p.x + ',' + p.y).join(' ') + '" fill="none" stroke="#e4b83f" stroke-width=".5" stroke-dasharray="1.5 1"/>' + draft.map(p => '<circle cx="' + p.x + '" cy="' + p.y + '" r="1.2" fill="#e4b83f"/>').join('') : '';
+    const areaLabels = (s.tacticalAreas || []).filter(a => schematicPoints(a.points).length >= 3).map(a => { const pts = schematicPoints(a.points); const cx = pts.reduce((t, p) => t + p.x, 0) / pts.length, cy = pts.reduce((t, p) => t + p.y, 0) / pts.length; return '<span class="areaLabel" style="left:' + cx.toFixed(1) + '%;top:' + cy.toFixed(1) + '%">' + escapeHtml(a.name) + '</span>'; }).join('');
+    const areas = (s.tacticalAreas || []).filter(a => Number.isFinite(a.x) && Number.isFinite(a.y)).map(a => '<div class="tacticalArea ' + escapeHtml(a.visibility) + '" style="left:' + a.x + '%;top:' + a.y + '%;width:' + (a.radius*2) + '%;aspect-ratio:1" title="' + escapeHtml(a.name + ' · ' + a.type) + '">' + escapeHtml(a.name) + '</div>').join('') + areaLabels;
     const starts = ['ct','terrorist'].map(team => {
       const p = (s.teamStartPositions || {})[team];
       if (!p) return '';
@@ -692,7 +736,7 @@
     const liveMarkers = markers.map(p => '<div class="mapMarker ' + (p.kind === 'artifact' ? 'artifact' : p.team) + '" style="left:' + p.x.toFixed(1) + '%;top:' + p.y.toFixed(1) + '%;background:' + (p.kind === 'artifact' ? '#c69b2b' : organizationColor(p.organization)) + '" title="' + escapeHtml(p.name + (p.organization ? ' · ' + p.organization : ' · Sem agremiação')) + '"><span>' + escapeHtml(p.kind === 'artifact' ? 'A' : p.name.slice(0,2).toUpperCase()) + '</span></div>').join('');
     const fieldPoints = field.points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y));
     const coordinates = fieldPoints.map(p => p.x + ',' + p.y).join(' ');
-    const outline = fieldPoints.length ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Limite do campo" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><' + (field.closed ? 'polygon' : 'polyline') + ' points="' + coordinates + '" fill="' + (field.closed ? 'rgba(239,104,23,.12)' : 'none') + '" stroke="#ef6817" stroke-width=".5"/>' + fieldPoints.map(p => '<circle cx="' + p.x + '" cy="' + p.y + '" r="1" fill="#ef6817"/>').join('') + '</svg>' : '';
+    const outline = fieldPoints.length || areaShapes || draftShape ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Limite do campo" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">' + (fieldPoints.length ? '<' + (field.closed ? 'polygon' : 'polyline') + ' points="' + coordinates + '" fill="' + (field.closed ? 'rgba(239,104,23,.12)' : 'none') + '" stroke="#ef6817" stroke-width=".5"/>' + fieldPoints.map(p => '<circle cx="' + p.x + '" cy="' + p.y + '" r="1" fill="#ef6817"/>').join('') : '') + areaShapes + draftShape + '</svg>' : '';
     const artifact = s.fieldArtifact && Number.isFinite(s.fieldArtifact.x) ? '<div class="startMarker" style="left:' + s.fieldArtifact.x + '%;top:' + s.fieldArtifact.y + '%;background:#c69b2b" title="Posição planejada do artefato">A</div>' : '';
     controlTeamMap.innerHTML = outline + areas + starts + liveMarkers + artifact + (!outline && !areas && !starts && !liveMarkers && !artifact ? '<p class="muted" style="padding:42px 12px">Escolha uma ferramenta e clique para preparar o campo.</p>' : '');
     }
@@ -700,7 +744,7 @@
     if (!activeAreaEdit) {
       tacticalAreaList.innerHTML = (s.tacticalAreas || []).map(a =>
         '<div class="areaRow" data-area-id="' + escapeHtml(a.id) + '">' +
-        '<div style="display:grid;grid-template-columns:1fr minmax(110px,auto) minmax(120px,auto);gap:6px;align-items:center;min-width:0;flex:1">' +
+        '<div class="areaFields">' +
         '<input data-area-field="name" value="' + escapeHtml(a.name) + '" placeholder="Nome da área" maxlength="32">' +
         '<select data-area-field="type">' +
           '<option value="objective"' + (a.type === 'objective' ? ' selected' : '') + '>Objetivo</option>' +
@@ -1183,6 +1227,48 @@
   rosterPrev.onclick = () => { rosterPage = Math.max(0, rosterPage - 1); renderTeamControl(AirsoftBus.read()); };
   rosterNext.onclick = () => { rosterPage += 1; renderTeamControl(AirsoftBus.read()); };
   mapTeamFilter.onchange = () => renderTeamControl(AirsoftBus.read());
+  function syncMapTools() {
+    const tool = mapPlacementTool.value;
+    areaFields.hidden = tool !== 'polygon_area';
+    imageFields.hidden = tool !== 'field_image';
+    drawActions.hidden = tool !== 'boundary' && tool !== 'polygon_area';
+    controlTeamMap.classList.toggle('placing', tool !== 'none');
+  }
+  fitMapField.onclick = () => { if (googleTacticalMap && googleTacticalMap.fit) googleTacticalMap.fit(); };
+  // Field image: shrink on the device, upload to the room's storage when online, keep it local otherwise.
+  async function shrinkImage(file) {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .82));
+  }
+  fieldImageFile.onchange = async () => {
+    const file = fieldImageFile.files && fieldImageFile.files[0];
+    if (!file) return;
+    if (AirsoftBus.read().running) { showPopup('Campo bloqueado', 'Encerre a partida antes de alterar o campo.', 'Mapa'); return; }
+    try {
+      fieldDrawingHelp.textContent = 'Preparando a imagem do campo…';
+      const blob = await shrinkImage(file);
+      let url;
+      if (window.AirsoftCloud && typeof AirsoftCloud.uploadFieldImage === 'function' && AirsoftCloud.isConnected && AirsoftCloud.isConnected()) url = await AirsoftCloud.uploadFieldImage(blob);
+      else url = await new Promise(resolve => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(blob); });
+      const center = googleTacticalMap ? googleTacticalMap.map.getBounds() : null;
+      AirsoftBus.update(s => {
+        s.fieldImage = { url, opacity:Number(fieldImageOpacity.value), bounds: s.fieldImage && s.fieldImage.bounds ? s.fieldImage.bounds :
+          center ? [[center.getSouth() + (center.getNorth() - center.getSouth()) * .2, center.getWest() + (center.getEast() - center.getWest()) * .2],
+                    [center.getNorth() - (center.getNorth() - center.getSouth()) * .2, center.getEast() - (center.getEast() - center.getWest()) * .2]] : null };
+        s.activeDrawingPoints = [];
+      });
+      AirsoftBus.log('Imagem do campo adicionada ao mapa.');
+    } catch (error) { showPopup('Imagem não enviada', error.message || 'Tente outra imagem.', 'Mapa'); }
+    finally { fieldImageFile.value = ''; }
+  };
+  fieldImageOpacity.oninput = () => AirsoftBus.update(s => { if (s.fieldImage) s.fieldImage = { ...s.fieldImage, opacity:Number(fieldImageOpacity.value) }; });
+  removeFieldImage.onclick = () => { if (AirsoftBus.read().running) return; AirsoftBus.update(s => { s.fieldImage = null; s.activeDrawingPoints = []; }); };
+  mapPlacementTool.addEventListener('change', syncMapTools);
+  syncMapTools();
   mapPlacementTool.onchange = () => {
     const tool = mapPlacementTool.value;
     AirsoftBus.update(s => {
@@ -1205,7 +1291,16 @@
     if (AirsoftBus.read().running) { showPopup('Campo bloqueado', 'Encerre a partida antes de alterar o campo.', 'Mapa'); return; }
     AirsoftBus.update(s => {
       s.activeDrawingTool = tool;
-      s.activeDrawingPoints = [...(s.activeDrawingPoints || []), point];
+      // Only the outline tools collect points; bases and the bomb are a single position.
+      if (tool === 'boundary' || tool === 'polygon_area') s.activeDrawingPoints = [...(s.activeDrawingPoints || []), point];
+      if (tool === 'field_image' && s.fieldImage && s.fieldImage.url && point.lat != null) {
+        const corners = [...(s.activeDrawingPoints || []), point];
+        if (corners.length >= 2) {
+          const [a, b] = corners.slice(-2);
+          s.fieldImage = { ...s.fieldImage, bounds:[[Math.min(a.lat, b.lat), Math.min(a.lng, b.lng)], [Math.max(a.lat, b.lat), Math.max(a.lng, b.lng)]] };
+          s.activeDrawingPoints = [];
+        } else s.activeDrawingPoints = corners;
+      }
       if (tool === 'artifact') {
         s.fieldArtifact = point;
         if (point.lat != null && point.lng != null) { s.locatorArtifactLat = point.lat; s.locatorArtifactLng = point.lng; }
@@ -1213,7 +1308,7 @@
         s.teamStartPositions = { ...(s.teamStartPositions || {}), [tool]: point };
       }
     });
-    AirsoftBus.log('Ponto adicionado ao mapa.');
+    AirsoftBus.log(tool === 'artifact' ? 'Posição inicial da bomba marcada no mapa.' : tool === 'ct' || tool === 'terrorist' ? 'Base de saída marcada no mapa.' : 'Ponto adicionado ao mapa.');
   }
 
   finishFieldBoundary.onclick = () => {
@@ -1249,6 +1344,7 @@
         s.activeDrawingTool = null;
       });
       mapPlacementTool.value = 'none';
+      syncMapTools();
     }
   };
 
@@ -1324,8 +1420,7 @@
   centerMapOnMe.onclick = () => {
     if (!googleTacticalMap || !navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(position => {
-      googleTacticalMap.map.setCenter({ lat:position.coords.latitude, lng:position.coords.longitude });
-      googleTacticalMap.map.setZoom(18);
+      googleTacticalMap.centerOn(position.coords.latitude, position.coords.longitude, 18);
     });
   };
   AirsoftMaps.create(controlTeamMap, { onClick:placeMapItem }).then(instance => {

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu painel · Cobranças e cortesias · Montanha Bomb System</title>
+<link rel="stylesheet" href="portal.css?v=20261103-owner"><link rel="stylesheet" href="admin.css?v=20261103-owner">
+<link rel="stylesheet" href="painel.css?v=20261209-1">
+<script src="supabase-config.js"></script><script src="supabase.js"></script>
+<script src="vendor/qrcode-generator.js"></script><script src="pix.js?v=20261209-1"></script>
+<script src="painel.js?v=20261209-1" defer></script>
+<link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
+<script src="app-layout.js?v=20261103-intuitive" defer></script>
+</head><body class="adminPage billingPage">
+<header class="portalHeader"><b>MONTANHA BOMB SYSTEM · MEU PAINEL</b></header>
+<main class="portalMain">
+<a href="index.html?flow=dashboard">Voltar ao painel</a>
+<p id="status" role="status">Verificando sua conta…</p>
+
+<section id="panel" hidden>
+  <h1>Cobranças e cortesias</h1>
+  <p id="who" class="muted"></p>
+  <div id="metrics"></div>
+
+  <nav class="adminNavigation billingTabs" aria-label="Áreas do painel">
+    <button type="button" data-tab="accounts" aria-pressed="true" class="active" id="tabAccounts" hidden><strong>Assinantes do app</strong><span>Teste grátis, mensalidade e cortesia</span></button>
+    <button type="button" data-tab="events" aria-pressed="false"><strong>Jogadores dos meus eventos</strong><span>Taxa de inscrição por evento</span></button>
+    <button type="button" data-tab="pix" aria-pressed="false"><strong>Minha chave Pix</strong><span>Dados usados nas cobranças</span></button>
+  </nav>
+  <p id="feedback" class="adminFeedback" role="status" hidden></p>
+
+  <!-- Assinantes -->
+  <section class="opCard" id="accountsArea" hidden>
+    <h2>Assinantes do app</h2>
+    <form id="accountSearch" class="adminToolbar billingToolbar">
+      <label>Buscar<input id="accountTerm" class="portalInput" placeholder="Nome ou e-mail"></label>
+      <label>Mostrar<select id="accountFilter" class="portalInput">
+        <option value="">Todos</option><option value="expired">Vencidos (cobrar)</option><option value="trial">Em teste grátis</option>
+        <option value="paid">Pagando</option><option value="courtesy">Cortesia</option></select></label>
+      <button class="btnPrimary" type="submit">Buscar</button>
+    </form>
+    <div id="accounts" class="billingList"></div>
+    <div class="adminActions"><button class="btnSecondary" id="accPrev" type="button">Anterior</button><button class="btnSecondary" id="accNext" type="button">Próxima</button></div>
+  </section>
+
+  <!-- Eventos -->
+  <section class="opCard" id="eventsArea" hidden>
+    <h2>Jogadores dos meus eventos</h2>
+    <label>Evento<select id="eventSelect" class="portalInput"></select></label>
+    <div id="eventSummary" class="eventSummary"></div>
+    <form id="feeForm" class="adminToolbar billingToolbar">
+      <label>Taxa de inscrição (R$)<input id="feeAmount" class="portalInput" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <button class="btnPrimary" type="submit">Salvar taxa</button>
+      <p class="muted">Com taxa acima de zero, todos os inscritos ficam "a pagar". Use 0 para evento gratuito.</p>
+    </form>
+    <label class="billingFilter">Mostrar<select id="playerFilter" class="portalInput">
+      <option value="">Todos</option><option value="pending">A pagar</option><option value="paid">Pagos</option><option value="waived">Isentos</option></select></label>
+    <div id="players" class="billingList"></div>
+  </section>
+
+  <!-- Pix -->
+  <section class="opCard" id="pixArea" hidden>
+    <h2>Minha chave Pix</h2>
+    <p class="muted">Estes dados entram no código Pix das cobranças. Só você vê.</p>
+    <form id="pixForm" class="adminFields">
+      <label>Chave Pix<input id="pixKey" class="portalInput" required maxlength="77" placeholder="E-mail, celular, CPF/CNPJ ou chave aleatória"></label>
+      <label>Nome do recebedor<input id="pixName" class="portalInput" required maxlength="25" placeholder="Como aparece no banco"></label>
+      <label>Cidade<input id="pixCity" class="portalInput" required maxlength="15" placeholder="Ex.: Cuiabá"></label>
+      <label id="priceLabel">Mensalidade do app (R$)<input id="pixPrice" class="portalInput" type="number" min="1" step="0.01" value="30"></label>
+      <button class="btnPrimary" type="submit">Salvar chave Pix</button>
+    </form>
+  </section>
+</section>
+
+<!-- Janela de cobrança -->
+<dialog id="chargeDialog" class="billingDialog" aria-labelledby="chargeTitle">
+  <h2 id="chargeTitle">Cobrar por Pix</h2>
+  <p id="chargeWho"></p>
+  <div id="chargeQr" class="chargeQr"></div>
+  <label>Pix copia e cola<textarea id="chargeCode" class="portalInput" rows="4" readonly></textarea></label>
+  <div class="adminActions">
+    <button class="btnPrimary" id="copyCode" type="button">Copiar código</button>
+    <a class="btnSecondary" id="whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <a class="btnSecondary" id="mail" target="_blank" rel="noopener">Enviar por e-mail</a>
+  </div>
+  <p class="muted">Depois que o dinheiro cair na sua conta, confirme o pagamento.</p>
+  <div class="adminActions">
+    <button class="btnPrimary" id="confirmPaid" type="button">Confirmar pagamento recebido</button>
+    <button class="btnSecondary" id="closeCharge" type="button">Fechar</button>
+  </div>
+</dialog>
+
+<!-- Janela de cortesia -->
+<dialog id="courtesyDialog" class="billingDialog" aria-labelledby="courtesyTitle">
+  <h2 id="courtesyTitle">Liberar cortesia</h2>
+  <p id="courtesyWho"></p>
+  <form id="courtesyForm" class="adminFields">
+    <label class="checkLine"><input type="checkbox" id="courtesyForever"> Sem prazo</label>
+    <label>Liberado até<input type="date" id="courtesyUntil" class="portalInput"></label>
+    <label>Motivo (opcional)<input id="courtesyNote" class="portalInput" maxlength="300" placeholder="Ex.: parceiro, organizador da equipe"></label>
+    <div class="adminActions"><button class="btnPrimary" type="submit">Liberar acesso</button><button class="btnSecondary" id="closeCourtesy" type="button">Cancelar</button></div>
+  </form>
+</dialog>
+</main></body></html>

@@ -23,13 +23,14 @@ const AirsoftCloud = (() => {
   let memberBaseState = null;
   let queuedMemberEvent = null;
   let memberPublish = null;
+  let pendingMemberChanges = null;
 
   function readConnection() {
     try { return JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { return null; }
   }
   function saveConnection(value) {
     connection = value;
-    if (!value) { queuedMemberEvent = null; memberBaseState = null; }
+    if (!value) { queuedMemberEvent = null; memberBaseState = null; pendingMemberChanges = null; secretCache = {}; if (typeof AirsoftSecrets !== 'undefined') AirsoftSecrets.setRemote(null); }
     if (value) localStorage.setItem(storageKey, JSON.stringify(value));
     else localStorage.removeItem(storageKey);
     renderHeader();
@@ -41,6 +42,56 @@ const AirsoftCloud = (() => {
       localStorage.setItem(deviceKey, id);
     }
     return id;
+  }
+  // ---- Game codes (Controle only) ----
+  // The server replaces every code in the room state with a tag ('§armCode', '§b:<id>:defuseCode').
+  // The Controle keeps the real values here (loaded from game_secrets) and puts them back into
+  // its own copy, so its screens and game logic keep working with plain codes.
+  const SECRET_NAMES = ['terminalValidationCode','terminalCaptureCode','defuseCode','armCode','dataDecryptCode'];
+  let secretCache = {};
+  const plainCode = value => typeof value === 'string' && value !== '' && value !== '----' && value !== '••••' && !value.startsWith('§');
+  function extractSecrets(state) {
+    const found = {};
+    if (!state) return found;
+    for (const name of SECRET_NAMES) if (plainCode(state[name])) found[name] = state[name];
+    for (const bomb of Array.isArray(state.bombSequence) ? state.bombSequence : []) {
+      for (const key of ['armCode','defuseCode']) if (plainCode(bomb?.[key])) found['b:' + (bomb.id || '') + ':' + key] = bomb[key];
+    }
+    return found;
+  }
+  function restoreSecrets(state) {
+    if (!state || role !== 'controller') return state;
+    if (!JSON.stringify(state).includes('"§')) return state; // nothing tagged: keep the same object
+    const resolve = value => typeof value === 'string' && value.startsWith('§') && secretCache[value.slice(1)] != null ? secretCache[value.slice(1)] : value;
+    const next = { ...state };
+    for (const key of [...SECRET_NAMES, 'ctKnownCode', 'terroristKnownCode']) if (key in next) next[key] = resolve(next[key]);
+    if (Array.isArray(next.bombSequence)) next.bombSequence = next.bombSequence.map(bomb => bomb ? { ...bomb, armCode: resolve(bomb.armCode), defuseCode: resolve(bomb.defuseCode) } : bomb);
+    return next;
+  }
+  function rememberSecrets(state) { if (role === 'controller') secretCache = { ...secretCache, ...extractSecrets(state) }; }
+  function writeRemote(state) { AirsoftBus.write(restoreSecrets(state)); }
+  async function loadSecrets() {
+    if (role !== 'controller' || !connection || !client) return;
+    try {
+      const result = await client.from('game_secrets').select('secrets').eq('session_id', connection.sessionId);
+      const row = Array.isArray(result.data) ? result.data[0] : result.data;
+      if (!result.error && row?.secrets) secretCache = { ...row.secrets, ...secretCache };
+    } catch { /* older database without game_secrets: codes are still plain */ }
+  }
+  function connectSecrets() {
+    if (typeof AirsoftSecrets === 'undefined') return;
+    if (role === 'controller' || !connection || !client) { AirsoftSecrets.setRemote(null); return; }
+    AirsoftSecrets.setRemote({
+      async check(name, attempt) {
+        const result = await client.rpc('check_game_secret', { target_session: connection.sessionId, secret_name: name, attempt });
+        if (result.error) throw result.error;
+        return result.data === true;
+      },
+      async teamCode() {
+        const result = await client.rpc('my_team_code', { target_session: connection.sessionId });
+        return result.error ? null : result.data;
+      }
+    });
   }
   function setStatus(text, tone = '') {
     if (gate) {
@@ -75,13 +126,13 @@ const AirsoftCloud = (() => {
     try {
       await ensureAuth();
       const initialState = { ...AirsoftBus.read(), operationName, players: [], bombDevices: [], log: [], running: false, finished: false };
+      rememberSecrets(initialState);
       const result = await client.rpc('create_game_session', { initial_state:initialState });
       if (result.error) throw result.error;
       const row = Array.isArray(result.data) ? result.data[0] : result.data;
       if (!row?.session_id || !row.join_code) throw new Error('A sala não retornou uma conexão válida.');
       applyingRemote = true;
-      AirsoftBus.write(initialState);
-      applyingRemote = false;
+      try { AirsoftBus.write(initialState); } finally { applyingRemote = false; }
       saveConnection({ sessionId:row.session_id, joinCode:row.join_code, memberId:null, role, operationName });
       await subscribe();
       setStatus('Sala online', 'ok');
@@ -105,14 +156,16 @@ const AirsoftCloud = (() => {
         requested_device_id:deviceId(),
         requested_role:role,
         requested_name:name,
-        requested_metadata:{ platform:new URLSearchParams(location.search).has('android') ? 'android-webview' : 'web', appVersion:'0.7.2' }
+        requested_metadata:{ platform:new URLSearchParams(location.search).has('android') ? 'android-webview' : 'web', appVersion:window.AIRSOFT_APP_VERSION || '1.0.0-beta.8' }
       });
       if (result.error) throw result.error;
       const row = Array.isArray(result.data) ? result.data[0] : result.data;
       if (!row?.session_id || (role !== 'controller' && !row.member_id)) throw new Error('A sala não retornou uma conexão válida.');
       applyingRemote = true;
-      AirsoftBus.write(row.session_state || AirsoftBus.read());
-      applyingRemote = false;
+      try {
+        if (row.session_state) memberBaseState = row.session_state;
+        writeRemote(row.session_state || AirsoftBus.read());
+      } finally { applyingRemote = false; }
       const operationName = row.session_state && row.session_state.operationName || 'OPERAÇÃO';
       saveConnection({ sessionId:row.session_id, joinCode:cleanCode, memberId:row.member_id, role, operationName });
       await subscribe();
@@ -170,6 +223,7 @@ const AirsoftCloud = (() => {
     controllerPublish = (async () => {
       while (queuedControllerState && !leaving) {
         const next = queuedControllerState; queuedControllerState = null;
+        rememberSecrets(next);
         syncing = true;
         try {
           let query = client.from('game_sessions').update({
@@ -185,7 +239,7 @@ const AirsoftCloud = (() => {
           serverStatus = result.data.status; serverVersion = result.data.state_version;
           if (!queuedControllerState && result.data.state) {
             applyingRemote = true;
-            try { AirsoftBus.write(result.data.state); } finally { applyingRemote = false; }
+            try { writeRemote(result.data.state); } finally { applyingRemote = false; }
           }
         } catch (error) {
           const pendingFinish = queuedControllerState?.finished || next.finished;
@@ -201,7 +255,7 @@ const AirsoftCloud = (() => {
               queuedControllerState = null;
             }
             applyingRemote = true;
-            try { memberBaseState = snapshot.data.state; AirsoftBus.write(snapshot.data.state); } finally { applyingRemote = false; }
+            try { memberBaseState = snapshot.data.state; writeRemote(snapshot.data.state); } finally { applyingRemote = false; }
             if (pendingFinish && serverStatus === 'finished') continue;
           }
           setStatus('Falha ao sincronizar: ' + error.message, 'error');
@@ -215,9 +269,20 @@ const AirsoftCloud = (() => {
     clearTimeout(syncTimer);
     await publishControllerState(AirsoftBus.read());
   }
-  async function publishMemberEvent(state) {
+  // Only the fields this device actually changed are sent; the Controle applies
+  // them over its current state instead of trusting a stale full snapshot.
+  function changedFields(state, base) {
+    if (!base) return null;
+    const changes = {};
+    for (const key of new Set([...Object.keys(state || {}), ...Object.keys(base)])) {
+      if (JSON.stringify(state?.[key]) !== JSON.stringify(base[key])) changes[key] = state?.[key] ?? null;
+    }
+    return changes;
+  }
+  async function publishMemberEvent(state, changes = changedFields(state, memberBaseState)) {
     if (!connection || role === 'controller' || leaving) return;
-    queuedMemberEvent = {state,basePending:memberBaseState?.pending || null,baseNonce:memberBaseState?.qrStageNonce,baseReset:memberBaseState?.resetId};
+    const previous = queuedMemberEvent?.changes;
+    queuedMemberEvent = {state,changes:changes && previous ? {...previous,...changes} : changes,basePending:memberBaseState?.pending || null,baseNonce:memberBaseState?.qrStageNonce,baseReset:memberBaseState?.resetId};
     if (memberPublish) return memberPublish;
     memberPublish = (async () => {
       syncing = true;
@@ -233,15 +298,23 @@ const AirsoftCloud = (() => {
   }
   function scheduleSync(state) {
     if (leaving || applyingRemote || !connection || !client) return;
+    // Capture the member's edit now: a remote update may replace the base before the timer fires.
+    if (role !== 'controller') {
+      const changes = changedFields(state, memberBaseState);
+      pendingMemberChanges = changes && pendingMemberChanges ? { ...pendingMemberChanges, ...changes } : changes;
+    }
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
       if (role === 'controller') publishControllerState(state).catch(error => setStatus(error.message, 'error'));
-      else publishMemberEvent(state).catch(error => setStatus('Falha ao enviar ação: ' + error.message, 'error'));
+      else {
+        const changes = pendingMemberChanges; pendingMemberChanges = null;
+        publishMemberEvent(state, changes).catch(error => setStatus('Falha ao enviar ação: ' + error.message, 'error'));
+      }
     }, 180);
   }
   function applyRoomResult(data) {
     applyingRemote = true;
-    try { if (data?.state) AirsoftBus.write(data.state); }
+    try { if (data?.state) { memberBaseState = data.state; writeRemote(data.state); } }
     finally { applyingRemote = false; }
     serverVersion = data?.state_version ?? serverVersion;
     serverStatus = data?.status ?? serverStatus;
@@ -281,7 +354,7 @@ const AirsoftCloud = (() => {
     const result=await client.rpc('import_registration_forces',{target_session:connection.sessionId});
     if(result.error)throw result.error;
     applyingRemote=true;
-    try { if(result.data?.state)AirsoftBus.write(result.data.state); } finally { applyingRemote=false; }
+    try { if(result.data?.state)writeRemote(result.data.state); } finally { applyingRemote=false; }
     await subscribe();
     return Number(result.data?.imported || 0);
   }
@@ -298,25 +371,51 @@ const AirsoftCloud = (() => {
     if (result.error) throw result.error;
     await subscribe();
   }
+  // Fields a player's phone legitimately changes (see jogador.html). Everything else
+  // is owned by the Controle or by an approved Artefato.
+  const PLAYER_FIELDS = new Set(['phase','bombState','notice','noticeId','operation','operationId','pending',
+    'ctHasCode','terroristHasCode','ctKnownCode','terroristKnownCode','qrArm','qrDefuse','qrArmAt','qrDefuseAt',
+    'qrStageName','qrStageNonce','dataStage','dataDecrypted','dataDownloaded','players']);
+  // Field image for the map: stored in the public 'field-images' bucket, in the room's folder.
+  async function uploadFieldImage(blob) {
+    if (!connection || role !== 'controller' || !client) throw new Error('Conecte o Controle à sala para enviar a imagem.');
+    const path = connection.sessionId + '/' + Date.now() + '.jpg';
+    const result = await client.storage.from('field-images').upload(path, blob, { contentType:'image/jpeg', upsert:false, cacheControl:'31536000' });
+    if (result.error) throw result.error;
+    return client.storage.from('field-images').getPublicUrl(path).data.publicUrl;
+  }
+  async function loadPlayerContacts() {
+    if (!connection || role !== 'controller' || !client || !user) return null;
+    const result = await client.from('game_registrations').select('user_id,email,phone,emergency_name,emergency_phone').eq('session_id', connection.sessionId);
+    if (result.error) throw result.error;
+    return Object.fromEntries((result.data || []).map(r => ['P-' + r.user_id, { email:r.email, phone:r.phone, emergencyName:r.emergency_name, emergencyPhone:r.emergency_phone }]));
+  }
   async function consumeEvent(payload) {
     if (role !== 'controller' || !payload.new) return;
-    const proposed = payload.new.payload && payload.new.payload.state;
-    if (!proposed) return;
-    const authoritative = AirsoftBus.read();
-    if (authoritative.finished || !authoritative.running) return;
-    // Member telemetry must not replace another account's roster or approvals.
+    const actionContext = payload.new.payload || {};
     const current = AirsoftBus.read();
+    if (current.finished || !current.running) return;
+    const changes = actionContext.changes && typeof actionContext.changes === 'object' && !Array.isArray(actionContext.changes) ? actionContext.changes : null;
+    if (!changes && !actionContext.state) return;
+    // New clients send only what changed; older clients send a full snapshot.
+    const proposed = restoreSecrets(changes ? { ...current, ...structuredClone(changes) } : { ...current, ...actionContext.state });
+    // Member telemetry must not replace another account's roster or approvals.
     proposed.bombDevices = current.bombDevices || [];
+    const deviceId = String(payload.new.device_id || '');
     const artifact = (current.bombDevices || []).find(device => device.status === 'approved' && device.userId === payload.new.user_id && device.memberDeviceId === payload.new.device_id);
-    if (payload.new.device_id?.startsWith('artifact-') && !artifact) return;
-    const actionContext = payload.new.payload;
+    if (deviceId.startsWith('artifact-') && !artifact) return;
+    if (!artifact) {
+      // Players must be approved in this operation and may only touch player fields.
+      const player = (current.players || []).find(p => p.id === 'P-' + payload.new.user_id);
+      if (!player || player.status !== 'approved') return;
+      for (const key of Object.keys(proposed)) if (!PLAYER_FIELDS.has(key)) proposed[key] = current[key];
+    }
     const acceptedAction = artifact && current.pending && JSON.stringify(current.pending) === JSON.stringify(actionContext.basePending) && current.qrStageNonce === actionContext.baseNonce && current.resetId === actionContext.baseReset;
     const defuseCompleted = proposed.ctBombValidated === true || proposed.bombSequence?.[current.bombSequenceIndex || 0]?.status === 'defused';
     const position = artifact && proposed.bombSequence?.find(bomb => bomb.id === artifact.bombId);
     if (actionContext.baseReset != null && actionContext.baseReset !== current.resetId) return;
     if (artifact && current.pending && !acceptedAction) return;
     if (artifact && !['Roubo de dados','Dominação de terminal','Localização de artefato'].includes(current.mode) && artifact.bombId !== current.bombSequence?.[current.bombSequenceIndex || 0]?.id) return;
-    applyingRemote = true;
     proposed.players = (current.players || []).map(player => {
       const update = (proposed.players || []).find(p => p.id === player.id);
       if (player.id !== 'P-' + payload.new.user_id || !update) return player;
@@ -344,15 +443,15 @@ const AirsoftCloud = (() => {
         } else { proposed.finished = true; proposed.running = false; proposed.endedAt = Date.now(); proposed.winner = current.team1Name + ' venceu'; }
       }
     }
-    if (artifact && current.mode === 'Roubo de dados' && acceptedAction && current.pending.type === 'dataAdmin' && !proposed.pending) proposed.armCode = String(Math.floor(1000 + Math.random() * 9000));
+    if (artifact && current.mode === 'Roubo de dados' && acceptedAction && (current.pending.type === 'dataAdmin' || (current.pending.type === 'defuse' && proposed.ctBombValidated === true)) && !proposed.pending) proposed.armCode = String(Math.floor(1000 + Math.random() * 9000));
     if (artifact && current.mode === 'Roubo de dados' && current.operation?.kind === 'bombSend' && proposed.dataSent && proposed.dataStage === 'sent') {
       proposed.finished = true; proposed.running = false; proposed.endedAt = Date.now(); proposed.winner = current.team2Name + ' venceu';
     }
     if (artifact && current.mode === 'Dominação de terminal' && ['terminalCapture','terminalValidation'].includes(current.operation?.kind) && !proposed.operation && proposed.terminalOwner === current.operation.type && ['Domínio ativo','Validação renovada'].includes(proposed.phase)) {
       proposed.bombSeconds = Number(current.terminalValidationIntervalSeconds || 60);
     }
-    AirsoftBus.write(proposed);
-    applyingRemote = false;
+    applyingRemote = true;
+    try { AirsoftBus.write(proposed); } finally { applyingRemote = false; }
     await publishControllerState(proposed).catch(error => setStatus(error.message, 'error'));
   }
   async function consumeSession(payload) {
@@ -375,9 +474,8 @@ const AirsoftCloud = (() => {
     if (payload.new.status === 'finished') { clearTimeout(syncTimer); queuedControllerState = null; }
     else if (role === 'controller' && (syncing || queuedControllerState || AirsoftBus.read().finished)) return;
     applyingRemote = true;
-    memberBaseState = payload.new.state;
-    AirsoftBus.write(payload.new.state);
-    applyingRemote = false;
+    try { memberBaseState = payload.new.state; writeRemote(payload.new.state); }
+    finally { applyingRemote = false; }
     if (payload.new.state.operationName && connection) {
       saveConnection({ ...connection, operationName:payload.new.state.operationName });
     }
@@ -403,9 +501,11 @@ const AirsoftCloud = (() => {
       if (status) status.textContent = 'Inscrições carregadas automaticamente. Jogadores distribuídos nas forças estão aprovados; sem força permanecem pendentes.';
     }
     serverStatus = snapshot.data.status; serverVersion = snapshot.data.state_version;
+    await loadSecrets();
+    connectSecrets();
     if (snapshot.data.state) {
       applyingRemote = true;
-      try { memberBaseState = snapshot.data.state; AirsoftBus.write(snapshot.data.state); }
+      try { memberBaseState = snapshot.data.state; writeRemote(snapshot.data.state); }
       finally { applyingRemote = false; }
     }
     if (channel) await client.removeChannel(channel);
@@ -572,7 +672,7 @@ const AirsoftCloud = (() => {
     } catch (error) { setStatus(error.message || 'Sem conexão', 'error'); renderGate(); }
   }
   addEventListener('DOMContentLoaded', init);
-  return { createRoom, joinRoom, leaveRoom, registerPlayer, registerBombDevice, assignBombDevice, touchBombDevice, isConnected: () => Boolean(connection && user), isDeviceOwner: device => Boolean(device && user && device.userId === user.id && device.memberDeviceId === deviceId()), openRegistration, assignPlayer, importPreRegistrations, flushControllerState, back: () => {
+  return { createRoom, joinRoom, leaveRoom, registerPlayer, registerBombDevice, assignBombDevice, touchBombDevice, isConnected: () => Boolean(connection && user), isDeviceOwner: device => Boolean(device && user && device.userId === user.id && device.memberDeviceId === deviceId()), openRegistration, assignPlayer, importPreRegistrations, loadPlayerContacts, uploadFieldImage, flushControllerState, back: () => {
     if (role === 'controller') leaveControl(); else leaveRoom();
     return true;
   } };

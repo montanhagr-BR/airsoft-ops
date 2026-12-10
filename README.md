@@ -18,7 +18,13 @@ O protótipo é composto por três interfaces sincronizadas:
 
 ## Executar o protótipo
 
-Abra `outputs/teste-integrado.html` para testar as três interfaces juntas ou abra separadamente:
+Para testar as três interfaces reais juntas, execute `node scripts/serve-local-test.cjs` e abra `http://127.0.0.1:8765/teste-integrado.html`.
+
+O laboratório oferece Controle, Artefato e Jogador sincronizados, troca entre Alpha e Bravo, ações rápidas, validação de QR, credenciais de demonstração e ampliação de cada painel. Use **Preparar cenário** para trocar de modo, **Iniciar pelo Controle** para começar e **Entregar senha pelo Controle** para liberar a credencial no Jogador. A captura de dados pode ser concluída até o envio de email; a dominação permite disputar e revalidar o terminal.
+
+A página carrega as interfaces atuais em frames e substitui apenas os serviços de conta e rede por adaptadores locais. O armazenamento e os canais de sincronização usam um prefixo próprio, preservando sessões e operações reais. GPS e chamadas externas ficam desativados no teste. Esta página precisa de HTTP local; abrir o arquivo diretamente não permite carregar as telas. Os testes de integração estão em `tests/integrated-local-ui.cjs` (Playwright).
+
+Também é possível abrir as interfaces separadamente:
 
 - `outputs/controle.html`
 - `outputs/bomba.html`
@@ -26,7 +32,15 @@ Abra `outputs/teste-integrado.html` para testar as três interfaces juntas ou ab
 
 O teste integrado usa armazenamento local do navegador. As salas online usam Supabase para autenticacao, dados e atualizacoes entre aparelhos. Consulte `SUPABASE-SETUP.md` para configurar o banco.
 
+## Android: sincronizar telas
+
+Antes de compilar o APK, copie as telas testadas para o Android com `node scripts/sync-android-assets.cjs`. Use `--check` para apenas conferir se estão iguais.
+
 ## Documentação
+
+- Revisão técnica e pendências: `REVISAO-2026-12.md`.
+
+- Manual atual ilustrado: `outputs/manual-usuario.html` e `outputs/manual-do-usuario.pdf` (Controle, Artefato e Jogador nos três modos). O botão Manual de instruções na página de teste abre a versão para navegador.
 
 - `outputs/manual-beta-tester.md`
 - `outputs/esquema-modo-bomba.md`

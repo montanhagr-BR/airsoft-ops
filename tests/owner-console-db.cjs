@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
  create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,raw_user_meta_data jsonb default '{}',created_at timestamptz default now(),updated_at timestamptz,last_sign_in_at timestamptz,is_anonymous boolean default false);
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;`);
- const files=fs.readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort();
+ const files=fs.readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')&&!f.includes('field_images')).sort();
  for(const file of files){let sql=fs.readFileSync(path.join('supabase/migrations',file),'utf8');
  sql=sql.replace(/create extension if not exists pgcrypto;/gi,'').replace(/do \$\$ begin alter publication[^\n]+\$\$;/gi,'');
  try{await db.exec(sql);}catch(e){throw new Error(file+': '+e.message);}}

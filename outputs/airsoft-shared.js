@@ -161,3 +161,33 @@ const AirsoftBus = (() => {
 
   return { read, write, update, log, reset, subscribe };
 })();
+
+// Game codes. Online, the server keeps the real values and the room state only carries
+// tags such as '§armCode'; the artifact checks typed codes and players read their team's
+// delivered code through the server. Offline/local tests keep plain values in the state.
+const AirsoftSecrets = (() => {
+  let remote = null;
+  let cache = { key: null, value: null, at: 0 }, inflight = null;
+  const isTag = value => typeof value === 'string' && (value.startsWith('§') || value === '••••');
+  async function check(name, attempt, state) {
+    const expected = state ? state[name] : undefined;
+    if (isTag(expected)) {
+      if (!remote) throw new Error('Sem conexão com a sala para conferir a senha.');
+      return Boolean(await remote.check(name, String(attempt || '')));
+    }
+    return expected != null && String(attempt) === String(expected);
+  }
+  function display(value, team, onValue) {
+    if (!isTag(value)) return value || '----';
+    const key = team + '|' + value;
+    const fresh = cache.key === key && Date.now() - cache.at < 5000;
+    if (remote && !fresh && !inflight) {
+      inflight = Promise.resolve(remote.teamCode()).then(code => {
+        cache = { key, value: code || '••••', at: Date.now() };
+        if (onValue) onValue(cache.value);
+      }).catch(() => {}).finally(() => { inflight = null; });
+    }
+    return cache.key === key && cache.value ? cache.value : '••••';
+  }
+  return { isTag, check, display, setRemote(value) { remote = value; cache = { key: null, value: null, at: 0 }; } };
+})();
