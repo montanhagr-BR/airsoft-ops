@@ -207,3 +207,38 @@ html body.controlPage .playerData > summary { display:flex;align-items:center;mi
 .portalPage :is(#preRegistrationSection,#organizerSection) > button.btnSecondary:first-child { width:fit-content!important;justify-self:start;align-self:start;min-height:40px;padding:8px 14px!important;margin:0 0 8px!important; }
 .portalPage :is(#preRegistrationSection,#organizerSection) > button.btnSecondary:first-child::before { content:"‹ ";font-weight:700; }
 .portalPage .forceBoard { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important; }
+
+/* Cadastro e login: menos repetição, etapas com barrinha, "Esqueci minha senha" como link. */
+.portalPage #authSection:not([data-tab="login"]):not([data-tab="signup"]) :is(.btnGoogle,.divider) { display:none!important; }
+.portalPage #authSection:is([data-tab="reset"],[data-tab="resetSent"],[data-tab="confirm"],[data-tab="confirmation"]) .authNav { display:none!important; }
+.portalPage .authNav { grid-template-columns:1fr 1fr!important; }
+.portalPage .linkButton { display:block;width:100%;min-height:44px;margin-top:6px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--v2-muted)!important;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+.portalPage .linkButton:hover,.portalPage .linkButton:focus-visible { color:var(--v2-orange)!important; }
+.portalPage .stepBar { position:relative;margin:4px 0 14px!important;padding-top:12px;color:var(--v2-muted)!important;font-size:14px;font-weight:600; }
+.portalPage .stepBar::before,.portalPage .stepBar::after { content:"";position:absolute;top:0;height:4px;border-radius:4px;width:calc(50% - 3px); }
+.portalPage .stepBar::before { left:0;background:var(--v2-orange); }
+.portalPage .stepBar::after { right:0;background:var(--v2-line2); }
+.portalPage .stepBar[data-step="2"]::after { background:var(--v2-orange); }
+.portalPage #formSignup :is(#signupProfile,#signupCredentials) { display:grid;gap:12px; }
+.portalPage #formSignup :is(#signupProfile,#signupCredentials)[hidden] { display:none; }
+
+/* Configurar: modo de jogo em cartões, etiquetas sem caixa alta, botões de senha neutros. */
+html body.controlPage .modeSelectLabel { position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important; }
+html body.controlPage .modePicker { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 10px; }
+html body.controlPage .modeCard { display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;text-align:left!important;min-height:84px;padding:12px!important;margin:0!important;border:1px solid var(--v2-line2)!important;border-radius:14px!important;background:var(--v2-surface)!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;width:auto!important; }
+html body.controlPage .modeCard svg { grid-row:1/3;width:26px;height:26px;color:var(--v2-muted); }
+html body.controlPage .modeCard b { font-size:15px;line-height:1.2;font-weight:700; }
+html body.controlPage .modeCard small { font-size:12.5px;line-height:1.3;color:var(--v2-muted);font-weight:400; }
+html body.controlPage .modeCard.active { border-color:var(--v2-orange)!important;background:color-mix(in srgb,var(--v2-orange) 14%,var(--v2-surface))!important; }
+html body.controlPage .modeCard.active svg,html body.controlPage .modeCard.active b { color:var(--v2-orange); }
+html body.controlPage .modeCard:focus-visible { outline:2px solid var(--v2-orange);outline-offset:2px; }
+html body.controlPage .modeCard:disabled { opacity:.55;cursor:not-allowed; }
+html body.controlPage .modeSummaryBox { min-height:0!important;border:0!important;background:transparent!important;padding:0!important;color:var(--v2-muted)!important;font-weight:500!important;font-size:14px; }
+html body.controlPage main label,html body.controlPage .timeGroup > span,html body.controlPage .checkOption { text-transform:none!important;letter-spacing:0!important; }
+html body.controlPage :is(#giveCt,#giveT) { background:transparent!important;border:1px solid var(--v2-line2)!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important; }
+html body.controlPage #giveCt::before,html body.controlPage #giveT::before { content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle; }
+html body.controlPage #giveCt::before { background:var(--v2-blue); }
+html body.controlPage #giveT::before { background:var(--v2-orange); }
+html body.controlPage [data-bomb-remove] { background:transparent!important;border:1px solid var(--v2-danger-line)!important;color:var(--v2-danger)!important;font-size:14px!important;min-height:40px!important; }
+html body.controlPage [data-bomb-remove]:disabled { display:none!important; }
+@media (max-width:360px){ html body.controlPage .modePicker { grid-template-columns:1fr; } }

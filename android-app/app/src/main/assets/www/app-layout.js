@@ -54,6 +54,30 @@
    for(const button of document.querySelectorAll('[data-control-tab]')){const t=controlTabs[button.dataset.controlTab];if(t)dressTab(button,t[0],t[1]);}
    const playerTabs={objectives:['target','Missão'],terminal:['terminal','Ações'],locator:['pin','Localizar'],squad:['users','Equipe']};
    for(const button of document.querySelectorAll('.playerPage .tabs [data-tab]')){const t=playerTabs[button.dataset.tab];if(t)dressTab(button,t[0],t[1]);}
+   // Modo de jogo em cartões: tocar no cartão escolhe o modo no <select id="mode"> original.
+   const modeSelect=document.getElementById('mode');
+   if(modeSelect&&document.body.classList.contains('controlPage')){
+     const modeIcons={
+       bomb:'<circle cx="11" cy="14" r="7"/><path d="M15 8l2-2M17 6l1-2M17 6h2M17 6l2 1"/>',
+       laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+       flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+       compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+     };
+     const modeInfo={'Bomba clássica':['bomb','Armar e desarmar bombas em sequência'],'Roubo de dados':['laptop','Invadir o notebook e baixar os arquivos'],'Dominação de terminal':['flag','Capturar e segurar o terminal'],'Localização de artefato':['compass','Achar o artefato pelo GPS']};
+     const picker=document.createElement('div');picker.className='modePicker';picker.setAttribute('role','radiogroup');picker.setAttribute('aria-label','Modo de jogo');
+     for(const option of modeSelect.options){
+       const info=modeInfo[option.value]||['target',''];const card=document.createElement('button');card.type='button';card.className='modeCard';card.dataset.mode=option.value;card.setAttribute('role','radio');
+       card.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(modeIcons[info[0]]||icons.target)+'</svg><b></b><small></small>';
+       card.querySelector('b').textContent=option.textContent;card.querySelector('small').textContent=info[1];
+       card.addEventListener('click',()=>{if(modeSelect.disabled||modeSelect.value===option.value)return;modeSelect.value=option.value;modeSelect.dispatchEvent(new Event('input',{bubbles:true}));modeSelect.dispatchEvent(new Event('change',{bubbles:true}));syncModes();});
+       picker.append(card);
+     }
+     const syncModes=()=>{for(const card of picker.children){const on=card.dataset.mode===modeSelect.value;card.classList.toggle('active',on);card.setAttribute('aria-checked',String(on));card.disabled=modeSelect.disabled;}};
+     const label=modeSelect.closest('label');(label||modeSelect).after(picker);if(label)label.classList.add('modeSelectLabel');
+     syncModes();modeSelect.addEventListener('change',syncModes);
+     const summary=document.getElementById('modeSummary');if(summary)new MutationObserver(syncModes).observe(summary,{childList:true,characterData:true,subtree:true});
+     new MutationObserver(syncModes).observe(modeSelect,{attributes:true,attributeFilter:['disabled']});
+   }
    for(const input of document.querySelectorAll('#joinRoomCode,#organizerRoomCode')){input.autocapitalize='characters';input.spellcheck=false;input.addEventListener('input',()=>{input.value=input.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});}
  });
 })();

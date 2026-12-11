@@ -221,8 +221,8 @@
   <link rel="stylesheet" href="airsoft-brand.css?v=20260930-1">
   <script src="subscription.js?v=20261007-trial" defer></script>
   <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
-  <link rel="stylesheet" href="layout-v2.css?v=20261211-v5">
-  <script src="app-layout.js?v=20261211-v3" defer></script>
+  <link rel="stylesheet" href="layout-v2.css?v=20261211-v6">
+  <script src="app-layout.js?v=20261211-v6" defer></script>
 </head>
 <body>
 <main>
@@ -897,7 +897,7 @@
     addBombSequence.disabled = list.length >= 10;
     addBombSequence.textContent = list.length >= 10 ? 'Limite de 10 bombas atingido' : 'Adicionar bomba';
     if (document.activeElement && document.activeElement.closest('#bombSequenceList')) return;
-    bombSequenceList.innerHTML = list.map((b,i) => '<div class="sequenceRow ' + (i === Number(s.bombSequenceIndex || 0) ? 'active' : '') + (b.status === 'defused' ? ' done' : '') + '" data-bomb-id="' + escapeHtml(b.id) + '"><span class="sequenceOrder">' + (i+1) + '</span><label>Identificação da bomba<input data-bomb-field="name" maxlength="28" value="' + escapeHtml(b.name) + '"></label><label>Senha de arme<input data-bomb-field="armCode" maxlength="6" value="' + escapeHtml(b.armCode) + '"></label><label>Senha de desarme<input data-bomb-field="defuseCode" maxlength="6" value="' + escapeHtml(b.defuseCode) + '"></label><label>Explosão em minutos<input data-bomb-field="resultMinutes" type="number" min="1" max="120" value="' + Math.max(1, Math.round(Number(b.resultSeconds || 600) / 60)) + '"></label><button class="danger" data-bomb-remove type="button" title="Remover bomba"' + (list.length === 1 ? ' disabled' : '') + '>×</button><label class="checkOption"><input data-bomb-field="locatorEnabled" type="checkbox"' + (b.locatorEnabled !== false ? ' checked' : '') + '><span>Transmitir GPS</span></label><label>Latitude<input data-bomb-field="lat" type="number" step="0.000001" placeholder="-15.000000" value="' + (b.lat == null ? '' : b.lat) + '"></label><label>Longitude<input data-bomb-field="lng" type="number" step="0.000001" placeholder="-56.000000" value="' + (b.lng == null ? '' : b.lng) + '"></label></div>').join('');
+    bombSequenceList.innerHTML = list.map((b,i) => '<div class="sequenceRow ' + (i === Number(s.bombSequenceIndex || 0) ? 'active' : '') + (b.status === 'defused' ? ' done' : '') + '" data-bomb-id="' + escapeHtml(b.id) + '"><span class="sequenceOrder">' + (i+1) + '</span><label>Identificação da bomba<input data-bomb-field="name" maxlength="28" value="' + escapeHtml(b.name) + '"></label><label>Senha de arme<input data-bomb-field="armCode" maxlength="6" value="' + escapeHtml(b.armCode) + '"></label><label>Senha de desarme<input data-bomb-field="defuseCode" maxlength="6" value="' + escapeHtml(b.defuseCode) + '"></label><label>Explosão em minutos<input data-bomb-field="resultMinutes" type="number" min="1" max="120" value="' + Math.max(1, Math.round(Number(b.resultSeconds || 600) / 60)) + '"></label><button class="danger" data-bomb-remove type="button" title="Remover bomba"' + (list.length === 1 ? ' disabled' : '') + '>Remover esta bomba</button><label class="checkOption"><input data-bomb-field="locatorEnabled" type="checkbox"' + (b.locatorEnabled !== false ? ' checked' : '') + '><span>Transmitir GPS</span></label><label>Latitude<input data-bomb-field="lat" type="number" step="0.000001" placeholder="-15.000000" value="' + (b.lat == null ? '' : b.lat) + '"></label><label>Longitude<input data-bomb-field="lng" type="number" step="0.000001" placeholder="-56.000000" value="' + (b.lng == null ? '' : b.lng) + '"></label></div>').join('');
   }
   function renderBombOperations(s) {
     const list = normalizedBombSequence(s);

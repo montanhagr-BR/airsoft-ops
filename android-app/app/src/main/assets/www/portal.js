@@ -52,7 +52,9 @@ const AirsoftPortal = (() => {
     }
     document.getElementById('signupProfile').hidden = step !== 1;
     document.getElementById('signupCredentials').hidden = step !== 2;
-    document.getElementById('signupProgress').textContent = step === 1 ? '1 de 2 · Seus dados' : '2 de 2 · Sua senha';
+    const progress = document.getElementById('signupProgress');
+    progress.textContent = step === 1 ? 'Etapa 1 de 2 · Seus dados' : 'Etapa 2 de 2 · Sua senha';
+    if (progress.dataset) progress.dataset.step = String(step);
   }
 
   async function resendConfirmation() {
@@ -734,6 +736,22 @@ const AirsoftPortal = (() => {
     if (formLogin) formLogin.hidden = currentTab !== 'login';
     if (formSignup) formSignup.hidden = currentTab !== 'signup';
     if (formReset) formReset.hidden = currentTab !== 'reset';
+
+    // Título e texto acompanham a aba; Google só aparece em Entrar e Criar conta.
+    const heads = {
+      login: ['Acesse sua conta', 'Entre para jogar, reservar sua vaga ou organizar um evento.'],
+      signup: ['Crie sua conta', 'Uma conta serve para jogar, operar um artefato ou organizar partidas.'],
+      reset: ['Recuperar senha', 'Enviaremos um link para você criar uma nova senha.'],
+      resetSent: ['Recuperar senha', ''],
+      confirm: ['Confirmar e-mail', ''],
+      confirmation: ['Quase lá', '']
+    };
+    const [title, lead] = heads[currentTab] || heads.login;
+    const titleEl = document.getElementById('authTitle'), leadEl = document.getElementById('authLead');
+    if (titleEl) titleEl.textContent = title;
+    if (leadEl) { leadEl.textContent = lead; leadEl.hidden = !lead; }
+    const box = document.getElementById('authSection');
+    if (box && box.dataset) box.dataset.tab = currentTab;
   }
 
   function switchAuthTab(tab) {
