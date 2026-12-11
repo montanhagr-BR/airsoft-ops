@@ -161,7 +161,7 @@ body.adminPage { background:var(--v2-bg)!important;background-image:none!importa
 .adminPage .adminNavigation button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
 
 /* Login com o logo no topo (substitui a antiga tela de boas-vindas). */
-.portalPage .authLogo { display:block;width:100%;height:250px;object-fit:cover;object-position:center 72%;margin:0 0 6px;border-radius:14px; }
+.portalPage .authLogo { display:block;width:100%;max-width:400px;height:auto;aspect-ratio:941/880;object-fit:cover;object-position:50% 37%;margin:0 auto 6px;border-radius:14px; }
 .portalPage .authNav #tabResetBtn { grid-column:1/-1; }
 
 /* Abas entre Cobranças e Administração geral (só o dono da plataforma vê). */
