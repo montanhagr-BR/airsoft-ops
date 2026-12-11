@@ -38,3 +38,6 @@ android-app/app/build/
 android-app/local.properties
 android-app/adb-devices.err
 android-app/adb-devices.out
+
+# Rascunhos e capturas de conferência
+tmp/
