@@ -53,13 +53,13 @@ if (require.main === module) (async()=>{
   // Disallow external services, including QR image generation, map and auth servers.
   await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
   await page.goto(base+'/index.html');await capture(page,`web-${width}-inicio`);
-  await page.getByRole('button',{name:'Login',exact:true}).click();await capture(page,`web-${width}-login`);
+  await capture(page,`web-${width}-login`);
   await page.locator('#tabSignupBtn').click();await capture(page,`web-${width}-cadastro-dados`);
   await page.locator('#signupName').fill('Operador de teste');await page.locator('#signupEmail').fill('operator@example.com');
   await page.getByRole('button',{name:'Continuar',exact:true}).click();await capture(page,`web-${width}-cadastro-senha`);
   await page.locator('#signupPass').fill('test-secret');await page.locator('#signupConfirmPass').fill('test-secret');
   await page.locator('#signupSubmit').click();await capture(page,`web-${width}-cadastro-confirmacao`);
-  await page.locator('#tabConfirmBtn').click();await capture(page,`web-${width}-reenviar-confirmacao`);
+  await page.evaluate(()=>AirsoftPortal.switchAuthTab('confirm'));await capture(page,`web-${width}-reenviar-confirmacao`);
   await page.locator('#tabResetBtn').click();await capture(page,`web-${width}-recuperar`);
   await page.locator('#resetEmail').fill('operator@example.com');await page.locator('#resetSubmit').click();await capture(page,`web-${width}-recuperacao-enviada`);
   await page.evaluate(()=>window.__reviewLogin());await page.evaluate(()=>AirsoftPortal.access());await capture(page,`web-${width}-painel`);

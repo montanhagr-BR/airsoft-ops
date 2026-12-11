@@ -52,7 +52,9 @@ const AirsoftPortal = (() => {
     }
     document.getElementById('signupProfile').hidden = step !== 1;
     document.getElementById('signupCredentials').hidden = step !== 2;
-    document.getElementById('signupProgress').textContent = step === 1 ? '1 de 2 · Seus dados' : '2 de 2 · Sua senha';
+    const progress = document.getElementById('signupProgress');
+    progress.textContent = step === 1 ? 'Etapa 1 de 2 · Seus dados' : 'Etapa 2 de 2 · Sua senha';
+    if (progress.dataset) progress.dataset.step = String(step);
   }
 
   async function resendConfirmation() {
@@ -137,9 +139,6 @@ const AirsoftPortal = (() => {
       destination = 'dashboard';
     }
     if (callbackError) { currentTab = params.get('flow') === 'recovery' ? 'reset' : 'confirm'; accessRequested = true; }
-    // A normal APK launch starts at the artwork, even with a saved session.
-    // Explicit authentication and registration links keep their destination.
-    const welcomeOnStartup = params.get('android') === '1' && !accessRequested;
 
     renderState();
 
@@ -150,7 +149,7 @@ const AirsoftPortal = (() => {
       client.auth.onAuthStateChange((event, session) => {
         currentUser = session && !session.user.is_anonymous ? session.user : null;
         if (currentUser) {
-          if (!welcomeOnStartup || event === 'SIGNED_IN') accessRequested = true;
+          accessRequested = true;
           if (destination !== 'registration' && destination !== 'organizer') destination = 'dashboard';
         }
         if (event === 'PASSWORD_RECOVERY' && !callbackError) { recoveringPassword = true; accessRequested = true; }
@@ -172,7 +171,7 @@ const AirsoftPortal = (() => {
       if (sessionResponse.error) throw sessionResponse.error;
       if (sessionResponse.data && sessionResponse.data.session) {
         currentUser = sessionResponse.data.session.user.is_anonymous ? null : sessionResponse.data.session.user;
-        if (currentUser && !welcomeOnStartup) accessRequested = true;
+        if (currentUser) accessRequested = true;
         if (currentUser && params.get('flow') === 'recovery' && !callbackError) recoveringPassword = true;
         renderState();
         loadUserSessions();
@@ -680,8 +679,7 @@ const AirsoftPortal = (() => {
     const userName = document.getElementById('userName');
     const userEmail = document.getElementById('userEmail');
     const recoveryBox = document.getElementById('passwordRecoverySection');
-    const welcome = document.getElementById('welcomeSection');
-    if (welcome) welcome.hidden = accessRequested || recoveringPassword;
+    // Sem tela de boas-vindas: sem conta, abre direto o login (o logo fica no topo dele).
     for (const id of ['preRegistrationSection', 'organizerSection']) {
       const section = document.getElementById(id);
       if (section) section.hidden = true;
@@ -693,13 +691,6 @@ const AirsoftPortal = (() => {
       if (userBadge) userBadge.hidden = true;
       return;
     }
-    if (!accessRequested) {
-      if (authBox) authBox.hidden = true;
-      if (dashboardBox) dashboardBox.hidden = true;
-      if (userBadge) userBadge.hidden = true;
-      return;
-    }
-
     if (currentUser) {
       if (authBox) authBox.hidden = true;
       if (dashboardBox) dashboardBox.hidden = destination !== 'dashboard';
@@ -728,7 +719,6 @@ const AirsoftPortal = (() => {
     const tabLogin = document.getElementById('tabLoginBtn');
     const tabSignup = document.getElementById('tabSignupBtn');
     const tabReset = document.getElementById('tabResetBtn');
-    const tabConfirm = document.getElementById('tabConfirmBtn');
 
     const formLogin = document.getElementById('formLogin');
     const formSignup = document.getElementById('formSignup');
@@ -742,11 +732,26 @@ const AirsoftPortal = (() => {
     if (tabLogin) tabLogin.classList.toggle('active', currentTab === 'login');
     if (tabSignup) tabSignup.classList.toggle('active', currentTab === 'signup');
     if (tabReset) tabReset.classList.toggle('active', currentTab === 'reset');
-    if (tabConfirm) tabConfirm.classList.toggle('active', currentTab === 'confirm');
 
     if (formLogin) formLogin.hidden = currentTab !== 'login';
     if (formSignup) formSignup.hidden = currentTab !== 'signup';
     if (formReset) formReset.hidden = currentTab !== 'reset';
+
+    // Título e texto acompanham a aba; Google só aparece em Entrar e Criar conta.
+    const heads = {
+      login: ['Acesse sua conta', 'Entre para jogar, reservar sua vaga ou organizar um evento.'],
+      signup: ['Crie sua conta', 'Uma conta serve para jogar, operar um artefato ou organizar partidas.'],
+      reset: ['Recuperar senha', 'Enviaremos um link para você criar uma nova senha.'],
+      resetSent: ['Recuperar senha', ''],
+      confirm: ['Confirmar e-mail', ''],
+      confirmation: ['Quase lá', '']
+    };
+    const [title, lead] = heads[currentTab] || heads.login;
+    const titleEl = document.getElementById('authTitle'), leadEl = document.getElementById('authLead');
+    if (titleEl) titleEl.textContent = title;
+    if (leadEl) { leadEl.textContent = lead; leadEl.hidden = !lead; }
+    const box = document.getElementById('authSection');
+    if (box && box.dataset) box.dataset.tab = currentTab;
   }
 
   function switchAuthTab(tab) {
@@ -777,11 +782,9 @@ const AirsoftPortal = (() => {
   return {
     back: () => {
       if (recoveringPassword) return true;
-      if (!accessRequested) return false;
-      if (currentUser && destination !== 'dashboard') menu();
-      else if (!currentUser && currentTab !== 'login') switchAuthTab('login');
-      else home();
-      return true;
+      if (currentUser && destination !== 'dashboard') { menu(); return true; }
+      if (!currentUser && currentTab !== 'login') { switchAuthTab('login'); return true; }
+      return false;
     },
     signupStep,
     resendConfirmation,

@@ -179,7 +179,7 @@
       me = session.user;
       $('who').textContent = 'Conta: ' + (me.user_metadata?.full_name ? me.user_metadata.full_name + ' · ' : '') + me.email;
       isOwner = await rpc('is_platform_admin').catch(() => false);
-      $('tabAccounts').hidden = !isOwner; $('priceLabel').hidden = !isOwner;
+      $('tabAccounts').hidden = !isOwner; $('priceLabel').hidden = !isOwner; $('ownerPages').hidden = !isOwner;
       await loadPix();
       $('panel').hidden = false; $('status').textContent = '';
       showTab(isOwner ? 'accounts' : 'events');

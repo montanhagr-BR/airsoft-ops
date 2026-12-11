@@ -1,0 +1,268 @@
+/* Layout v2 (dez/2026): menos caixas, abas no rodapé, uma ação principal por tela.
+   Só visual: não muda IDs, botões nem a lógica das telas. Carregar depois de app-layout.css. */
+:root {
+  --v2-bg:#090704; --v2-surface:#12100b; --v2-raised:#1a1712; --v2-line:#2a241a; --v2-line2:#3a3122;
+  --v2-text:#ead9b6; --v2-muted:#ae9d7d; --v2-orange:#ef6817; --v2-orange-ink:#090704;
+  --v2-danger:#ffb4a6; --v2-danger-line:#6b2a1a; --v2-blue:#9fd3ea;
+  --v2-nav:calc(72px + env(safe-area-inset-bottom));
+}
+body.controlPage,body.playerPage { background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-text); }
+.leaflet-container { isolation:isolate; }
+
+/* ---------- Abas no rodapé (Controle e Jogador) ---------- */
+.v2Tab svg { width:22px;height:22px;flex:none; }
+.v2Tab span { display:block;line-height:1.1; }
+
+/* ---------- Controle ---------- */
+body.controlPage > main { position:relative;z-index:0;box-sizing:border-box;padding-left:16px!important;padding-right:16px!important;padding-top:16px!important;max-width:1280px; }
+.controlPage .grid { gap:24px!important; }
+.controlPage .controlTitle { display:none!important; }
+.controlPage .appHint { display:none!important; }
+.controlPage .controlTabs { margin-bottom:18px!important; }
+.controlPage .panel { border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important; }
+.controlPage .section { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:20px 0!important; }
+.controlPage .sectionHead h2 { font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.controlPage .sectionHead p { font-size:13px!important;color:var(--v2-muted)!important;margin:4px 0 0!important; }
+.controlPage .sectionTag:not([id]) { display:none!important; }
+.controlPage .sectionTag[id] { border:0!important;background:var(--v2-raised)!important;color:var(--v2-muted)!important;border-radius:999px!important;padding:4px 10px!important;font-size:12px!important;text-transform:none!important; }
+
+/* Status: uma faixa só, sem cinco caixas soltas. */
+.controlPage .statusDeck { grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;gap:1px!important;background:var(--v2-line)!important;border:0!important;border-radius:14px!important;overflow:hidden;margin:0 0 10px!important; }
+.controlPage .statusDeck .stat { border:0!important;border-radius:0!important;background:var(--v2-surface)!important;box-shadow:none!important;padding:12px!important;min-height:0!important;gap:4px!important; }
+.controlPage .statusDeck .stat span { font-size:11px!important;letter-spacing:.5px;color:var(--v2-muted)!important; }
+.controlPage .statusDeck .stat b { font:700 20px/1.2 Consolas,"Roboto Mono",monospace!important;overflow-wrap:anywhere;color:var(--v2-text); }
+.controlPage .statusDeck #bomb { color:#ff8a78!important; }
+.controlPage .stat span::before,.controlPage .stat span::after,.playerPage .stat span::before,.playerPage .stat span::after,.controlPage #phase::before,.controlPage #phase::after { content:none!important; }
+.controlPage #phaseBox { display:block;text-align:left!important;border:0!important;background:none!important;box-shadow:none!important;padding:0 2px 6px!important;margin:0!important;min-height:0!important; }
+.controlPage #phaseBox span { display:inline!important;font-size:12px!important;color:var(--v2-muted)!important;margin-right:6px; }
+.controlPage #phaseBox b { display:inline!important;position:static!important;width:auto!important;padding:0!important;transform:none!important;height:auto!important;overflow:visible!important;white-space:normal!important;animation:none!important;text-transform:none!important;text-align:left!important;font:600 14px/1.4 Segoe UI,Arial,sans-serif!important;color:var(--v2-text)!important; }
+
+/* Centro de comando: um botão principal grande. */
+.controlPage .quickActions { display:grid!important;grid-template-columns:1fr!important;gap:10px!important; }
+.controlPage #start { min-height:60px!important;border:0!important;border-radius:14px!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important;font-size:18px!important;font-weight:800!important;box-shadow:none!important; }
+.controlPage #end { min-height:48px!important;border:1px solid var(--v2-danger-line)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-danger)!important;font-size:15px!important;box-shadow:none!important; }
+.controlPage .quickActions > details { border-top:1px solid var(--v2-line)!important;margin-top:4px; }
+.controlPage .quickActions summary { color:var(--v2-muted)!important;font-size:14px; }
+.controlPage .appAdvancedActions button { min-height:44px!important;font-size:14px!important;border-radius:10px!important;box-shadow:none!important; }
+
+/* Abas do Controle: segmentadas no computador, rodapé no celular. */
+.controlPage .controlTabs:not([hidden]) { display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important;box-shadow:none!important; }
+.controlPage .controlTabs button { display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:var(--v2-muted)!important;font-size:15px!important;font-weight:600!important;text-transform:none!important; }
+.controlPage .controlTabs button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* ---------- Jogador ---------- */
+html body.playerPage > section.phone.phone {position:relative;z-index:0;border:0!important;outline:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important; }
+body.playerPage .phone > header { padding:8px 4px 16px!important;border-bottom:1px solid var(--v2-line)!important;background:transparent!important; }
+body.playerPage .phone > header h1 { font:800 22px/1.2 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px; }
+body.playerPage .phone > header .muted { display:none!important; }
+.playerPage .appHint { display:none!important; }
+.playerPage .module,.playerPage .setup { padding:20px 4px!important; }
+.playerPage .module h2,.playerPage .setup h2 { font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px!important;color:var(--v2-text)!important; }
+.playerPage .module h2:first-child { margin-top:0!important; }
+.playerPage .module .stat { border:0!important;border-radius:12px!important;background:var(--v2-surface)!important;box-shadow:none!important;margin-bottom:8px; }
+.playerPage .module .stat span { color:var(--v2-muted)!important;font-size:11px!important;letter-spacing:.5px; }
+.playerPage .objectiveText { font-size:17px!important;line-height:1.45!important;color:var(--v2-text)!important; }
+.playerPage .big { min-height:60px!important;border-radius:14px!important;text-transform:none!important;font-size:17px!important;font-weight:800!important;box-shadow:none!important; }
+.playerPage .primary.big,.playerPage #requestRegistration { border:0!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+.playerPage .warn.big { background:#1e1607!important;border:1px solid #7a5a1c!important;color:#f3c76a!important; }
+.playerPage .blueBtn.big { background:#0c1a22!important;border:1px solid #2c4a5a!important;color:var(--v2-blue)!important; }
+.playerPage .big:disabled { opacity:.5; }
+
+/* ---------- Rodapé (telas estreitas e app Android) ---------- */
+@media (max-width:900px) {
+  html body.controlPage main > .controlTabs:not([hidden]),
+  html body.playerPage .phone > nav.tabs:not([hidden]) {
+    position:fixed!important;inset:auto 0 0 0!important;z-index:9!important;width:auto!important;height:auto!important;
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0!important;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid var(--v2-line)!important;
+    border-radius:0!important;background:#0f0d09!important;box-shadow:0 -6px 18px rgba(0,0,0,.45)!important;
+  }
+  html body.controlPage main > .controlTabs button,
+  html body.playerPage .phone > nav.tabs button {
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+    min-height:56px!important;height:auto!important;padding:4px 2px!important;border:0!important;border-radius:10px!important;
+    background:transparent!important;box-shadow:none!important;color:var(--v2-muted)!important;
+    font:500 12px/1.1 Segoe UI,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap!important;
+  }
+  html body.controlPage main > .controlTabs button.active,
+  html body.playerPage .phone > nav.tabs button.active { background:transparent!important;color:var(--v2-orange)!important;font-weight:700!important; }
+  body.controlPage,html.mobileApp body.controlPage { padding-bottom:var(--v2-nav)!important; }
+  body.playerPage,html.mobileApp body.playerPage { padding-bottom:var(--v2-nav)!important; }
+  .controlPage .statusDeck { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+}
+@media (max-width:360px) {
+  html body.playerPage .phone > nav.tabs:not([hidden]) { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+}
+
+/* ---------- Início (portal, só a área logada) ---------- */
+.portalPage .portalHeader { box-sizing:border-box!important;width:100%!important;padding:0!important;background:var(--v2-bg)!important;background-image:none!important;border-bottom:1px solid var(--v2-line)!important;box-shadow:none!important; }
+.portalPage .portalHeaderInner { display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;text-align:left!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 16px!important; }
+.portalPage .portalBrand b { font:800 22px/1 Segoe UI,Arial,sans-serif!important;letter-spacing:1px;color:var(--v2-orange)!important; }
+.portalPage .portalBrand small { display:none!important; }
+.portalPage .portalBrand { white-space:nowrap;flex:none; }
+.portalPage .userBadge:not([hidden]) { display:flex!important;flex-wrap:nowrap!important;flex:0 1 auto!important;margin:0!important;align-items:center!important;gap:8px!important;width:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important; }
+.portalPage .userBadge .userInfo { display:none!important; }
+.portalPage .userBadge .userAvatar { width:40px!important;height:40px!important;flex:none; }
+.portalPage .userBadge button { width:auto!important;flex:none!important;min-height:40px!important;padding:6px 12px!important;font-size:13px!important;border-radius:10px!important; }
+
+.portalPage #dashboardSection { width:100%;max-width:680px!important;margin:0 auto!important;box-sizing:border-box;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0 0!important;gap:22px!important; }
+.portalPage #dashboardSection > h1 { margin:0!important;font:800 26px/1.15 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.portalPage #dashboardSection > h1 + p { display:none!important; }
+.portalPage #billingAccess:not([hidden]),.portalPage #adminAccess:not([hidden]) { display:flex!important;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px!important;border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:var(--v2-surface)!important;color:var(--v2-muted)!important;font-size:14px!important;font-weight:600;text-decoration:none!important;text-transform:none!important;letter-spacing:0!important; }
+.portalPage #billingAccess::after,.portalPage #adminAccess::after { content:"›";font-size:20px;color:var(--v2-muted); }
+
+/* "Quero jogar / Quero organizar": controle segmentado. */
+.portalPage .taskTabs { gap:4px!important;padding:4px!important;margin:0!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
+.portalPage .taskTabs button { min-height:48px!important;padding:8px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;font-size:15px!important;box-shadow:none!important; }
+.portalPage .taskTabs button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* Blocos sem moldura: separados por espaço e linha fina. */
+.portalPage #dashboardSection .dashboardTask { gap:0!important; }
+.portalPage #dashboardSection .dashboardTask > h2,.portalPage #dashboardSection .opCard h2 { margin:0 0 12px!important;font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.portalPage #dashboardSection .opCard { border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0 0 22px!important;margin:0 0 22px!important;border-bottom:1px solid var(--v2-line)!important;max-width:none!important; }
+.portalPage #dashboardSection .opCard:last-child { border-bottom:0!important;margin-bottom:0!important; }
+.portalPage #dashboardSection .opCard p,.portalPage #dashboardSection .muted { font-size:13px!important;line-height:1.5!important;color:var(--v2-muted)!important; }
+.portalPage #dashboardSection .opCard label { font-size:13px!important;color:var(--v2-muted)!important; }
+.portalPage #joinRoomCode,.portalPage #organizerRoomCode { min-height:56px!important;font-size:22px!important;letter-spacing:4px;text-align:left;border-radius:12px!important;border:1px solid var(--v2-line2)!important;background:var(--v2-surface)!important;color:var(--v2-text)!important; }
+.portalPage #dashboardSection .btnPrimary { min-height:56px!important;border:0!important;border-radius:14px!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important;font-size:17px!important;font-weight:800!important;box-shadow:none!important;text-transform:none!important; }
+.portalPage #dashboardSection .btnSecondary { border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important; }
+.portalPage #dashboardSection .roleActionGrid.playerEntry { margin:14px 0 6px!important; }
+.portalPage #dashboardSection .otherDeviceRoles { border-top:0!important;padding-top:0!important;margin-bottom:12px; }
+.portalPage #dashboardSection details > summary { color:var(--v2-muted)!important;font-size:14px!important; }
+.portalPage #devicePreferences { padding:0!important;border-top:1px solid var(--v2-line)!important;padding-top:6px!important; }
+
+/* ---------- Demais telas do portal: login, inscrição, organização ---------- */
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) { width:100%;max-width:680px!important;margin:0 auto!important;box-sizing:border-box;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0 0!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) :is(h1,h2) { font:800 22px/1.2 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) h3 { font:700 15px/1.3 Segoe UI,Arial,sans-serif!important;color:var(--v2-text)!important;text-transform:none!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) :is(p,.muted,small) { color:var(--v2-muted)!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) label { color:var(--v2-muted)!important;font-size:13px!important;text-transform:none!important;letter-spacing:0!important; }
+.portalPage .registrationGroup,.portalPage #organizerSection .opCard,.portalPage .organizerOptions { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:18px 0 0!important; }
+.portalPage .registrationGroup > :first-child,.portalPage .registrationGroup legend { color:var(--v2-orange)!important; }
+
+/* Campos e botões iguais em todo o portal e nos painéis do dono. */
+:is(.portalPage,.adminPage) .portalInput,:is(.portalPage,.adminPage) select,:is(.portalPage,.adminPage) textarea { border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:var(--v2-surface)!important;color:var(--v2-text)!important;box-shadow:none!important; }
+:is(.portalPage,.adminPage) .btnPrimary { min-height:52px!important;border:0!important;border-radius:14px!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important;font-weight:800!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important; }
+:is(.portalPage,.adminPage) .btnSecondary { border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important; }
+:is(.portalPage,.adminPage) .btnDanger { border:1px solid var(--v2-danger-line)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-danger)!important;box-shadow:none!important;text-transform:none!important; }
+.portalPage .authNav { gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
+.portalPage .authNav button:not(#tabResetBtn):not(#tabConfirmBtn) { border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;box-shadow:none!important; }
+.portalPage .authNav button.active:not(#tabResetBtn):not(#tabConfirmBtn) { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* ---------- Painel do dono e Modo Deus ---------- */
+body.adminPage { background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-text); }
+.adminPage > .portalHeader,.adminPage .portalHeader { background:var(--v2-bg)!important;background-image:none!important;border-bottom:1px solid var(--v2-line)!important;box-shadow:none!important;color:var(--v2-orange)!important; }
+.adminPage .portalMain { max-width:960px!important;margin:0 auto!important; }
+.adminPage .opCard { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:20px 0!important; }
+.adminPage .opCard h2,.adminPage h1 { font:800 20px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.adminPage .muted,.adminPage p { color:var(--v2-muted)!important; }
+.adminPage .adminNavigation { display:flex!important;flex-wrap:wrap;gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
+.adminPage .adminNavigation button { flex:1 1 120px;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;box-shadow:none!important; }
+.adminPage .adminNavigation button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* Login com o logo no topo (substitui a antiga tela de boas-vindas). */
+.portalPage .authLogo { display:block;width:100%;max-width:400px;height:auto;aspect-ratio:941/880;object-fit:cover;object-position:50% 37%;margin:0 auto 6px;border-radius:14px; }
+.portalPage .authNav #tabResetBtn { grid-column:1/-1; }
+
+/* Abas entre Cobranças e Administração geral (só o dono da plataforma vê). */
+.adminPage .ownerPages:not([hidden]) { display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:12px 0 4px;border:1px solid var(--v2-line);border-radius:14px;background:var(--v2-surface); }
+.adminPage .ownerPages a { display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;color:var(--v2-muted)!important;font-weight:600;text-decoration:none!important; }
+.adminPage .ownerPages a[aria-current="page"] { background:var(--v2-orange);color:var(--v2-orange-ink)!important; }
+
+/* Leitura em campo: etiquetas pequenas sobem para 12px e "Ver ficha básica" ganha área de toque. */
+html body:is(.controlPage,.playerPage) :is(.stat > span,.timeGroup > span,.mapLegend > span,.organizationLegend > .orgKey) { font-size:12px!important;letter-spacing:.04em; }
+html body.controlPage .playerData > summary { display:flex;align-items:center;min-height:40px;padding:4px 0;cursor:pointer; }
+
+/* Organizador (pré-inscrição): menos caixas, controles lado a lado. */
+.portalPage .inlineRow { display:flex;gap:8px;align-items:stretch;margin:10px 0; }
+.portalPage .inlineRow > input { flex:1 1 auto;min-width:0;margin:0!important; }
+.portalPage .inlineRow > button { flex:0 0 auto;width:auto!important;margin:0!important;white-space:nowrap; }
+.portalPage #enrollmentOpenStatus { background:transparent!important;border:0!important;padding:0!important;color:var(--v2-orange)!important;font-weight:600; }
+.portalPage #enrollmentOpenStatus:empty { display:none; }
+.portalPage .forceSummary { display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;margin:14px 0;border:1px solid var(--v2-line);border-radius:12px;overflow:hidden; }
+.portalPage .forceSummary > div { border:0!important;border-right:1px solid var(--v2-line)!important;border-radius:0!important;background:var(--v2-surface)!important;padding:10px 6px!important;text-align:center;gap:2px!important; }
+.portalPage .forceSummary > div:last-child { border-right:0!important; }
+.portalPage .forceSummary b { font-size:22px!important;color:var(--v2-orange); }
+.portalPage .forceSummary span { font-size:12px!important;color:var(--v2-muted);line-height:1.2; }
+.portalPage .forceBoard { display:grid;gap:18px;margin-top:6px; }
+.portalPage .forceColumn { border:0!important;background:transparent!important;padding:0!important; }
+.portalPage .forceColumn > h3 { margin:0 0 6px!important;padding-bottom:6px;border-bottom:1px solid var(--v2-line2);font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--v2-orange)!important; }
+.portalPage .forceColumn:not(:has(.registrationRow)) > h3::after { content:" · nenhum";color:var(--v2-muted);text-transform:none;letter-spacing:0;font-weight:400; }
+.portalPage .registrationRow { display:grid!important;grid-template-columns:1fr auto!important;gap:8px 10px!important;padding:12px 0!important;border:0!important;border-bottom:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important; }
+.portalPage .registrationRow > div:first-child { grid-column:1/-1; }
+.portalPage .registrationRow > div:first-child small { display:block;color:var(--v2-muted);margin-top:2px; }
+.portalPage .registrationRow > select { grid-column:1;margin:0!important;min-height:44px; }
+.portalPage .registrationRow > .btnSecondary { grid-column:2;grid-row:2;width:auto!important;min-height:44px;margin:0!important; }
+.portalPage .registrationRow > label { grid-column:1/-1;font-size:13px;color:var(--v2-muted); }
+.portalPage .registrationRow > .btnDanger { grid-column:1/-1;justify-self:end;width:auto!important;min-height:36px;padding:6px 12px!important;margin:0!important;font-size:13px; }
+.portalPage .pager { display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0; }
+.portalPage .pager > button { width:auto!important;margin:0!important;min-height:40px; }
+.portalPage .pager > span { color:var(--v2-muted);font-size:13px;text-align:center; }
+.portalPage .nextGameStep { border:0!important;border-top:1px solid var(--v2-line2)!important;border-radius:0!important;padding:16px 0 0!important;margin-top:16px;background:transparent!important; }
+
+.portalPage #organizerTitle { margin-bottom:4px!important; }
+.portalPage #enrollmentOpenStatus { margin:0 0 6px!important; }
+
+/* "Voltar" compacto no topo das telas do portal. */
+.portalPage :is(#preRegistrationSection,#organizerSection) > button.btnSecondary:first-child { width:fit-content!important;justify-self:start;align-self:start;min-height:40px;padding:8px 14px!important;margin:0 0 8px!important; }
+.portalPage :is(#preRegistrationSection,#organizerSection) > button.btnSecondary:first-child::before { content:"‹ ";font-weight:700; }
+.portalPage .forceBoard { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important; }
+
+/* Cadastro e login: menos repetição, etapas com barrinha, "Esqueci minha senha" como link. */
+.portalPage #authSection:not([data-tab="login"]):not([data-tab="signup"]) :is(.btnGoogle,.divider) { display:none!important; }
+.portalPage #authSection:is([data-tab="reset"],[data-tab="resetSent"],[data-tab="confirm"],[data-tab="confirmation"]) .authNav { display:none!important; }
+.portalPage .authNav { grid-template-columns:1fr 1fr!important; }
+.portalPage .linkButton { display:block;width:100%;min-height:44px;margin-top:6px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--v2-muted)!important;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+.portalPage .linkButton:hover,.portalPage .linkButton:focus-visible { color:var(--v2-orange)!important; }
+.portalPage .stepBar { position:relative;margin:4px 0 14px!important;padding-top:12px;color:var(--v2-muted)!important;font-size:14px;font-weight:600; }
+.portalPage .stepBar::before,.portalPage .stepBar::after { content:"";position:absolute;top:0;height:4px;border-radius:4px;width:calc(50% - 3px); }
+.portalPage .stepBar::before { left:0;background:var(--v2-orange); }
+.portalPage .stepBar::after { right:0;background:var(--v2-line2); }
+.portalPage .stepBar[data-step="2"]::after { background:var(--v2-orange); }
+.portalPage #formSignup :is(#signupProfile,#signupCredentials) { display:grid;gap:12px; }
+.portalPage #formSignup :is(#signupProfile,#signupCredentials)[hidden] { display:none; }
+
+/* Configurar: modo de jogo em cartões, etiquetas sem caixa alta, botões de senha neutros. */
+html body.controlPage .modeSelectLabel { position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important; }
+html body.controlPage .modePicker { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 10px; }
+html body.controlPage .modeCard { display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;text-align:left!important;min-height:84px;padding:12px!important;margin:0!important;border:1px solid var(--v2-line2)!important;border-radius:14px!important;background:var(--v2-surface)!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;width:auto!important; }
+html body.controlPage .modeCard svg { grid-row:1/3;width:26px;height:26px;color:var(--v2-muted); }
+html body.controlPage .modeCard b { font-size:15px;line-height:1.2;font-weight:700; }
+html body.controlPage .modeCard small { font-size:12.5px;line-height:1.3;color:var(--v2-muted);font-weight:400; }
+html body.controlPage .modeCard.active { border-color:var(--v2-orange)!important;background:color-mix(in srgb,var(--v2-orange) 14%,var(--v2-surface))!important; }
+html body.controlPage .modeCard.active svg,html body.controlPage .modeCard.active b { color:var(--v2-orange); }
+html body.controlPage .modeCard:focus-visible { outline:2px solid var(--v2-orange);outline-offset:2px; }
+html body.controlPage .modeCard:disabled { opacity:.55;cursor:not-allowed; }
+html body.controlPage .modeSummaryBox { min-height:0!important;border:0!important;background:transparent!important;padding:0!important;color:var(--v2-muted)!important;font-weight:500!important;font-size:14px; }
+html body.controlPage main label,html body.controlPage .timeGroup > span,html body.controlPage .checkOption { text-transform:none!important;letter-spacing:0!important; }
+html body.controlPage :is(#giveCt,#giveT) { background:transparent!important;border:1px solid var(--v2-line2)!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important; }
+html body.controlPage #giveCt::before,html body.controlPage #giveT::before { content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle; }
+html body.controlPage #giveCt::before { background:var(--v2-blue); }
+html body.controlPage #giveT::before { background:var(--v2-orange); }
+html body.controlPage [data-bomb-remove] { background:transparent!important;border:1px solid var(--v2-danger-line)!important;color:var(--v2-danger)!important;font-size:14px!important;min-height:40px!important; }
+html body.controlPage [data-bomb-remove]:disabled { display:none!important; }
+@media (max-width:360px){ html body.controlPage .modePicker { grid-template-columns:1fr; } }
+
+/* Campos de tempo: total por extenso, − e + em cada unidade, atalhos de tempo. */
+html body.controlPage .timeHead { margin-bottom:8px; }
+html body.controlPage .timeChips { margin-top:8px; }
+html body.controlPage .timeHead { display:flex;justify-content:space-between;align-items:baseline;gap:10px; }
+html body.controlPage .timeTitle { color:var(--v2-text);font-weight:600; }
+html body.controlPage .timeReadout { color:var(--v2-orange);font-weight:700;font-size:15px;white-space:nowrap; }
+html body.controlPage .timeGroup.timeField { display:grid!important;grid-template-columns:1fr!important;gap:8px!important; }
+html body.controlPage .timeRow { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+html body.controlPage .timeUnit { display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto;align-items:center;border:1px solid var(--v2-line2);border-radius:12px;background:var(--v2-surface);overflow:hidden; }
+html body.controlPage .timeUnit > input { grid-column:2;grid-row:1;min-width:0;width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font:700 20px/1 Consolas,monospace!important;color:var(--v2-text)!important;-moz-appearance:textfield; }
+html body.controlPage .timeUnit > input::-webkit-outer-spin-button,html body.controlPage .timeUnit > input::-webkit-inner-spin-button { -webkit-appearance:none;margin:0; }
+html body.controlPage .timeUnit > input:focus { outline:2px solid var(--v2-orange);outline-offset:-2px; }
+html body.controlPage .timeStep { grid-row:1/3;height:100%!important;min-height:60px!important;width:44px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--v2-raised)!important;color:var(--v2-text)!important;font-size:22px!important;font-weight:700!important;box-shadow:none!important;cursor:pointer; }
+html body.controlPage .timeStep:first-child { grid-column:1; }
+html body.controlPage .timeStep:nth-of-type(2) { grid-column:3; }
+html body.controlPage .timeStep:active { background:var(--v2-line2)!important; }
+html body.controlPage .timeStep:focus-visible { outline:2px solid var(--v2-orange);outline-offset:-2px; }
+html body.controlPage .timeUnitName { grid-column:2;grid-row:2;text-align:center;font-size:12px!important;color:var(--v2-muted)!important;padding-bottom:4px;text-transform:none!important; }
+html body.controlPage .timeChips { display:flex;flex-wrap:wrap;gap:6px; }
+html body.controlPage .timeChip { min-height:36px!important;padding:6px 12px!important;margin:0!important;width:auto!important;border:1px solid var(--v2-line2)!important;border-radius:999px!important;background:transparent!important;color:var(--v2-muted)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer; }
+html body.controlPage .timeChip.active { border-color:var(--v2-orange)!important;background:color-mix(in srgb,var(--v2-orange) 16%,transparent)!important;color:var(--v2-orange)!important; }
+html body.controlPage .timeChip:focus-visible { outline:2px solid var(--v2-orange);outline-offset:2px; }
+html body.controlPage .timeUnitSolo { max-width:220px; }

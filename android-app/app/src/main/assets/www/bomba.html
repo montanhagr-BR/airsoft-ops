@@ -97,7 +97,7 @@
     }
     html.mobileApp body.bombMode .device {
       position:fixed !important;
-      top:var(--cloud-header-height, 64px) !important;
+      top:var(--android-bomb-top, var(--cloud-header-height, 64px)) !important;
       left:50% !important;
       width:var(--android-bomb-width, 540px) !important;
       height:auto !important;
@@ -148,14 +148,19 @@
   <script>
     if (document.documentElement.classList.contains('mobileApp')) {
       const sizeBombForAndroid = () => {
-        const headerHeight = document.documentElement.classList.contains('cloudActive') ? 64 : 0;
-        const width = Math.min(window.innerWidth, Math.max(180, window.innerHeight - headerHeight) * 1.5);
-        document.documentElement.style.setProperty('--android-bomb-width', width + 'px');
+        // Cabe inteira abaixo do cabeçalho e fica centralizada no espaço livre (em pé ou deitado).
+        const root = document.documentElement;
+        const headerHeight = root.classList.contains('cloudActive') ? (parseFloat(getComputedStyle(root).getPropertyValue('--cloud-header-height')) || 64) : 0;
+        const free = Math.max(120, window.innerHeight - headerHeight);
+        const width = Math.min(window.innerWidth, free * 1.5);
+        root.style.setProperty('--android-bomb-width', width + 'px');
+        root.style.setProperty('--android-bomb-top', (headerHeight + Math.max(0, (free - width / 1.5) / 2)) + 'px');
       };
       sizeBombForAndroid();
       addEventListener('resize', sizeBombForAndroid, { passive:true });
       addEventListener('orientationchange', sizeBombForAndroid, { passive:true });
       addEventListener('airsoft-room-ready', sizeBombForAndroid);
+      new MutationObserver(sizeBombForAndroid).observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
     }
   </script>
   <link rel="stylesheet" href="airsoft-brand.css?v=20260930-1">
