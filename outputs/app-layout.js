@@ -26,10 +26,14 @@
      for(const id of ['bombCommonConfig','locatorConfig']){
        const section=document.getElementById(id);if(!section)continue;
        const head=section.querySelector(':scope > .sectionHead');if(!head)continue;
-       const options=document.createElement('details'),summary=document.createElement('summary'),content=document.createElement('div');options.className='appOptions';summary.textContent='Ajustar opções de localização';
+       const options=document.createElement('details'),summary=document.createElement('summary'),content=document.createElement('div');options.className='appOptions';summary.textContent=id==='bombCommonConfig'?'Ajustar regras comuns':'Ajustar opções de localização';
        for(const child of [...section.children])if(child!==head)content.append(child);
        options.append(summary,content);section.append(options);
      }
+     // Status sem repetição: "Estado" diz o mesmo que "Fase atual"; "Vencedor" só aparece quando há vencedor.
+     document.getElementById('state')?.closest('.stat')?.setAttribute('hidden','');
+     const winner=document.getElementById('winner'),winnerCard=winner?.closest('.stat');
+     if(winner&&winnerCard){const sync=()=>{winnerCard.hidden=!/[A-Za-z0-9À-ú]/.test(winner.textContent);};sync();new MutationObserver(sync).observe(winner,{childList:true,characterData:true,subtree:true});}
    }
    // Layout v2: abas com ícone e nome curto (o código das telas usa só data-*, nunca o texto).
    const icons={

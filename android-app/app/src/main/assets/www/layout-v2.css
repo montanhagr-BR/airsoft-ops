@@ -14,10 +14,11 @@ body.controlPage,body.playerPage { background:var(--v2-bg)!important;background-
 .v2Tab span { display:block;line-height:1.1; }
 
 /* ---------- Controle ---------- */
-body.controlPage > main { position:relative;z-index:0;box-sizing:border-box;padding-left:16px!important;padding-right:16px!important;max-width:1280px; }
+body.controlPage > main { position:relative;z-index:0;box-sizing:border-box;padding-left:16px!important;padding-right:16px!important;padding-top:16px!important;max-width:1280px; }
 .controlPage .grid { gap:24px!important; }
 .controlPage .controlTitle { display:none!important; }
-.controlPage .appHint { margin:14px 0 18px!important;padding:0!important;border:0!important;background:none!important;color:var(--v2-muted)!important;font-size:13px!important; }
+.controlPage .appHint { display:none!important; }
+.controlPage .controlTabs { margin-bottom:18px!important; }
 .controlPage .panel { border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important; }
 .controlPage .section { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:20px 0!important; }
 .controlPage .sectionHead h2 { font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
@@ -26,7 +27,7 @@ body.controlPage > main { position:relative;z-index:0;box-sizing:border-box;padd
 .controlPage .sectionTag[id] { border:0!important;background:var(--v2-raised)!important;color:var(--v2-muted)!important;border-radius:999px!important;padding:4px 10px!important;font-size:12px!important;text-transform:none!important; }
 
 /* Status: uma faixa só, sem cinco caixas soltas. */
-.controlPage .statusDeck { grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1px!important;background:var(--v2-line)!important;border:0!important;border-radius:14px!important;overflow:hidden;margin:0 0 10px!important; }
+.controlPage .statusDeck { grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;gap:1px!important;background:var(--v2-line)!important;border:0!important;border-radius:14px!important;overflow:hidden;margin:0 0 10px!important; }
 .controlPage .statusDeck .stat { border:0!important;border-radius:0!important;background:var(--v2-surface)!important;box-shadow:none!important;padding:12px!important;min-height:0!important;gap:4px!important; }
 .controlPage .statusDeck .stat span { font-size:11px!important;letter-spacing:.5px;color:var(--v2-muted)!important; }
 .controlPage .statusDeck .stat b { font:700 20px/1.2 Consolas,"Roboto Mono",monospace!important;overflow-wrap:anywhere;color:var(--v2-text); }
@@ -129,3 +130,32 @@ body.playerPage .phone > header .muted { display:none!important; }
 .portalPage #dashboardSection .otherDeviceRoles { border-top:0!important;padding-top:0!important;margin-bottom:12px; }
 .portalPage #dashboardSection details > summary { color:var(--v2-muted)!important;font-size:14px!important; }
 .portalPage #devicePreferences { padding:0!important;border-top:1px solid var(--v2-line)!important;padding-top:6px!important; }
+
+/* ---------- Demais telas do portal: login, inscrição, organização ---------- */
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) { width:100%;max-width:680px!important;margin:0 auto!important;box-sizing:border-box;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0 0!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) :is(h1,h2) { font:800 22px/1.2 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) h3 { font:700 15px/1.3 Segoe UI,Arial,sans-serif!important;color:var(--v2-text)!important;text-transform:none!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) :is(p,.muted,small) { color:var(--v2-muted)!important; }
+.portalPage :is(#authSection,#passwordRecoverySection,#preRegistrationSection,#organizerSection) label { color:var(--v2-muted)!important;font-size:13px!important;text-transform:none!important;letter-spacing:0!important; }
+.portalPage .registrationGroup,.portalPage #organizerSection .opCard,.portalPage .organizerOptions { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:18px 0 0!important; }
+.portalPage .registrationGroup > :first-child,.portalPage .registrationGroup legend { color:var(--v2-orange)!important; }
+
+/* Campos e botões iguais em todo o portal e nos painéis do dono. */
+:is(.portalPage,.adminPage) .portalInput,:is(.portalPage,.adminPage) select,:is(.portalPage,.adminPage) textarea { border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:var(--v2-surface)!important;color:var(--v2-text)!important;box-shadow:none!important; }
+:is(.portalPage,.adminPage) .btnPrimary { min-height:52px!important;border:0!important;border-radius:14px!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important;font-weight:800!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important; }
+:is(.portalPage,.adminPage) .btnSecondary { border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important; }
+:is(.portalPage,.adminPage) .btnDanger { border:1px solid var(--v2-danger-line)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-danger)!important;box-shadow:none!important;text-transform:none!important; }
+.portalPage .authNav { gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
+.portalPage .authNav button:not(#tabResetBtn):not(#tabConfirmBtn) { border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;box-shadow:none!important; }
+.portalPage .authNav button.active:not(#tabResetBtn):not(#tabConfirmBtn) { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* ---------- Painel do dono e Modo Deus ---------- */
+body.adminPage { background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-text); }
+.adminPage > .portalHeader,.adminPage .portalHeader { background:var(--v2-bg)!important;background-image:none!important;border-bottom:1px solid var(--v2-line)!important;box-shadow:none!important;color:var(--v2-orange)!important; }
+.adminPage .portalMain { max-width:960px!important;margin:0 auto!important; }
+.adminPage .opCard { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:20px 0!important; }
+.adminPage .opCard h2,.adminPage h1 { font:800 20px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.adminPage .muted,.adminPage p { color:var(--v2-muted)!important; }
+.adminPage .adminNavigation { display:flex!important;flex-wrap:wrap;gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
+.adminPage .adminNavigation button { flex:1 1 120px;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;box-shadow:none!important; }
+.adminPage .adminNavigation button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
