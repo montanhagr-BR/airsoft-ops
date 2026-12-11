@@ -1,5 +1,7 @@
 [build]
   publish = "outputs"
+  # O laboratório (teste integrado) fica só no servidor local: sai da pasta antes de publicar.
+  command = "rm -f outputs/teste-integrado.html outputs/teste-integrado.js outputs/teste-integrado.css outputs/local-test-runtime.js"
 
 # Laboratório local (teste integrado): só pelo servidor local, não no site publicado.
 # O Netlify trata /teste-integrado.html e /teste-integrado como o mesmo endereço: bloqueia os dois.
