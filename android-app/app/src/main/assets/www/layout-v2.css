@@ -92,3 +92,40 @@ body.playerPage .phone > header .muted { display:none!important; }
 @media (max-width:360px) {
   html body.playerPage .phone > nav.tabs:not([hidden]) { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
 }
+
+/* ---------- Início (portal, só a área logada) ---------- */
+.portalPage .portalHeader { box-sizing:border-box!important;width:100%!important;padding:0!important;background:var(--v2-bg)!important;background-image:none!important;border-bottom:1px solid var(--v2-line)!important;box-shadow:none!important; }
+.portalPage .portalHeaderInner { display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;text-align:left!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 16px!important; }
+.portalPage .portalBrand b { font:800 22px/1 Segoe UI,Arial,sans-serif!important;letter-spacing:1px;color:var(--v2-orange)!important; }
+.portalPage .portalBrand small { display:none!important; }
+.portalPage .portalBrand { white-space:nowrap;flex:none; }
+.portalPage .userBadge:not([hidden]) { display:flex!important;flex-wrap:nowrap!important;flex:0 1 auto!important;margin:0!important;align-items:center!important;gap:8px!important;width:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important; }
+.portalPage .userBadge .userInfo { display:none!important; }
+.portalPage .userBadge .userAvatar { width:40px!important;height:40px!important;flex:none; }
+.portalPage .userBadge button { width:auto!important;flex:none!important;min-height:40px!important;padding:6px 12px!important;font-size:13px!important;border-radius:10px!important; }
+
+.portalPage #dashboardSection { width:100%;max-width:680px!important;margin:0 auto!important;box-sizing:border-box;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0 0!important;gap:22px!important; }
+.portalPage #dashboardSection > h1 { margin:0!important;font:800 26px/1.15 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.portalPage #dashboardSection > h1 + p { display:none!important; }
+.portalPage #billingAccess:not([hidden]),.portalPage #adminAccess:not([hidden]) { display:flex!important;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px!important;border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:var(--v2-surface)!important;color:var(--v2-muted)!important;font-size:14px!important;font-weight:600;text-decoration:none!important;text-transform:none!important;letter-spacing:0!important; }
+.portalPage #billingAccess::after,.portalPage #adminAccess::after { content:"›";font-size:20px;color:var(--v2-muted); }
+
+/* "Quero jogar / Quero organizar": controle segmentado. */
+.portalPage .taskTabs { gap:4px!important;padding:4px!important;margin:0!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
+.portalPage .taskTabs button { min-height:48px!important;padding:8px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;font-size:15px!important;box-shadow:none!important; }
+.portalPage .taskTabs button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* Blocos sem moldura: separados por espaço e linha fina. */
+.portalPage #dashboardSection .dashboardTask { gap:0!important; }
+.portalPage #dashboardSection .dashboardTask > h2,.portalPage #dashboardSection .opCard h2 { margin:0 0 12px!important;font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.portalPage #dashboardSection .opCard { border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0 0 22px!important;margin:0 0 22px!important;border-bottom:1px solid var(--v2-line)!important;max-width:none!important; }
+.portalPage #dashboardSection .opCard:last-child { border-bottom:0!important;margin-bottom:0!important; }
+.portalPage #dashboardSection .opCard p,.portalPage #dashboardSection .muted { font-size:13px!important;line-height:1.5!important;color:var(--v2-muted)!important; }
+.portalPage #dashboardSection .opCard label { font-size:13px!important;color:var(--v2-muted)!important; }
+.portalPage #joinRoomCode,.portalPage #organizerRoomCode { min-height:56px!important;font-size:22px!important;letter-spacing:4px;text-align:left;border-radius:12px!important;border:1px solid var(--v2-line2)!important;background:var(--v2-surface)!important;color:var(--v2-text)!important; }
+.portalPage #dashboardSection .btnPrimary { min-height:56px!important;border:0!important;border-radius:14px!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important;font-size:17px!important;font-weight:800!important;box-shadow:none!important;text-transform:none!important; }
+.portalPage #dashboardSection .btnSecondary { border:1px solid var(--v2-line2)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-text)!important;box-shadow:none!important;text-transform:none!important; }
+.portalPage #dashboardSection .roleActionGrid.playerEntry { margin:14px 0 6px!important; }
+.portalPage #dashboardSection .otherDeviceRoles { border-top:0!important;padding-top:0!important;margin-bottom:12px; }
+.portalPage #dashboardSection details > summary { color:var(--v2-muted)!important;font-size:14px!important; }
+.portalPage #devicePreferences { padding:0!important;border-top:1px solid var(--v2-line)!important;padding-top:6px!important; }
