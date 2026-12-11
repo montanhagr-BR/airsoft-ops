@@ -37,7 +37,7 @@ window.PreRegistration = (() => {
       if (version !== requestVersion) return;
       const info = data?.[0];
       if (!info) throw new Error('Operacao nao encontrada.');
-      byId('preRegistrationTitle').textContent = info.operation_name;
+      byId('preRegistrationTitle').textContent = info.operation_name || 'Inscrição antecipada';
       const own = await client().from('game_registrations').select('*').eq('session_id', info.session_id).eq('user_id', AirsoftPortal.getUser().id).maybeSingle();
       if (own.error) throw own.error;
       if (version !== requestVersion) return;
@@ -168,7 +168,7 @@ window.PreRegistration = (() => {
       item.append(team);
       const group=document.createElement('input');group.type='checkbox';const groupLabel=document.createElement('label');groupLabel.append(group,document.createTextNode(' Mover a agremiação inteira'));groupLabel.hidden=!row.organization;item.append(groupLabel);
       for (const [decision,label] of [['plan','Salvar força'],['rejected','Recusar']]) {
-        const button = document.createElement('button'); button.type='button'; button.className='btnSecondary'; button.textContent=label;
+        const button = document.createElement('button'); button.type='button'; button.className=decision==='rejected' ? 'btnDanger' : 'btnSecondary'; button.textContent=label;
         button.disabled = operation.status !== 'setup' || row.status==='rejected';
         button.addEventListener('click',async()=>{
           button.disabled=true;

@@ -9,11 +9,11 @@
   <script src="supabase.js?v=20261001-2"></script>
   <script src="airsoft-shared.js?v=20261209-senhas"></script>
   <script src="airsoft-audio.js?v=20261007-explosao"></script>
-  <script src="portal.js?v=20261103-google-return" defer></script>
-  <script src="pre-registration.js?v=20261008-fluxo" defer></script>
+  <script src="portal.js?v=20261211-v4" defer></script>
+  <script src="pre-registration.js?v=20261211-v4" defer></script>
   <script src="subscription.js?v=20261103-google-return" defer></script>
   <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
-  <link rel="stylesheet" href="layout-v2.css?v=20261211-v3">
+  <link rel="stylesheet" href="layout-v2.css?v=20261211-v4">
   <script src="app-layout.js?v=20261211-v3" defer></script>
 </head>
 <body class="portalPage">
@@ -256,9 +256,8 @@
       <div id="organizerRosterScreen">
       <h2 id="organizerTitle">Pré-inscrição · Organização das forças</h2>
       <p id="enrollmentOpenStatus" role="status"></p>
-      <p>Distribua os inscritos entre as forças. Ao abrir o Controle, <strong>as listas de jogadores serão carregadas automaticamente</strong>, prontas para configurar a partida.</p>
-      <input id="registrationLink" readonly aria-label="Link de inscrição">
-      <button id="copyRegistrationLink" type="button" class="btnSecondary">Copiar link</button>
+      <div class="inlineRow"><input id="registrationLink" readonly aria-label="Link de inscrição">
+      <button id="copyRegistrationLink" type="button" class="btnSecondary">Copiar link</button></div>
       <details class="organizerOptions"><summary>Nomes das forças</summary><form id="forceNamesForm" class="registrationGrid">
         <label>Nome da força 1<input id="registrationForce1Name" required maxlength="24"></label>
         <label>Nome da força 2<input id="registrationForce2Name" required maxlength="24"></label>
@@ -267,15 +266,15 @@
       </details>
       <div id="forceSummary" class="forceSummary" aria-live="polite"></div>
       <p id="forceImportStatus" role="status"></p>
-      <button id="refreshForceRoster" class="btnSecondary" type="button">Atualizar inscritos</button>
       <p id="organizerFeedback" role="status" aria-live="polite"></p>
-      <input id="preRegistrationSearch" placeholder="Buscar nome ou agremiação" aria-label="Buscar inscritos">
-      <p class="muted">A busca e a paginação mostram parte da lista. Os totais acima consideram todos os inscritos.</p><div id="preRegistrationRoster" class="forceBoard"></div>
-      <button id="registrationPrev" type="button" class="btnSecondary">Anterior</button>
+      <div class="inlineRow"><input id="preRegistrationSearch" placeholder="Buscar nome ou agremiação" aria-label="Buscar inscritos">
+      <button id="refreshForceRoster" class="btnSecondary" type="button">Atualizar</button></div>
+      <div id="preRegistrationRoster" class="forceBoard"></div>
+      <nav class="pager" aria-label="Páginas de inscritos"><button id="registrationPrev" type="button" class="btnSecondary">Anterior</button>
       <span id="registrationPage"></span>
-      <button id="registrationNext" type="button" class="btnSecondary">Próxima</button>
+      <button id="registrationNext" type="button" class="btnSecondary">Próxima</button></nav>
       <div class="nextGameStep">
-        <h3>3 · Configurar o jogo</h3>
+        <h3>Próximo passo: configurar o jogo</h3>
         <p>Com as forças organizadas, abra o Controle com as listas prontas e configure a partida.</p>
         <button id="configureAfterEnrollment" class="btnPrimary" type="button">Continuar para configuração do jogo</button>
       </div>

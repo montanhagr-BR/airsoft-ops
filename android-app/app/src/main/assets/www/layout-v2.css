@@ -168,3 +168,42 @@ body.adminPage { background:var(--v2-bg)!important;background-image:none!importa
 .adminPage .ownerPages:not([hidden]) { display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:12px 0 4px;border:1px solid var(--v2-line);border-radius:14px;background:var(--v2-surface); }
 .adminPage .ownerPages a { display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;color:var(--v2-muted)!important;font-weight:600;text-decoration:none!important; }
 .adminPage .ownerPages a[aria-current="page"] { background:var(--v2-orange);color:var(--v2-orange-ink)!important; }
+
+/* Leitura em campo: etiquetas pequenas sobem para 12px e "Ver ficha básica" ganha área de toque. */
+html body:is(.controlPage,.playerPage) :is(.stat > span,.timeGroup > span,.mapLegend > span,.organizationLegend > .orgKey) { font-size:12px!important;letter-spacing:.04em; }
+html body.controlPage .playerData > summary { display:flex;align-items:center;min-height:40px;padding:4px 0;cursor:pointer; }
+
+/* Organizador (pré-inscrição): menos caixas, controles lado a lado. */
+.portalPage .inlineRow { display:flex;gap:8px;align-items:stretch;margin:10px 0; }
+.portalPage .inlineRow > input { flex:1 1 auto;min-width:0;margin:0!important; }
+.portalPage .inlineRow > button { flex:0 0 auto;width:auto!important;margin:0!important;white-space:nowrap; }
+.portalPage #enrollmentOpenStatus { background:transparent!important;border:0!important;padding:0!important;color:var(--v2-orange)!important;font-weight:600; }
+.portalPage #enrollmentOpenStatus:empty { display:none; }
+.portalPage .forceSummary { display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;margin:14px 0;border:1px solid var(--v2-line);border-radius:12px;overflow:hidden; }
+.portalPage .forceSummary > div { border:0!important;border-right:1px solid var(--v2-line)!important;border-radius:0!important;background:var(--v2-surface)!important;padding:10px 6px!important;text-align:center;gap:2px!important; }
+.portalPage .forceSummary > div:last-child { border-right:0!important; }
+.portalPage .forceSummary b { font-size:22px!important;color:var(--v2-orange); }
+.portalPage .forceSummary span { font-size:12px!important;color:var(--v2-muted);line-height:1.2; }
+.portalPage .forceBoard { display:grid;gap:18px;margin-top:6px; }
+.portalPage .forceColumn { border:0!important;background:transparent!important;padding:0!important; }
+.portalPage .forceColumn > h3 { margin:0 0 6px!important;padding-bottom:6px;border-bottom:1px solid var(--v2-line2);font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--v2-orange)!important; }
+.portalPage .forceColumn:not(:has(.registrationRow)) > h3::after { content:" · nenhum";color:var(--v2-muted);text-transform:none;letter-spacing:0;font-weight:400; }
+.portalPage .registrationRow { display:grid!important;grid-template-columns:1fr auto!important;gap:8px 10px!important;padding:12px 0!important;border:0!important;border-bottom:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important; }
+.portalPage .registrationRow > div:first-child { grid-column:1/-1; }
+.portalPage .registrationRow > div:first-child small { display:block;color:var(--v2-muted);margin-top:2px; }
+.portalPage .registrationRow > select { grid-column:1;margin:0!important;min-height:44px; }
+.portalPage .registrationRow > .btnSecondary { grid-column:2;grid-row:2;width:auto!important;min-height:44px;margin:0!important; }
+.portalPage .registrationRow > label { grid-column:1/-1;font-size:13px;color:var(--v2-muted); }
+.portalPage .registrationRow > .btnDanger { grid-column:1/-1;justify-self:end;width:auto!important;min-height:36px;padding:6px 12px!important;margin:0!important;font-size:13px; }
+.portalPage .pager { display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0; }
+.portalPage .pager > button { width:auto!important;margin:0!important;min-height:40px; }
+.portalPage .pager > span { color:var(--v2-muted);font-size:13px;text-align:center; }
+.portalPage .nextGameStep { border:0!important;border-top:1px solid var(--v2-line2)!important;border-radius:0!important;padding:16px 0 0!important;margin-top:16px;background:transparent!important; }
+
+.portalPage #organizerTitle { margin-bottom:4px!important; }
+.portalPage #enrollmentOpenStatus { margin:0 0 6px!important; }
+
+/* "Voltar" compacto no topo das telas do portal. */
+.portalPage :is(#preRegistrationSection,#organizerSection) > button.btnSecondary:first-child { width:fit-content!important;justify-self:start;align-self:start;min-height:40px;padding:8px 14px!important;margin:0 0 8px!important; }
+.portalPage :is(#preRegistrationSection,#organizerSection) > button.btnSecondary:first-child::before { content:"‹ ";font-weight:700; }
+.portalPage .forceBoard { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important; }
