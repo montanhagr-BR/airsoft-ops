@@ -2,6 +2,13 @@
   publish = "outputs"
 
 # Laboratório local (teste integrado): só pelo servidor local, não no site publicado.
+# O Netlify trata /teste-integrado.html e /teste-integrado como o mesmo endereço: bloqueia os dois.
+[[redirects]]
+  from = "/teste-integrado"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/teste-integrado.html"
   to = "/404.html"
