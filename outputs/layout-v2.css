@@ -159,3 +159,12 @@ body.adminPage { background:var(--v2-bg)!important;background-image:none!importa
 .adminPage .adminNavigation { display:flex!important;flex-wrap:wrap;gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important; }
 .adminPage .adminNavigation button { flex:1 1 120px;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--v2-muted)!important;box-shadow:none!important; }
 .adminPage .adminNavigation button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* Login com o logo no topo (substitui a antiga tela de boas-vindas). */
+.portalPage .authLogo { display:block;width:100%;height:250px;object-fit:cover;object-position:center 72%;margin:0 0 6px;border-radius:14px; }
+.portalPage .authNav #tabResetBtn { grid-column:1/-1; }
+
+/* Abas entre Cobranças e Administração geral (só o dono da plataforma vê). */
+.adminPage .ownerPages:not([hidden]) { display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:12px 0 4px;border:1px solid var(--v2-line);border-radius:14px;background:var(--v2-surface); }
+.adminPage .ownerPages a { display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;color:var(--v2-muted)!important;font-weight:600;text-decoration:none!important; }
+.adminPage .ownerPages a[aria-current="page"] { background:var(--v2-orange);color:var(--v2-orange-ink)!important; }

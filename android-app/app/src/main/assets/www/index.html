@@ -43,19 +43,10 @@
     <!-- Status Alert Banner -->
     <div class="statusMsg" id="portalStatus" role="status" aria-live="polite" hidden></div>
 
-    <section class="welcomeScreen" id="welcomeSection" aria-label="Bem-vindo ao Montanha Bomb System">
-      <div class="welcomeArtwork">
-      <img class="welcomeLogo" src="assets/airsoft-ops-identity.png" alt="Montanha Bomb System" fetchpriority="high">
-      <div class="welcomeActions">
-        <button class="btnPrimary" type="button" onclick="AirsoftPortal.access()">Login</button>
-        <button class="btnSecondary" type="button" onclick="AirsoftPortal.access(); AirsoftPortal.switchAuthTab('signup')">Criar minha conta</button>
-      </div>
-      </div>
-    </section>
 
     <!-- TELA 1: AUTENTICAÇÃO (EXIBIDA QUANDO DESLOGADO) -->
     <section class="portalBox authContainer" id="authSection" hidden>
-      <button class="btnSecondary" type="button" onclick="AirsoftPortal.home()">Voltar ao início</button>
+      <img class="authLogo" src="assets/airsoft-ops-identity.png" alt="Montanha Bomb System" fetchpriority="high">
       <h2>Acesse sua conta</h2>
       <p>Entre para jogar, reservar sua vaga ou organizar um evento.</p>
 
@@ -76,7 +67,6 @@
         <button class="active" id="tabLoginBtn" onclick="AirsoftPortal.switchAuthTab('login')" type="button">Entrar</button>
         <button id="tabSignupBtn" onclick="AirsoftPortal.switchAuthTab('signup')" type="button">Criar conta</button>
         <button id="tabResetBtn" onclick="AirsoftPortal.switchAuthTab('reset')" type="button">Esqueci minha senha</button>
-        <button id="tabConfirmBtn" onclick="AirsoftPortal.switchAuthTab('confirm')" type="button">Reenviar confirmação</button>
       </div>
 
       <!-- Form: Login -->
@@ -160,7 +150,6 @@
 
     <!-- TELA 2: DASHBOARD (EXIBIDA APÓS O LOGIN) -->
     <section class="portalBox" id="dashboardSection" hidden>
-      <a id="adminAccess" class="btnPrimary" href="admin.html" hidden>Modo Deus · Administração geral</a>
       <a id="billingAccess" class="btnSecondary" href="painel.html">Cobranças e cortesias</a>
       <h1>O que você quer fazer?</h1>
       <p>Escolha uma opção para ver os próximos passos.</p>

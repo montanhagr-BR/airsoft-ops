@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Modo Deus · Montanha Bomb System</title>
+<title>Administração geral · Montanha Bomb System</title>
 <link rel="stylesheet" href="portal.css?v=20261103-owner"><link rel="stylesheet" href="admin.css?v=20261103-owner">
 <script src="supabase-config.js"></script><script src="supabase.js"></script><script src="admin.js?v=20261103-owner" defer></script>
   <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
 <link rel="stylesheet" href="layout-v2.css?v=20261211-v3">
   <script src="app-layout.js?v=20261211-v3" defer></script>
-</head><body class="adminPage"><header class="portalHeader"><b>MONTANHA BOMB SYSTEM · MODO DEUS</b></header>
+</head><body class="adminPage"><header class="portalHeader"><b>MONTANHA BOMB SYSTEM · PAINEL DO DONO</b></header>
 <main class="portalMain"><a href="index.html?flow=dashboard">Voltar ao painel</a>
+<nav class="ownerPages" aria-label="Páginas do dono"><a href="painel.html">Cobranças</a><a href="admin.html" aria-current="page">Administração geral</a></nav>
 <p id="status" role="status">Verificando seu acesso…</p>
 <section id="panel" hidden><h1>Administração geral</h1>
 <p>Escolha o que deseja cuidar. Você pode gerenciar todos os jogos e contas do aplicativo.</p>
@@ -42,11 +43,4 @@
 <section id="deletePanel" hidden><h3>Apagar definitivamente</h3><p id="deleteWarning"></p>
 <label id="deleteLabel" for="deleteConfirmation">Confirmação</label><input id="deleteConfirmation" class="portalInput" autocomplete="off">
 <button id="confirmDelete" class="btnDanger" type="button">Apagar definitivamente</button></section></section>
-<details id="paymentDirectory" hidden><summary>Registrar um pagamento recebido</summary><p>Busque a pessoa abaixo, toque em Registrar pagamento e informe o valor e até quando o acesso ficará liberado.</p><h2>Escolha a pessoa</h2>
-<form id="searchForm"><label>Nome ou e-mail<input class="portalInput" id="search" placeholder="Buscar nome ou e-mail"></label><button class="btnSecondary">Buscar</button></form>
-<div id="users"></div><div class="adminActions"><button id="prev" class="btnSecondary">Anterior</button><button id="next" class="btnSecondary">Próxima página</button></div>
-<section id="paymentPanel" hidden class="opCard"><h2>Registrar pagamento</h2><p id="paymentUser"></p>
-<form id="paymentForm"><label>Valor recebido (R$)<input class="portalInput" id="amount" type="number" min="0.01" step="0.01" required></label>
-<label>Pago até<input class="portalInput" id="validUntil" type="date" required></label><label>Observação<input class="portalInput" id="note" maxlength="500"></label>
-<button class="btnPrimary">Salvar pagamento recebido</button><button class="btnSecondary" id="cancelPayment" type="button">Cancelar</button></form></section>
-<p>O registro de recebimentos é manual; esta tela não realiza cobranças.</p></details></section></main></body></html>
+</section></main></body></html>

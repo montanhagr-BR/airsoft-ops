@@ -1,6 +1,31 @@
 [build]
   publish = "outputs"
 
+# Laboratório local (teste integrado): só pelo servidor local, não no site publicado.
+[[redirects]]
+  from = "/teste-integrado.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/teste-integrado.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/teste-integrado.css"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/local-test-runtime.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

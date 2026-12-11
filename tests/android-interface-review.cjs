@@ -34,12 +34,12 @@ const out=path.resolve(__dirname,'../work/revisao-telas');
  };
  try{
   await page.goto('https://warm-hummingbird-8988f6.netlify.app/index.html?android=1');await capture('inicio');
-  await page.getByRole('button',{name:'Acessar painel de jogos'}).click();await capture('login');
+  await capture('login');
   await page.locator('#tabSignupBtn').click();await capture('cadastro-dados');
   await page.locator('#signupName').fill('Operador de teste');await page.locator('#signupEmail').fill('operator@example.com');
   await page.getByRole('button',{name:'Continuar',exact:true}).click();await capture('cadastro-senha');
   await page.locator('#tabResetBtn').click();await capture('recuperar');
-  await page.locator('#tabConfirmBtn').click();await capture('confirmar');
+  await page.evaluate(()=>AirsoftPortal.switchAuthTab('confirm'));await capture('confirmar');
   await page.evaluate(()=>window.__reviewLogin());await page.evaluate(()=>AirsoftPortal.access());await capture('painel');
   await page.getByRole('button',{name:'Inscrição antecipada',exact:true}).click();await capture('inscricao');
   await page.getByRole('button',{name:'Voltar ao painel',exact:true}).click();
