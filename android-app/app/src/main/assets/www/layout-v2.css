@@ -1,0 +1,94 @@
+/* Layout v2 (dez/2026): menos caixas, abas no rodapé, uma ação principal por tela.
+   Só visual: não muda IDs, botões nem a lógica das telas. Carregar depois de app-layout.css. */
+:root {
+  --v2-bg:#090704; --v2-surface:#12100b; --v2-raised:#1a1712; --v2-line:#2a241a; --v2-line2:#3a3122;
+  --v2-text:#ead9b6; --v2-muted:#ae9d7d; --v2-orange:#ef6817; --v2-orange-ink:#090704;
+  --v2-danger:#ffb4a6; --v2-danger-line:#6b2a1a; --v2-blue:#9fd3ea;
+  --v2-nav:calc(72px + env(safe-area-inset-bottom));
+}
+body.controlPage,body.playerPage { background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-text); }
+.leaflet-container { isolation:isolate; }
+
+/* ---------- Abas no rodapé (Controle e Jogador) ---------- */
+.v2Tab svg { width:22px;height:22px;flex:none; }
+.v2Tab span { display:block;line-height:1.1; }
+
+/* ---------- Controle ---------- */
+body.controlPage > main { position:relative;z-index:0;box-sizing:border-box;padding-left:16px!important;padding-right:16px!important;max-width:1280px; }
+.controlPage .grid { gap:24px!important; }
+.controlPage .controlTitle { display:none!important; }
+.controlPage .appHint { margin:14px 0 18px!important;padding:0!important;border:0!important;background:none!important;color:var(--v2-muted)!important;font-size:13px!important; }
+.controlPage .panel { border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important; }
+.controlPage .section { border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:20px 0!important; }
+.controlPage .sectionHead h2 { font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;color:var(--v2-text)!important; }
+.controlPage .sectionHead p { font-size:13px!important;color:var(--v2-muted)!important;margin:4px 0 0!important; }
+.controlPage .sectionTag:not([id]) { display:none!important; }
+.controlPage .sectionTag[id] { border:0!important;background:var(--v2-raised)!important;color:var(--v2-muted)!important;border-radius:999px!important;padding:4px 10px!important;font-size:12px!important;text-transform:none!important; }
+
+/* Status: uma faixa só, sem cinco caixas soltas. */
+.controlPage .statusDeck { grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1px!important;background:var(--v2-line)!important;border:0!important;border-radius:14px!important;overflow:hidden;margin:0 0 10px!important; }
+.controlPage .statusDeck .stat { border:0!important;border-radius:0!important;background:var(--v2-surface)!important;box-shadow:none!important;padding:12px!important;min-height:0!important;gap:4px!important; }
+.controlPage .statusDeck .stat span { font-size:11px!important;letter-spacing:.5px;color:var(--v2-muted)!important; }
+.controlPage .statusDeck .stat b { font:700 20px/1.2 Consolas,"Roboto Mono",monospace!important;overflow-wrap:anywhere;color:var(--v2-text); }
+.controlPage .statusDeck #bomb { color:#ff8a78!important; }
+.controlPage .stat span::before,.controlPage .stat span::after,.playerPage .stat span::before,.playerPage .stat span::after,.controlPage #phase::before,.controlPage #phase::after { content:none!important; }
+.controlPage #phaseBox { display:block;text-align:left!important;border:0!important;background:none!important;box-shadow:none!important;padding:0 2px 6px!important;margin:0!important;min-height:0!important; }
+.controlPage #phaseBox span { display:inline!important;font-size:12px!important;color:var(--v2-muted)!important;margin-right:6px; }
+.controlPage #phaseBox b { display:inline!important;position:static!important;width:auto!important;padding:0!important;transform:none!important;height:auto!important;overflow:visible!important;white-space:normal!important;animation:none!important;text-transform:none!important;text-align:left!important;font:600 14px/1.4 Segoe UI,Arial,sans-serif!important;color:var(--v2-text)!important; }
+
+/* Centro de comando: um botão principal grande. */
+.controlPage .quickActions { display:grid!important;grid-template-columns:1fr!important;gap:10px!important; }
+.controlPage #start { min-height:60px!important;border:0!important;border-radius:14px!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important;font-size:18px!important;font-weight:800!important;box-shadow:none!important; }
+.controlPage #end { min-height:48px!important;border:1px solid var(--v2-danger-line)!important;border-radius:12px!important;background:transparent!important;color:var(--v2-danger)!important;font-size:15px!important;box-shadow:none!important; }
+.controlPage .quickActions > details { border-top:1px solid var(--v2-line)!important;margin-top:4px; }
+.controlPage .quickActions summary { color:var(--v2-muted)!important;font-size:14px; }
+.controlPage .appAdvancedActions button { min-height:44px!important;font-size:14px!important;border-radius:10px!important;box-shadow:none!important; }
+
+/* Abas do Controle: segmentadas no computador, rodapé no celular. */
+.controlPage .controlTabs:not([hidden]) { display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:4px!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;background:var(--v2-surface)!important;box-shadow:none!important; }
+.controlPage .controlTabs button { display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:var(--v2-muted)!important;font-size:15px!important;font-weight:600!important;text-transform:none!important; }
+.controlPage .controlTabs button.active { background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+
+/* ---------- Jogador ---------- */
+html body.playerPage > section.phone.phone {position:relative;z-index:0;border:0!important;outline:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important; }
+body.playerPage .phone > header { padding:8px 4px 16px!important;border-bottom:1px solid var(--v2-line)!important;background:transparent!important; }
+body.playerPage .phone > header h1 { font:800 22px/1.2 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px; }
+body.playerPage .phone > header .muted { display:none!important; }
+.playerPage .appHint { display:none!important; }
+.playerPage .module,.playerPage .setup { padding:20px 4px!important; }
+.playerPage .module h2,.playerPage .setup h2 { font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px!important;color:var(--v2-text)!important; }
+.playerPage .module h2:first-child { margin-top:0!important; }
+.playerPage .module .stat { border:0!important;border-radius:12px!important;background:var(--v2-surface)!important;box-shadow:none!important;margin-bottom:8px; }
+.playerPage .module .stat span { color:var(--v2-muted)!important;font-size:11px!important;letter-spacing:.5px; }
+.playerPage .objectiveText { font-size:17px!important;line-height:1.45!important;color:var(--v2-text)!important; }
+.playerPage .big { min-height:60px!important;border-radius:14px!important;text-transform:none!important;font-size:17px!important;font-weight:800!important;box-shadow:none!important; }
+.playerPage .primary.big,.playerPage #requestRegistration { border:0!important;background:var(--v2-orange)!important;color:var(--v2-orange-ink)!important; }
+.playerPage .warn.big { background:#1e1607!important;border:1px solid #7a5a1c!important;color:#f3c76a!important; }
+.playerPage .blueBtn.big { background:#0c1a22!important;border:1px solid #2c4a5a!important;color:var(--v2-blue)!important; }
+.playerPage .big:disabled { opacity:.5; }
+
+/* ---------- Rodapé (telas estreitas e app Android) ---------- */
+@media (max-width:900px) {
+  html body.controlPage main > .controlTabs:not([hidden]),
+  html body.playerPage .phone > nav.tabs:not([hidden]) {
+    position:fixed!important;inset:auto 0 0 0!important;z-index:9!important;width:auto!important;height:auto!important;
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0!important;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid var(--v2-line)!important;
+    border-radius:0!important;background:#0f0d09!important;box-shadow:0 -6px 18px rgba(0,0,0,.45)!important;
+  }
+  html body.controlPage main > .controlTabs button,
+  html body.playerPage .phone > nav.tabs button {
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+    min-height:56px!important;height:auto!important;padding:4px 2px!important;border:0!important;border-radius:10px!important;
+    background:transparent!important;box-shadow:none!important;color:var(--v2-muted)!important;
+    font:500 12px/1.1 Segoe UI,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap!important;
+  }
+  html body.controlPage main > .controlTabs button.active,
+  html body.playerPage .phone > nav.tabs button.active { background:transparent!important;color:var(--v2-orange)!important;font-weight:700!important; }
+  body.controlPage,html.mobileApp body.controlPage { padding-bottom:var(--v2-nav)!important; }
+  body.playerPage,html.mobileApp body.playerPage { padding-bottom:var(--v2-nav)!important; }
+  .controlPage .statusDeck { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+}
+@media (max-width:360px) {
+  html body.playerPage .phone > nav.tabs:not([hidden]) { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+}
