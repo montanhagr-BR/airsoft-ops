@@ -242,3 +242,27 @@ html body.controlPage #giveT::before { background:var(--v2-orange); }
 html body.controlPage [data-bomb-remove] { background:transparent!important;border:1px solid var(--v2-danger-line)!important;color:var(--v2-danger)!important;font-size:14px!important;min-height:40px!important; }
 html body.controlPage [data-bomb-remove]:disabled { display:none!important; }
 @media (max-width:360px){ html body.controlPage .modePicker { grid-template-columns:1fr; } }
+
+/* Campos de tempo: total por extenso, − e + em cada unidade, atalhos de tempo. */
+html body.controlPage .timeHead { margin-bottom:8px; }
+html body.controlPage .timeChips { margin-top:8px; }
+html body.controlPage .timeHead { display:flex;justify-content:space-between;align-items:baseline;gap:10px; }
+html body.controlPage .timeTitle { color:var(--v2-text);font-weight:600; }
+html body.controlPage .timeReadout { color:var(--v2-orange);font-weight:700;font-size:15px;white-space:nowrap; }
+html body.controlPage .timeGroup.timeField { display:grid!important;grid-template-columns:1fr!important;gap:8px!important; }
+html body.controlPage .timeRow { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+html body.controlPage .timeUnit { display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto;align-items:center;border:1px solid var(--v2-line2);border-radius:12px;background:var(--v2-surface);overflow:hidden; }
+html body.controlPage .timeUnit > input { grid-column:2;grid-row:1;min-width:0;width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font:700 20px/1 Consolas,monospace!important;color:var(--v2-text)!important;-moz-appearance:textfield; }
+html body.controlPage .timeUnit > input::-webkit-outer-spin-button,html body.controlPage .timeUnit > input::-webkit-inner-spin-button { -webkit-appearance:none;margin:0; }
+html body.controlPage .timeUnit > input:focus { outline:2px solid var(--v2-orange);outline-offset:-2px; }
+html body.controlPage .timeStep { grid-row:1/3;height:100%!important;min-height:60px!important;width:44px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--v2-raised)!important;color:var(--v2-text)!important;font-size:22px!important;font-weight:700!important;box-shadow:none!important;cursor:pointer; }
+html body.controlPage .timeStep:first-child { grid-column:1; }
+html body.controlPage .timeStep:nth-of-type(2) { grid-column:3; }
+html body.controlPage .timeStep:active { background:var(--v2-line2)!important; }
+html body.controlPage .timeStep:focus-visible { outline:2px solid var(--v2-orange);outline-offset:-2px; }
+html body.controlPage .timeUnitName { grid-column:2;grid-row:2;text-align:center;font-size:12px!important;color:var(--v2-muted)!important;padding-bottom:4px;text-transform:none!important; }
+html body.controlPage .timeChips { display:flex;flex-wrap:wrap;gap:6px; }
+html body.controlPage .timeChip { min-height:36px!important;padding:6px 12px!important;margin:0!important;width:auto!important;border:1px solid var(--v2-line2)!important;border-radius:999px!important;background:transparent!important;color:var(--v2-muted)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer; }
+html body.controlPage .timeChip.active { border-color:var(--v2-orange)!important;background:color-mix(in srgb,var(--v2-orange) 16%,transparent)!important;color:var(--v2-orange)!important; }
+html body.controlPage .timeChip:focus-visible { outline:2px solid var(--v2-orange);outline-offset:2px; }
+html body.controlPage .timeUnitSolo { max-width:220px; }
