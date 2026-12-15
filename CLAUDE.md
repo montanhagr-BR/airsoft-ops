@@ -8,7 +8,7 @@ Projeto separado do "Hollywood Bomb" (Arduino). O app está sendo refeito: não 
 - `android-app/` — app Android (Kotlin, WebView) que carrega cópias das páginas em `android-app/app/src/main/assets/www`, servidas como `https://airsoft.local`.
   - Sincronizar as páginas: `node scripts/sync-android-assets.cjs` (`--check` só confere).
   - Compilar: `cd android-app; .\gradlew.bat assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`.
-- `supabase/` — migrations (projeto Supabase `qmkkkmmglldodviufdug`). Aplicadas até a 020 (020 = excluir a própria conta).
+- `supabase/` — migrations (projeto Supabase `qmkkkmmglldodviufdug`). Aplicadas até a 021 (020 = excluir a própria conta; 021 = assinatura Google Play). Edge Function `verify-play-purchase` (confere compras na API do Google; segredo `GOOGLE_SERVICE_ACCOUNT_JSON`).
 - `tests/` — testes node (`*.test.cjs`), Playwright (`*-ui.cjs`) e banco com PGlite (`*-db.cjs`).
 - Revisão completa de dezembro/2026: `REVISAO-2026-12.md`.
 - Google Play: guia em `play-store/LEIA-ME.md`. Build `release` = versão da loja (sem atualizador próprio); `debug` = APK de fora da loja, com atualizador (GitHub Releases + `outputs/app-update.json`, lançado por `scripts/lancar-versao.ps1`).

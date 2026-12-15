@@ -13,6 +13,7 @@ Pacote: `br.com.airsoftops` · Nome na loja: **Montanha Bomb System**
 | Política de privacidade | https://warm-hummingbird-8988f6.netlify.app/privacidade.html |
 | Excluir conta (no app e na web) | https://warm-hummingbird-8988f6.netlify.app/excluir-conta.html · no app: rodapé da tela inicial |
 | Ícone 512×512, imagem de destaque 1024×500 e 7 capturas de tela | `play-store/imagens/` |
+| Assinatura pela Google Play (app + servidor + banco) | ver seção 6 |
 
 ## Passo a passo
 
@@ -78,15 +79,36 @@ A cada nova versão para a loja, aumente a versão antes (o `scripts/lancar-vers
   - **Informações pessoais:** nome, e-mail, telefone (inscrição) → *coletados*, finalidade *Funcionalidade do app* e *Gerenciamento de conta*; não compartilhados com terceiros para outros fins.
   - **Localização:** precisa e aproximada → *coletada*, *Funcionalidade do app*; compartilhada com o organizador da partida (outros usuários do app).
   - **Fotos e vídeos:** não coletados (a câmera só lê QR; a imagem do campo é enviada pelo organizador → declare *Fotos* se o organizador enviar imagem do campo).
-  - **Informações financeiras:** histórico de pagamentos registrados manualmente pelo organizador/dono → *coletado*, *Gerenciamento de conta*.
+  - **Informações financeiras:** histórico de compras (assinatura pela Google Play) e pagamentos registrados pelo organizador/dono → *coletado*, *Funcionalidade do app* e *Gerenciamento de conta*. O app não vê dados de cartão.
   - Não há dados de saúde, contatos da agenda, SMS, arquivos, áudio ou histórico de navegação.
 - **Permissões sensíveis:** localização em **primeiro plano** apenas (não pede localização em segundo plano) — não exige declaração especial. Câmera não exige declaração.
 - **Serviço em primeiro plano / tela ligada:** o app só mantém a tela ligada enquanto está aberto (`FLAG_KEEP_SCREEN_ON`), sem serviço em segundo plano.
 
-### 6. Pagamentos — decisão pendente ⚠️
-Hoje, quando o teste gratuito de 7 dias acaba, o app mostra “assinatura de R$ 30/mês” e manda falar com o administrador para pagar por fora (Pix). **Na Google Play isso não é permitido:** acesso pago ao app precisa usar o **Google Play Billing** (a Play fica com 15% na assinatura). Opções:
-1. **Versão da loja gratuita por enquanto** (a mais rápida): o bloqueio de pagamento não aparece no app da loja; a cobrança fica para depois.
-2. **Integrar o Google Play Billing** (assinatura `montanha_monthly`, R$ 30/mês): exige produto no Play Console, código no app e validação no servidor. Ver `google-play/subscription-config.json`.
+### 6. Assinatura pela Google Play (Play Billing)
+Já está pronto no projeto:
+- **No app:** quando o teste de 7 dias acaba, a tela de assinatura mostra o preço vindo da Play, o botão **Assinar**, **Já assinei: restaurar compra** e o link **Gerenciar assinaturas na Google Play** (`outputs/subscription.js` + `AppBillingBridge.kt`, biblioteca Play Billing 8).
+- **No servidor:** a Edge Function `verify-play-purchase` (já publicada no Supabase) confere cada compra na API do Google, confirma (acknowledge) a compra e libera o acesso até a data de validade (migration 021, `play_until`). A compra fica presa à conta que comprou: o app envia à Play um código da conta (`obfuscatedAccountId`) e o servidor recusa compra de outra conta.
+- **Renovações:** toda vez que o app abre, ele manda as assinaturas do aparelho para o servidor conferir; a nova validade entra sozinha. Cancelou → vale até o fim do mês pago. O painel do dono mostra “Google Play até …”.
+- **No site (navegador):** a tela diz para assinar pelo app da Play e entrar com a mesma conta.
+
+O que você precisa fazer (nesta ordem):
+1. **Perfil de pagamentos:** Play Console → *Configurar* → *Perfil de pagamentos* (conta de comerciante, dados bancários para receber).
+2. **Enviar um pacote** (`.aab`) para o teste interno ou fechado. A Play só deixa criar assinaturas depois que recebe um pacote com a biblioteca de cobrança.
+3. **Criar a assinatura:** Play Console → *Monetizar com o Play* → *Produtos* → *Assinaturas* → *Criar assinatura*:
+   - ID do produto: **`montanha_monthly`** · Nome: *Montanha Bomb System mensal*
+   - Plano básico: ID **`monthly`**, *Renovação automática*, período **1 mês**, preço **R$ 30,00** (deixe a Play converter para outros países ou só disponibilize no Brasil) → **Ativar**.
+   - Os IDs precisam ser exatamente esses (estão no código).
+4. **Conta de serviço (para o servidor conferir as compras):**
+   - Google Cloud Console → crie um projeto novo (ou use um existente) → ative a **Google Play Android Developer API**.
+   - *IAM e administrador* → *Contas de serviço* → *Criar conta de serviço* (sem papéis) → *Chaves* → *Adicionar chave* → **JSON**. Guarde o arquivo; ele é secreto.
+   - ⚠️ Não mexa no OAuth “Cliente Web 1” (é o login com Google).
+   - Play Console → *Usuários e permissões* → *Convidar novos usuários* → e-mail da conta de serviço (termina em `iam.gserviceaccount.com`) → permissões do app: **Ver informações financeiras** e **Gerenciar pedidos e assinaturas**.
+5. **Colar a chave no Supabase:** painel do Supabase → *Edge Functions* → *Secrets* → novo segredo **`GOOGLE_SERVICE_ACCOUNT_JSON`** com o conteúdo inteiro do arquivo JSON. Depois apague o arquivo do Downloads (ou guarde num lugar seguro).
+   - A permissão da conta de serviço pode levar até 24–36 h para começar a valer na API do Google.
+6. **Testar sem pagar:** Play Console → *Configuração* → *Teste de licença* → adicione seu e-mail e o dos testadores. Para eles a compra é de teste (não cobra) e a renovação mensal acontece a cada 5 minutos. Instale o app pela faixa de teste (não pelo APK de fora) e teste: assinar, fechar e abrir (renovação), cancelar na Play, restaurar compra.
+7. Na *Segurança dos dados*, marque também **Informações financeiras → Histórico de compras** (*Funcionalidade do app*, *Gerenciamento de conta*).
+
+Limitação conhecida: o servidor ainda não recebe os avisos em tempo real da Play (RTDN). Um reembolso só tira o acesso quando a validade daquele mês terminar. Dá para adicionar depois com Pub/Sub.
 
 Cobranças de **taxa de evento** entre organizador e jogadores (Pix por fora, presencial) são pagamento de serviço físico e podem continuar.
 
