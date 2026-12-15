@@ -22,6 +22,16 @@ import java.net.URI
  * "instalar apps desta origem" para o Montanha Bomb System.
  */
 class AppUpdater(private val activity: Activity) {
+    companion object {
+        /** Apaga APKs já baixados de versões iguais ou anteriores à instalada (sobras de atualização). */
+        fun cleanup(context: android.content.Context) {
+            File(context.cacheDir, "updates").listFiles()?.forEach { file ->
+                val code = Regex("""montanha-(\d+)\.apk""").matchEntire(file.name)?.groupValues?.get(1)?.toIntOrNull()
+                if (code == null || code <= BuildConfig.VERSION_CODE) file.delete()
+            }
+        }
+    }
+
     private var downloadThread: Thread? = null
     private var readyApk: File? = null
     private var waitingInstallPermission = false

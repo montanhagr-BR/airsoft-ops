@@ -272,3 +272,7 @@ html body.controlPage .checkOption input[type="checkbox"] { background:var(--v2-
 html body.controlPage .checkOption input[type="checkbox"]:checked { background:var(--v2-orange)!important;border-color:var(--v2-orange)!important;box-shadow:none!important; }
 html body.controlPage .checkOption input[type="checkbox"]::before { border-color:#1a0d04!important; }
 
+
+/* Rodapé: privacidade e exclusão de conta (exigência da Play Store). */
+html body .footerLinks { margin-top:6px;font-size:13px; }
+html body .footerLinks a { color:var(--v2-muted)!important;text-decoration:underline; }

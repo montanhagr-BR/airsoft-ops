@@ -68,6 +68,7 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
     var loadError by remember { mutableStateOf<String?>(null) }
     var pageLoaded by remember { mutableStateOf(false) }
     val voiceBridge = remember { AppVoiceBridge(context) }
+    var billingBridge: AppBillingBridge? = null
     val webView = remember {
         WebView(context).apply {
             // Sem isto o AndroidView usa WRAP_CONTENT e, na WebView, 100vh/100dvh valem 0 px.
@@ -90,6 +91,7 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
             cookieManager.setAcceptThirdPartyCookies(this, true)
             addJavascriptInterface(AppSoundBridge(context), "AirsoftSound")
             addJavascriptInterface(voiceBridge, "AirsoftNativeVoice")
+            if (activity != null) addJavascriptInterface(AppBillingBridge(activity, this).also { billingBridge = it }, "AirsoftBilling")
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
                     pageLoaded = false

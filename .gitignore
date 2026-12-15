@@ -41,3 +41,8 @@ android-app/adb-devices.out
 
 # Rascunhos e capturas de conferência
 tmp/
+
+# Chave de envio da Play Store e senhas (NUNCA no Git)
+android-app/keystore.properties
+*.jks
+*.keystore

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excluir minha conta · Montanha Bomb System</title>
+  <link rel="stylesheet" href="pagina-simples.css?v=20261215-v1">
+  <script src="supabase-config.js?v=20261001-2"></script>
+  <script src="supabase.js?v=20261001-2"></script>
+  <script src="excluir-conta.js?v=20261215-v1" defer></script>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">‹ Voltar ao app</a></p>
+    <h1>Excluir minha conta</h1>
+    <p>Ao excluir sua conta no <strong>Montanha Bomb System</strong>, apagamos de forma definitiva:</p>
+    <ul>
+      <li>sua conta (nome, e-mail e login);</li>
+      <li>suas inscrições em eventos e seus contatos;</li>
+      <li>os aparelhos que você cadastrou nas salas;</li>
+      <li>os jogos e eventos que você organizou.</li>
+    </ul>
+    <p class="muted">Registros de pagamento podem ser mantidos sem identificar você, por obrigação contábil. A exclusão não pode ser desfeita.</p>
+  <p class="muted"><strong>Assinatura pela Google Play:</strong> excluir a conta não cancela a cobrança. Cancele antes em <a href="https://play.google.com/store/account/subscriptions?sku=montanha_monthly&amp;package=br.com.airsoftops">Google Play → Assinaturas</a>.</p>
+
+    <section id="semLogin" hidden>
+      <h2>Como excluir</h2>
+      <ol>
+        <li>Entre na sua conta no app ou no site.</li>
+        <li>Na tela inicial, toque em <strong>Excluir minha conta</strong> (no rodapé).</li>
+        <li>Digite <strong>EXCLUIR</strong> e confirme.</li>
+      </ol>
+      <p><a class="botao" href="index.html">Entrar na minha conta</a></p>
+      <p class="muted">Sem acesso à conta? Peça a exclusão pelo e-mail de contato do desenvolvedor exibido na página do app na Google Play, a partir do e-mail cadastrado.</p>
+    </section>
+
+    <section id="comLogin" hidden>
+      <h2>Confirmar exclusão</h2>
+      <p>Conta: <strong id="contaEmail"></strong></p>
+      <label for="confirmacao">Digite EXCLUIR para confirmar</label>
+      <input id="confirmacao" autocomplete="off" autocapitalize="characters" placeholder="EXCLUIR">
+      <button id="excluir" class="perigo" type="button" disabled>Excluir minha conta para sempre</button>
+    </section>
+
+    <p id="mensagem" role="status"></p>
+  </main>
+</body>
+</html>

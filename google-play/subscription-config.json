@@ -1,14 +1,14 @@
 {
   "packageName": "br.com.airsoftops",
   "productId": "montanha_monthly",
+  "verifyFunction": "verify-play-purchase",
   "basePlanId": "monthly",
   "billingPeriod": "P1M",
   "autoRenewing": true,
-  "status": "draft",
+  "status": "code_ready",
   "price": {
     "currency": "BRL",
     "monthlyAmount": 30
   },
-  "payingAudience": "all_users",
-  "adminEmail": "montanhagr@gmail.com"
+  "payingAudience": "all_users"
 }

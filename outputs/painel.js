@@ -64,6 +64,7 @@
   function accountStatus(u) {
     if (u.status === 'admin') return ['admin', 'Administrador'];
     if (u.status === 'courtesy') return ['courtesy', u.courtesy_forever ? 'Cortesia sem prazo' : 'Cortesia até ' + date(u.courtesy_until)];
+    if (u.status === 'play') return ['paid', 'Google Play até ' + date(u.play_until)];
     if (u.status === 'paid') return ['paid', 'Pago até ' + date(u.paid_until)];
     if (u.status === 'trial') return ['trial', 'Teste até ' + date(u.trial_expires_at)];
     return ['expired', u.paid_until ? 'Venceu em ' + date(u.paid_until) : 'Teste encerrado'];

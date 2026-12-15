@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -15,6 +17,8 @@ android {
         versionName = "1.0.0-beta.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // APK instalado por fora da loja: o app se atualiza sozinho (GitHub Releases).
+        buildConfigField("boolean", "SELF_UPDATE", "true")
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -29,14 +33,21 @@ android {
         }
         release {
             isMinifyEnabled = false
-            // Play uploads must use a private upload key, never the debug key.
-            val uploadStore = providers.environmentVariable("ANDROID_UPLOAD_KEYSTORE").orNull
+            // Versão da Play Store: a loja cuida das atualizações (política do Google Play).
+            buildConfigField("boolean", "SELF_UPDATE", "false")
+            // Chave privada de envio (upload key): android-app/keystore.properties (fora do Git),
+            // criado por scripts/criar-chave-play.ps1, ou as variáveis ANDROID_UPLOAD_*.
+            val props = Properties()
+            val propsFile = rootProject.file("keystore.properties")
+            if (propsFile.exists()) propsFile.inputStream().use { props.load(it) }
+            fun secret(key: String, env: String) = props.getProperty(key) ?: providers.environmentVariable(env).orNull
+            val uploadStore = secret("storeFile", "ANDROID_UPLOAD_KEYSTORE")
             if (uploadStore != null) {
                 signingConfig = signingConfigs.create("playUpload") {
-                    storeFile = file(uploadStore)
-                    storePassword = providers.environmentVariable("ANDROID_UPLOAD_STORE_PASSWORD").get()
-                    keyAlias = providers.environmentVariable("ANDROID_UPLOAD_KEY_ALIAS").get()
-                    keyPassword = providers.environmentVariable("ANDROID_UPLOAD_KEY_PASSWORD").get()
+                    storeFile = rootProject.file(uploadStore)
+                    storePassword = secret("storePassword", "ANDROID_UPLOAD_STORE_PASSWORD")
+                    keyAlias = secret("keyAlias", "ANDROID_UPLOAD_KEY_ALIAS")
+                    keyPassword = secret("keyPassword", "ANDROID_UPLOAD_KEY_PASSWORD")
                 }
             }
             proguardFiles(
@@ -63,6 +74,7 @@ dependencies {
     androidTestImplementation(composeBom)
 
     implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("com.android.billingclient:billing-ktx:8.0.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("androidx.compose.ui:ui")
