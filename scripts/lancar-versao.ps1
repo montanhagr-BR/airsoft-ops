@@ -1,4 +1,4 @@
-# Lança uma versão nova do app Android:
+﻿# Lança uma versão nova do app Android:
 #   1. aumenta versionCode e versionName em android-app/app/build.gradle.kts
 #   2. sincroniza as telas e compila o APK
 #   3. publica o APK numa Release do GitHub (montanhagr-BR/airsoft-ops)
