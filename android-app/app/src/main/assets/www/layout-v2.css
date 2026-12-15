@@ -266,3 +266,9 @@ html body.controlPage .timeChip { min-height:36px!important;padding:6px 12px!imp
 html body.controlPage .timeChip.active { border-color:var(--v2-orange)!important;background:color-mix(in srgb,var(--v2-orange) 16%,transparent)!important;color:var(--v2-orange)!important; }
 html body.controlPage .timeChip:focus-visible { outline:2px solid var(--v2-orange);outline-offset:2px; }
 html body.controlPage .timeUnitSolo { max-width:220px; }
+
+/* Quadrados de marcar do Controle: o tema pintava o marcado de escuro e o "✓" sumia. */
+html body.controlPage .checkOption input[type="checkbox"] { background:var(--v2-surface)!important;border:2px solid var(--v2-line2)!important;border-radius:6px!important; }
+html body.controlPage .checkOption input[type="checkbox"]:checked { background:var(--v2-orange)!important;border-color:var(--v2-orange)!important;box-shadow:none!important; }
+html body.controlPage .checkOption input[type="checkbox"]::before { border-color:#1a0d04!important; }
+

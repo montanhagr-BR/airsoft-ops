@@ -70,6 +70,11 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
     val voiceBridge = remember { AppVoiceBridge(context) }
     val webView = remember {
         WebView(context).apply {
+            // Sem isto o AndroidView usa WRAP_CONTENT e, na WebView, 100vh/100dvh valem 0 px.
+            layoutParams = android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT
+            )
             WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
             isFocusable = true
             isFocusableInTouchMode = true

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Airsoft Ops - Bomba</title>
-  <link rel="stylesheet" href="airsoft-cloud.css?v=20261005-paridade">
+  <link rel="stylesheet" href="airsoft-cloud.css?v=20261215-v8">
   <script src="supabase-config.js?v=20260930-1"></script>
   <script src="supabase.js?v=20260930-1"></script>
   <script src="airsoft-shared.js?v=20261209-senhas"></script>
@@ -143,6 +143,17 @@
       }
       html.mobileApp .popup h2,
       html.mobileApp .deviceSetup h2 { font-size:22px !important; }
+    }
+    /* Com a barra da sala no topo, a janela de cadastro começa abaixo dela (antes ficava coberta). */
+    html.cloudActive .deviceSetupLayer {
+      padding-top:calc(var(--cloud-header-height, 64px) + 12px) !important;
+      padding-bottom:12px !important;
+      place-items:start center !important;
+    }
+    html.cloudActive .deviceSetup {
+      height:auto !important;
+      min-height:0 !important;
+      max-height:100% !important;
     }
   </style>
   <script>
