@@ -8,9 +8,10 @@ Projeto separado do "Hollywood Bomb" (Arduino). O app está sendo refeito: não 
 - `android-app/` — app Android (Kotlin, WebView) que carrega cópias das páginas em `android-app/app/src/main/assets/www`, servidas como `https://airsoft.local`.
   - Sincronizar as páginas: `node scripts/sync-android-assets.cjs` (`--check` só confere).
   - Compilar: `cd android-app; .\gradlew.bat assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`.
-- `supabase/` — migrations (projeto Supabase `qmkkkmmglldodviufdug`). Aplicadas até a 019.
+- `supabase/` — migrations (projeto Supabase `qmkkkmmglldodviufdug`). Aplicadas até a 020 (020 = excluir a própria conta).
 - `tests/` — testes node (`*.test.cjs`), Playwright (`*-ui.cjs`) e banco com PGlite (`*-db.cjs`).
 - Revisão completa de dezembro/2026: `REVISAO-2026-12.md`.
+- Google Play: guia em `play-store/LEIA-ME.md`. Build `release` = versão da loja (sem atualizador próprio); `debug` = APK de fora da loja, com atualizador (GitHub Releases + `outputs/app-update.json`, lançado por `scripts/lancar-versao.ps1`).
 
 ## Arquitetura (resumo)
 - Estado compartilhado via `AirsoftBus` (localStorage + BroadcastChannel) e `outputs/airsoft-cloud.js` (Supabase realtime). O Controle é a autoridade; jogadores enviam `game_events` com deltas (`changes`), filtrados por `PLAYER_FIELDS` e só de jogador aprovado.

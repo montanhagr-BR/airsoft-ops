@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
     private var lastUpdateCheck = 0L
 
     private fun checkUpdates() {
-        if (updateCheckStarted || isFinishing || isDestroyed) return
+        if (!BuildConfig.SELF_UPDATE || updateCheckStarted || isFinishing || isDestroyed) return
         updateCheckStarted = true
         lastUpdateCheck = System.currentTimeMillis()
         Thread({

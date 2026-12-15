@@ -7,7 +7,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const source = path.join(root, 'outputs');
 const target = path.join(root, 'android-app/app/src/main/assets/www');
-const pages = ['index.html', 'controle.html', 'bomba.html', 'jogador.html', 'admin.html', 'painel.html'];
+const pages = ['index.html', 'controle.html', 'bomba.html', 'jogador.html', 'admin.html', 'painel.html', 'privacidade.html', 'excluir-conta.html'];
 // Environment-specific files are kept per platform and never overwritten.
 const keepTarget = new Set(['maps-config.js', 'supabase-config.js']);
 

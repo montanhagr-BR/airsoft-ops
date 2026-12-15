@@ -1,0 +1,19 @@
+/* Páginas de texto (privacidade, excluir conta), no visual do app. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #090704; color: #ead9b6; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { color: #ef6817; font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 8px; }
+a { color: #ef6817; }
+.muted { color: #ae9d7d; font-size: 14px; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+label { display: block; margin: 16px 0 6px; color: #ae9d7d; font-size: 14px; }
+input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #3a3122; border-radius: 10px; background: #12100b; color: #ead9b6; font: inherit; text-transform: uppercase; }
+button, .botao { display: inline-block; min-height: 48px; margin-top: 14px; padding: 12px 18px; border-radius: 12px; font: 600 16px/1.4 inherit; text-decoration: none; cursor: pointer; }
+.botao { background: #ef6817; color: #1a0d04; }
+button.perigo { width: 100%; border: 1px solid #6b2d22; background: #5a1e13; color: #ffb4a6; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+#mensagem.erro { color: #ffb4a6; }
+#mensagem.ok { color: #9fd38a; }
