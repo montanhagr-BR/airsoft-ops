@@ -4,7 +4,7 @@ import java.net.URI
 import java.net.HttpURLConnection
 import org.json.JSONObject
 
-data class AppUpdate(val versionCode: Int, val versionName: String, val apkUrl: String) {
+data class AppUpdate(val versionCode: Int, val versionName: String, val apkUrl: String, val notes: String = "") {
     fun isAvailable(installedCode: Int): Boolean {
         val uri = runCatching { URI(apkUrl) }.getOrNull() ?: return false
         return versionCode > installedCode && versionName.length in 1..60 &&
@@ -40,7 +40,8 @@ object AppUpdateService {
             val json = JSONObject(String(bytes, Charsets.UTF_8))
             if (json.getString("applicationId") != "br.com.airsoftops") return@runCatching null
             AppUpdate(json.getInt("versionCode"), json.getString("versionName"),
-                json.getString("apkUrl")).takeIf { it.isAvailable(installedCode) }
+                json.getString("apkUrl"), json.optString("notes", "").take(400))
+                .takeIf { it.isAvailable(installedCode) }
         } finally {
             connection.disconnect()
         }

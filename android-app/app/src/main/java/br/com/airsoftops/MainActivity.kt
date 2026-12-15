@@ -21,14 +21,19 @@ class MainActivity : ComponentActivity() {
     private var activityResumed = false
     private var updateDialog: AlertDialog? = null
 
+    private val updater by lazy { AppUpdater(this) }
+    private var lastUpdateCheck = 0L
+
     private fun checkUpdates() {
         if (updateCheckStarted || isFinishing || isDestroyed) return
         updateCheckStarted = true
+        lastUpdateCheck = System.currentTimeMillis()
         Thread({
             val update = AppUpdateService.fetch(BuildConfig.VERSION_CODE)
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) {
                     pendingUpdate = update
+                    updateCheckStarted = false
                     showUpdateIfReady()
                 }
             }
@@ -39,13 +44,11 @@ class MainActivity : ComponentActivity() {
         if (!activityResumed || isFinishing || isDestroyed) return
         val update = pendingUpdate ?: return
         pendingUpdate = null
+        val notes = if (update.notes.isNotBlank()) "\n\nNovidades: ${update.notes}" else ""
         updateDialog = AlertDialog.Builder(this)
             .setTitle("Atualização disponível")
-            .setMessage("A versão ${update.versionName} está disponível. Baixe o APK e confirme a atualização no Android para receber as melhorias.")
-            .setPositiveButton("Baixar atualização") { _, _ ->
-                runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(update.apkUrl))) }
-                    .onFailure { android.widget.Toast.makeText(this, "Não foi possível abrir o download. Tente novamente ao abrir o app.", android.widget.Toast.LENGTH_LONG).show() }
-            }
+            .setMessage("A versão ${update.versionName} está disponível. O app baixa a atualização e o Android pede para você confirmar a instalação.$notes")
+            .setPositiveButton("Atualizar agora") { _, _ -> updater.start(update) }
             .setNegativeButton("Agora não", null)
             .show()
     }
@@ -53,7 +56,10 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         activityResumed = true
+        updater.onResume()
         showUpdateIfReady()
+        // Volta ao app depois de um tempo: procura de novo (no máximo a cada 30 minutos).
+        if (lastUpdateCheck > 0 && System.currentTimeMillis() - lastUpdateCheck > 30 * 60 * 1000L) checkUpdates()
     }
 
     override fun onPause() {
