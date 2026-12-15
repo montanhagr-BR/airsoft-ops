@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
         setTurnScreenOn(true)
         enableEdgeToEdge()
         handleIntent(intent)
+        Thread({ AppUpdater.cleanup(applicationContext) }, "app-update-cleanup").start()
         prepareDeviceOnFirstOpen()
         setContent {
             AirsoftOpsTheme {
