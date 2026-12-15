@@ -15,3 +15,8 @@ html.mobileApp .phone { box-sizing:border-box; }
 html.mobileApp .tabs button { min-height:44px!important; }
 html.mobileApp .deviceSetupLayer, html.mobileApp .popupLayer { overflow:auto; }
 html.mobileApp .deviceSetup { overflow:auto; }
+
+/* Barra da sala (Painel / Fechar sala / Sair da sala): texto legível e no estilo novo. */
+html .cloudHeader nav { display:flex;gap:6px;align-items:center; }
+html .cloudHeader button { min-height:40px!important;padding:6px 12px!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;border-radius:10px!important;border:1px solid var(--v2-line2,#3a3122)!important;background:transparent!important;color:var(--v2-text,#ead9b6)!important;box-shadow:none!important; }
+html .cloudHeader button.danger { border-color:var(--v2-danger-line,#6b2d22)!important;color:var(--v2-danger,#ffb4a6)!important; }
