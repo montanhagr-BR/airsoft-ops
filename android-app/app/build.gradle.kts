@@ -11,8 +11,8 @@ android {
         applicationId = "br.com.airsoftops"
         minSdk = 26
         targetSdk = 37
-        versionCode = 45
-        versionName = "1.0.0-beta.8"
+        versionCode = 46
+        versionName = "1.0.0-beta.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
