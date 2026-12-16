@@ -8,12 +8,14 @@
   <script src="supabase-config.js?v=20260930-1"></script>
   <script src="supabase.js?v=20260930-1"></script>
   <script src="airsoft-shared.js?v=20261209-senhas"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script src="airsoft-qr.js?v=20261216-qr"></script>
   <script src="airsoft-audio.js?v=20261007-explosao"></script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="maps-config.js?v=20261210-esri"></script>
   <script src="airsoft-maps.js?v=20261210-esri"></script>
-  <script src="airsoft-cloud.js?v=20261209-senhas" defer></script>
+  <script src="airsoft-cloud.js?v=20261216-qr" defer></script>
   <style>
     * { box-sizing: border-box; }
     html { min-width: 0; overflow-x: hidden; }
@@ -217,7 +219,7 @@
       .bombOperationTimer { width: 100%; min-width: 0; }
     }
   </style>
-  <link rel="stylesheet" href="airsoft-theme.css?v=20260928-map-symbols-1">
+  <link rel="stylesheet" href="airsoft-theme.css?v=20261216-qr">
   <link rel="stylesheet" href="airsoft-brand.css?v=20260930-1">
   <script src="subscription.js?v=20261215-play" defer></script>
   <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
@@ -302,15 +304,8 @@
           <label class="checkOption"><input id="keepOrganizationsTogether" type="checkbox" checked><span>Manter jogadores da mesma agremiação juntos</span></label>
         </div>
         <div class="teamQr" style="max-width:320px; margin:0 auto">
-          <div class="qrMock" aria-label="QR da Sala de Jogo">
-            <span></span><span></span><span></span><i></i><span></span><i></i><span></span>
-            <span></span><i></i><span></span><i></i><i></i><span></span><i></i>
-            <span></span><span></span><span></span><i></i><span></span><span></span><span></span>
-            <i></i><span></span><i></i><span></span><i></i><span></span><i></i>
-            <span></span><i></i><span></span><i></i><span></span><i></i><span></span>
-            <i></i><span></span><i></i><span></span><i></i><span></span><span></span>
-            <span></span><i></i><span></span><span></span><i></i><span></span><i></i>
-          </div>
+          <img data-room-qr hidden alt="QR Code para entrar na sala" style="width:200px;max-width:100%;height:auto;background:#fff;border-radius:6px">
+          <strong data-room-code style="font-family:Consolas,monospace;font-size:1.4rem;letter-spacing:.2em">------</strong>
           <b>QR Code da Sala de Jogo</b>
           <span class="muted">Os jogadores escaneiam este QR ou usam o código da sala para entrar e enviar a ficha de cadastro.</span>
         </div>

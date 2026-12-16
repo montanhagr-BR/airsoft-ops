@@ -17,7 +17,6 @@ const AirsoftCloud = (() => {
   let heartbeat = null;
   let gate = null;
   let header = null;
-  let scannerStream = null;
   let leaving = false;
   let connecting = false;
   let memberBaseState = null;
@@ -544,44 +543,28 @@ const AirsoftCloud = (() => {
     } catch { return ''; }
   }
   function stopScanner() {
-    if (scannerStream) scannerStream.getTracks().forEach(track => track.stop());
-    scannerStream = null;
     if (gate) gate.querySelector('[data-cloud-scanner]').hidden = true;
   }
   async function startScanner() {
-    const scanner = gate.querySelector('[data-cloud-scanner]');
-    const video = gate.querySelector('video');
-    if (!('BarcodeDetector' in window)) {
-      setStatus('Leitor QR indisponível neste aparelho. Digite o código.', 'error');
-      return;
-    }
-    try {
-      scanner.hidden = false;
-      scannerStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' } }, audio:false });
-      video.srcObject = scannerStream;
-      await video.play();
-      const detector = new BarcodeDetector({ formats:['qr_code'] });
-      const readFrame = async () => {
-        if (!scannerStream) return;
-        try {
-          const codes = await detector.detect(video);
-          const code = codes.length ? parseCode(codes[0].rawValue) : '';
-          if (code) {
-            stopScanner();
-            gate.querySelector('[data-gate-code]').value = code;
-            await joinRoom(code);
-            return;
-          }
-        } catch { }
-        requestAnimationFrame(readFrame);
-      };
-      readFrame();
-    } catch {
-      stopScanner();
-      setStatus('Não foi possível abrir a câmera. Digite o código.', 'error');
-    }
+    if (!window.AirsoftQR) { setStatus('Leitor QR indisponível. Digite o código.', 'error'); return; }
+    const code = await AirsoftQR.scan({
+      title: 'Ler QR da sala',
+      hint: 'Aponte a câmera para o QR mostrado no Controle.',
+      accept: text => parseCode(text) || { error: 'Este QR não é de uma sala. Leia o QR do Controle.' }
+    });
+    if (!code) return;
+    gate.querySelector('[data-gate-code]').value = code;
+    await joinRoom(code);
   }
-  async function openApp() {
+  function renderRoomQr() {
+    const ready = Boolean(connection && role === 'controller' && window.AirsoftQR);
+    const src = ready ? AirsoftQR.dataUrl(qrPayload(connection.joinCode), 'QR para entrar na sala', connection.joinCode) : '';
+    document.querySelectorAll('[data-gate-qr],[data-room-qr]').forEach(img => {
+      img.hidden = !ready;
+      if (ready && img.getAttribute('src') !== src) img.src = src;
+    });
+    document.querySelectorAll('[data-room-code]').forEach(el => { el.textContent = connection ? connection.joinCode : '------'; });
+  }  async function openApp() {
     if (role === 'controller' && connection) {
       try { await subscribe(); }
       catch (error) { setStatus("Não foi possível carregar as inscrições: " + error.message, "error"); return; }
@@ -605,6 +588,7 @@ const AirsoftCloud = (() => {
   }
   function renderGate() {
     if (!gate) return;
+    renderRoomQr();
     const connected = Boolean(connection && user);
     gate.hidden = false;
     gate.querySelector('[data-account-start]').hidden = Boolean(user);
@@ -614,11 +598,7 @@ const AirsoftCloud = (() => {
     if (!connected) return;
     gate.querySelector('[data-gate-room]').textContent = connection.joinCode;
     gate.querySelector('[data-gate-operation]').textContent = connection.operationName || 'OPERAÇÃO';
-    const qr = gate.querySelector('[data-gate-qr]');
-    qr.hidden = role !== 'controller';
-    if (role === 'controller') {
-      qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=' + encodeURIComponent(qrPayload(connection.joinCode));
-    }
+    renderRoomQr();
     gate.querySelector('[data-gate-enter]').textContent = role === 'controller' ? 'Abrir controle' : 'Abrir terminal';
   }
   function mountGate() {
@@ -630,7 +610,7 @@ const AirsoftCloud = (() => {
       '<h1 data-controller-start>Criar sala</h1><div data-controller-start><p>Cadastre a operação antes de abrir o controle.</p><label class="cloudField">Nome da operação<input data-operation-name maxlength="60" placeholder="Ex.: Operação Montanha"></label><button data-gate-create type="button">Criar nova sala</button></div>' +
       '<h1 data-member-start>Entrar na sala</h1><div data-member-start><p>Digite o código fornecido pelo Controlador ou leia o QR Code.</p><div class="cloudCodeEntry"><input data-gate-code maxlength="6" inputmode="text" placeholder="CÓDIGO"><button data-gate-join type="button">Entrar</button></div><button class="secondary" data-gate-scan type="button">Ler QR Code</button></div>' +
       '<div data-connected-start hidden><p class="cloudReady">SALA PRONTA</p><h2 data-gate-operation>OPERAÇÃO</h2><strong data-gate-room>------</strong><img data-gate-qr alt="QR Code para entrar na sala"><button data-gate-enter type="button">Abrir</button><button class="secondary" data-gate-change type="button">Sair da sala</button></div>' +
-      '<div data-cloud-scanner hidden><video playsinline muted></video><button class="secondary" data-scan-close type="button">Fechar câmera</button></div>' +
+      '<div data-cloud-scanner hidden><button class="secondary" data-scan-close type="button">Fechar câmera</button></div>' +
       '<button class="secondary" data-gate-home type="button">Voltar ao painel principal</button>' +
       '<small data-gate-status>Conexão segura via Supabase</small></div>';
     document.body.appendChild(gate);
