@@ -12,7 +12,8 @@ async function close(frame){const button=frame.locator('#popupClose');if(await b
 async function waitState(fn){await page.waitForFunction(fn,null,{timeout:20000});}
 async function scenario(mode){await page.selectOption('#testMode',mode);await page.locator('#testPrepare').click();await page.waitForFunction(mode=>document.getElementById('testStatus').textContent.includes('Pronto')&&AirsoftBus.read().mode===mode,mode);await frames();}
 async function start(){await page.locator('#testStart').click();await waitState(()=>AirsoftBus.read().running);await close(c);}
-async function execute(){await close(p);await p.locator('#execute').click();}
+async function scanQr(){const overlay=p.locator('.airsoftQrScanner');try{await overlay.waitFor({timeout:4000});}catch{return;}const code=await a.locator('body').evaluate(()=>document.getElementById('stageQr').dataset.code);await overlay.locator('[data-qr-input]').fill(code);await overlay.locator('[data-qr-ok]').click();await overlay.waitFor({state:'detached'});}
+async function execute(){await close(p);await p.locator('#execute').click();await scanQr();}
 async function capture(name){await page.waitForTimeout(350);await page.screenshot({path:path.join(evidence,name+'.png'),fullPage:true});}
 async function assertSync(){const state=await page.evaluate(()=>AirsoftBus.read());for(const frame of [c,a,p])assert.equal(await frame.locator('body').evaluate(()=>AirsoftBus.read().mode),state.mode);}
 await frames();await start();await page.locator('#testGive').click();await close(c);await execute();await waitState(()=>AirsoftBus.read().pending?.type==='arm');await close(a);for(const digit of '4072')await a.locator('#keys button').filter({hasText:new RegExp('^'+digit+'$')}).click();await a.locator('#keys [data-act="ok"]').click();await waitState(()=>AirsoftBus.read().bombSeconds!=null);await close(a);assert.equal(await c.locator('#state').textContent(),'Armada');await assertSync();await capture('bomba-armada');

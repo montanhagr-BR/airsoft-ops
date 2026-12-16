@@ -53,7 +53,7 @@ window.ArtifactOS = (() => {
     ['osMinimize','osCloseWindow'].forEach(id=>$(id).onclick=()=>{if(state.dataStage==='locked')return;minimized=true;$('laptopScreen').classList.add('osMinimized');});
     $('osMaximize').onclick=()=>$('laptopScreen').classList.toggle('osMaximized');
     $('osStart').onclick=()=>{if(state.dataStage==='locked')return;$('osStartMenu').hidden=!$('osStartMenu').hidden;};
-    $('osConnect').onclick=()=>{$('osConnectionPanel').hidden=!$('osConnectionPanel').hidden;};
+    $('osConnect').onclick=()=>{$('osConnectionPanel').hidden=false;};
     $('osHideConnection').onclick=()=>$('osConnectionPanel').hidden=true;
     $('osCredentialPanel').addEventListener('submit',()=>{$('osCredentialHint').textContent='Validando credencial…';});
   }

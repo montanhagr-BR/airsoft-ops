@@ -77,7 +77,9 @@
     .squadList { display:grid; gap:7px; }
     .squadMember { border:1px solid #3e4933; background:#090c09; padding:9px; display:flex; justify-content:space-between; gap:8px; }
     body.locked .phone button:not(#popupClose), body.locked .phone select { pointer-events: none; filter: grayscale(1); opacity: .45; }
-  </style>
+    .resultCard { border-color: #d76b2a !important; background: rgba(215,107,42,.14) !important; }
+  .resultCard b { color: #ffb37a; font-size: 1.25em; }
+</style>
   <script>document.documentElement.classList.toggle('mobileApp', new URLSearchParams(location.search).has('android') || matchMedia('(max-width: 900px), (pointer: coarse)').matches);</script>
   <link id="legacyTheme" rel="stylesheet" href="airsoft-theme.css?v=20261216-qr">
   <script>if (document.documentElement.classList.contains('mobileApp')) document.getElementById('legacyTheme').disabled = true;</script>
@@ -180,6 +182,7 @@
     </div>
     <div class="module" id="terminal">
       <h2>Terminal operacional</h2>
+      <div class="stat resultCard" id="resultCard" hidden><span>Fim de jogo</span><b id="resultText">Partida encerrada</b></div>
       <div class="stat"><span id="artifactLabel">Estado da bomba</span><b id="bombState">Preparação</b></div>
       <div class="stat" id="dataStageCard" hidden><span>Etapa dos dados</span><b id="dataStageText">Travado</b></div>
       <div class="stat" id="nextStepCard" hidden><span>Próxima ação</span><b id="nextStepText">----</b></div>
@@ -572,6 +575,10 @@
       dataStageCard.querySelector('span').textContent = 'Etapa dos dados';
       nextStepCard.querySelector('span').textContent = 'Próxima ação';
     }
+    // Partida encerrada: mostra o resultado e trava as ações, em todos os modos.
+    resultCard.hidden = !s.finished;
+    resultText.textContent = s.winner || 'Partida encerrada';
+    if (s.finished && !nextStepCard.hidden) nextStepText.textContent = 'Encerrado';
     knownCode.textContent = AirsoftSecrets.display(ct ? s.ctKnownCode : s.terroristKnownCode, ct ? 'ct' : 'terrorist', value => { knownCode.textContent = value; });
     renderLocator(s);
     renderSquad(s);
@@ -582,7 +589,8 @@
     execute.className = ct ? 'primary big' : 'danger big';
     decodeHelp.textContent = protectionRole ? 'As bombas já estão armadas. Proteja os locais e impeça que o Time 1 conclua os desarmes.' : isLocatorMode(s) ? 'Este modo usa GPS do aparelho, sem senha para decodificar.' : isTerminalMode(s) ? (terminalDecodeAvailable(s) ? 'Decodifique a senha randômica antes de validar o domínio.' : 'A decodificação só aparece quando o terminal pedir revalidação randômica.') : 'Use se o Controlador não passou a senha manualmente.';
     requestDecode.textContent = isLocatorMode(s) ? 'Sem decodificação' : isTerminalMode(s) ? (terminalDecodeAvailable(s) ? 'Decodificar revalidação' : 'Sem decodificação') : 'Pedir decodificação';
-    requestDecode.disabled = protectionRole;
+    requestDecode.disabled = protectionRole || Boolean(s.finished);
+    execute.disabled = Boolean(s.finished);
     movementAlert.hidden = !s.locatorMovementDetected;
     movementAlertText.textContent = 'O ' + (s.locatorArtifactName || 'artefato') + ' foi deslocado aproximadamente ' + Math.round(Number(s.locatorMovementMeters || 0)) + ' m da posição inicial.';
     if (s.locatorMovementDetected && s.locatorMovementNoticeId > lastMovementNoticeId && localStorage.getItem(playerKey)) {
