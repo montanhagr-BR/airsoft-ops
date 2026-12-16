@@ -13,8 +13,8 @@ android {
         applicationId = "br.com.airsoftops"
         minSdk = 26
         targetSdk = 37
-        versionCode = 46
-        versionName = "1.0.0-beta.9"
+        versionCode = 47
+        versionName = "1.0.0-beta.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // APK instalado por fora da loja: o app se atualiza sozinho (GitHub Releases).
