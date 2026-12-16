@@ -92,6 +92,7 @@ fun PrototypeWebScreen(role: AppRole, onBack: () -> Unit) {
             addJavascriptInterface(AppSoundBridge(context), "AirsoftSound")
             addJavascriptInterface(voiceBridge, "AirsoftNativeVoice")
             if (activity != null) addJavascriptInterface(AppBillingBridge(activity, this).also { billingBridge = it }, "AirsoftBilling")
+            if (activity != null) addJavascriptInterface(AppScannerBridge(activity, this), "AirsoftScanner")
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
                     pageLoaded = false

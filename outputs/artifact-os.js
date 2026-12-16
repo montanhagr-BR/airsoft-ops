@@ -73,6 +73,7 @@ window.ArtifactOS = (() => {
     $('osSubmit').textContent=mail?'Enviar':view==='osDecrypt'?'Desbloquear':'→';
     $('osCredentialHint').textContent=keyboardEnabled?'':state.running?'Autorize esta ação pelo celular conectado.':'Aguardando início da operação.';
   }
+  let lastQrKey='';
   function render(s,enabled,entry) {
     init();state=s;keyboardEnabled=enabled;
     if(s.mode!=='Roubo de dados') {qrAnchor.after($('stageQr'));titleAnchor.after($('qrTitle'));return;}
@@ -86,6 +87,9 @@ window.ArtifactOS = (() => {
       views.forEach(v=>$(v).classList.toggle('active',v===view));
       $('laptopScreen').classList.toggle('osMinimized',minimized);
     }
+    // Etapas que pedem o celular: abre o painel com o QR da etapa (uma vez por etapa) sem precisar achar o botão Conexão.
+    const qrKey=[s.resetId,s.qrStageNonce,stage,s.running].join(':');
+    if(qrKey!==lastQrKey){lastQrKey=qrKey;if(s.running&&!s.finished&&s.qrRequired!==false&&(stage==='decryptQr'||(stage==='locked'&&!s.pending)))$('osConnectionPanel').hidden=false;}
     $('laptopName').textContent=titles[view];
     $('osDeviceName').textContent=s.dataNotebookName||'NBK-17 Operações';
     $('laptopSignal').textContent=s.finished?'Sessão encerrada':s.running?'Conectado':'Aguardando';

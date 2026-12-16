@@ -8,12 +8,14 @@
   <script src="supabase-config.js?v=20260930-1"></script>
   <script src="supabase.js?v=20260930-1"></script>
   <script src="airsoft-shared.js?v=20261209-senhas"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script src="airsoft-qr.js?v=20261216-qr"></script>
   <script src="airsoft-audio.js?v=20261007-explosao"></script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="maps-config.js?v=20261210-esri"></script>
   <script src="airsoft-maps.js?v=20261210-esri"></script>
-  <script src="airsoft-cloud.js?v=20261209-senhas" defer></script>
+  <script src="airsoft-cloud.js?v=20261216-qr" defer></script>
   <style>
     * { box-sizing:border-box; }
     body { margin: 0; min-width:0; min-height: 100dvh; overflow-x:hidden; background: #050708; color: #e8f0ed; font-family: Segoe UI, Arial, sans-serif; display: grid; place-items: start center; padding: 8px; }
@@ -77,7 +79,7 @@
     body.locked .phone button:not(#popupClose), body.locked .phone select { pointer-events: none; filter: grayscale(1); opacity: .45; }
   </style>
   <script>document.documentElement.classList.toggle('mobileApp', new URLSearchParams(location.search).has('android') || matchMedia('(max-width: 900px), (pointer: coarse)').matches);</script>
-  <link id="legacyTheme" rel="stylesheet" href="airsoft-theme.css?v=20260928-map-symbols-1">
+  <link id="legacyTheme" rel="stylesheet" href="airsoft-theme.css?v=20261216-qr">
   <script>if (document.documentElement.classList.contains('mobileApp')) document.getElementById('legacyTheme').disabled = true;</script>
   <style id="android-webview-compat">
     html.mobileApp [hidden] { display:none !important; }
@@ -653,6 +655,7 @@
       st.qrDefuseAt = null;
     }
   }
+  const QR_FACTOR_WINDOW_MS = 15000;
   function scan(type, onReady) {
     if (!requireRegistered()) return;
     const s = AirsoftBus.read();
@@ -668,44 +671,43 @@
       if (typeof onReady === 'function') onReady(AirsoftBus.read());
       return;
     }
-    AirsoftBus.update(st => {
-      st.qrStageNonce = Number(st.qrStageNonce || 0) + 1;
-      st.qrStageName = [st.mode, st.dataStage || '', st.terminalValidationRequired ? 'revalidacao' : '', type].filter(Boolean).join('-');
-    });
-    showProgress('Validando QR', 2, () => {
-      let scanCount = 1;
-      let scanGoal = type === 'arm' ? AirsoftBus.read().armFactors : AirsoftBus.read().defuseFactors;
-      let scanReady = false;
-      let scanMessage = 'QR confirmado. A etapa foi liberada.';
-      AirsoftBus.update(st => {
-      const now = Date.now();
-      if (type === 'arm') {
-        if (st.armFactors <= 1 || !st.qrArmAt || now - st.qrArmAt > 3000) {
-          st.qrArm = 1;
-          st.qrArmAt = now;
-        } else {
-          st.qrArm = Math.min(st.armFactors, st.qrArm + 1);
-        }
-        scanCount = st.qrArm;
-        scanGoal = st.armFactors;
-      } else {
-        if (st.defuseFactors <= 1 || !st.qrDefuseAt || now - st.qrDefuseAt > 3000) {
-          st.qrDefuse = 1;
-          st.qrDefuseAt = now;
-        } else {
-          st.qrDefuse = Math.min(st.defuseFactors, st.qrDefuse + 1);
-        }
-        scanCount = st.qrDefuse;
-        scanGoal = st.defuseFactors;
+    if (!window.AirsoftQR) { showPopup('Leitor indisponível', 'Recarregue a página para ler o QR da etapa.', 'Bloqueado'); return; }
+    // O celular precisa ler o QR que o artefato mostra agora (o código muda quando a etapa termina).
+    AirsoftQR.scan({
+      title: 'Ler QR da etapa',
+      hint: 'Aponte a câmera para o QR na tela do artefato.',
+      accept: text => {
+        const code = AirsoftQR.parseStage(text);
+        if (!code) return { error: 'Este não é o QR da etapa. Leia o QR na tela do artefato.' };
+        const current = AirsoftBus.read();
+        if (!current.running || current.finished) return { error: 'A partida não está ativa.' };
+        return code === AirsoftQR.stageCode(current) ? code : { error: 'QR de outra etapa. Leia o QR que está na tela agora.' };
       }
-      scanReady = scanCount >= scanGoal;
-      st.phase = scanReady ? 'QR validado pelo jogador' : 'Aguardando segundo fator';
+    }).then(code => {
+      if (!code) return;
+      let scanCount = 1, scanGoal = 1, scanReady = false;
+      AirsoftBus.update(st => {
+        const now = Date.now();
+        st.qrStageName = [st.mode, st.dataStage || '', st.terminalValidationRequired ? 'revalidacao' : '', type].filter(Boolean).join('-');
+        if (type === 'arm') {
+          if (st.armFactors <= 1 || !st.qrArmAt || now - st.qrArmAt > QR_FACTOR_WINDOW_MS) { st.qrArm = 1; st.qrArmAt = now; }
+          else st.qrArm = Math.min(st.armFactors, st.qrArm + 1);
+          scanCount = st.qrArm; scanGoal = st.armFactors;
+        } else {
+          if (st.defuseFactors <= 1 || !st.qrDefuseAt || now - st.qrDefuseAt > QR_FACTOR_WINDOW_MS) { st.qrDefuse = 1; st.qrDefuseAt = now; }
+          else st.qrDefuse = Math.min(st.defuseFactors, st.qrDefuse + 1);
+          scanCount = st.qrDefuse; scanGoal = st.defuseFactors;
+        }
+        scanReady = scanCount >= scanGoal;
+        // Etapa validada: o artefato passa a mostrar um QR novo (foto antiga não serve mais).
+        if (scanReady) st.qrStageNonce = Number(st.qrStageNonce || 0) + 1;
+        st.phase = scanReady ? 'QR validado pelo jogador' : 'Aguardando segundo fator';
       });
       AirsoftBus.log(currentTeamName() + ' validou QR operacional.');
-      if (scanCount < scanGoal) scanMessage = 'Primeiro fator registrado. O segundo QR precisa ser validado em até 3 segundos.';
-      showPopup(scanCount >= scanGoal ? 'QR validado' : 'Primeiro fator', scanMessage, 'Presença');
+      const message = scanReady ? 'QR confirmado. A etapa foi liberada.'
+        : 'Fator ' + scanCount + ' de ' + scanGoal + ' registrado. Outro celular precisa ler o mesmo QR em até ' + (QR_FACTOR_WINDOW_MS / 1000) + ' segundos.';
+      showPopup(scanReady ? 'QR validado' : 'Fator registrado', message, 'Presença');
       if (scanReady && typeof onReady === 'function') onReady(AirsoftBus.read());
-      return false;
     });
   }
   function startDecode() {

@@ -8,8 +8,10 @@
   <script src="supabase-config.js?v=20260930-1"></script>
   <script src="supabase.js?v=20260930-1"></script>
   <script src="airsoft-shared.js?v=20261209-senhas"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script src="airsoft-qr.js?v=20261216-qr"></script>
   <script src="airsoft-audio.js?v=20261007-explosao"></script>
-  <script src="airsoft-cloud.js?v=20261209-senhas" defer></script>
+  <script src="airsoft-cloud.js?v=20261216-qr" defer></script>
   <style>
     body { margin: 0; min-height: 100vh; background: #050708; color: #e8f0ed; font-family: Segoe UI, Arial, sans-serif; }
     main { min-height: 100vh; display: grid; place-items: center; padding: 18px; box-sizing: border-box; background: radial-gradient(circle at 20% 0%, #12382a, transparent 28rem), linear-gradient(135deg, #050708, #111719); }
@@ -68,7 +70,7 @@
     }
   </style>
   <script>document.documentElement.classList.toggle('mobileApp', new URLSearchParams(location.search).has('android') || matchMedia('(max-width: 900px), (pointer: coarse)').matches);</script>
-  <link id="legacyTheme" rel="stylesheet" href="airsoft-theme.css?v=20260928-map-symbols-1">
+  <link id="legacyTheme" rel="stylesheet" href="airsoft-theme.css?v=20261216-qr">
   <style id="android-webview-compat">
     html.mobileApp [hidden] { display:none !important; }
     html.mobileApp body { overflow:hidden !important; }
@@ -178,7 +180,7 @@
   <link rel="stylesheet" href="artifact-data.css?v=20261013-os2">
   <link rel="stylesheet" href="artifact-terminal.css?v=20261013-1">
   <script src="artifact-terminal.js?v=20261013-1"></script>
-  <script src="artifact-os.js?v=20261013-keyboard3"></script>
+  <script src="artifact-os.js?v=20261216-qr"></script>
   <style id="physical-keyboard-feedback">
     body.bombMode .device .keypad:not(.locked) .display {
       display:grid !important; position:absolute; left:0; bottom:calc(100% + 4px);
@@ -903,9 +905,16 @@
     pending.textContent = canOperateDevice(s) && s.pending ? 'Solicitação: ' + s.pending.label : 'Solicitação: nenhuma neste aparelho';
     const qrEnabled = s.qrRequired !== false;
     const qrVariant = Math.abs(Number(s.qrStageNonce || 0)) % 6;
-    stageQr.className = 'qr qrVariant' + qrVariant + (qrEnabled ? '' : ' qrDisabled');
+    // QR real da etapa: o celular precisa ler este código (muda a cada etapa concluída e a cada partida).
+    const stageCode = qrEnabled && window.AirsoftQR && !isLocatorMode(s) ? AirsoftQR.stageCode(s) : '';
+    if (stageCode && stageQr.dataset.code !== stageCode) {
+      stageQr.style.setProperty('--qr-image', 'url("' + AirsoftQR.dataUrl(AirsoftQR.PREFIX + stageCode, 'QR da etapa', stageCode) + '")');
+      stageQr.dataset.code = stageCode;
+    }
+    stageQr.className = 'qr qrVariant' + qrVariant + (qrEnabled ? '' : ' qrDisabled') + (stageCode ? ' qrReal' : '');
+    stageQr.setAttribute('aria-label', stageCode ? 'QR da etapa, código ' + stageCode : 'QR desativado');
     stageQr.style.setProperty('--qr-cell', (16 + qrVariant * 2) + 'px');
-    qrTitle.textContent = qrEnabled ? 'QR • ETAPA ' + String(Number(s.qrStageNonce || 0) + 1).padStart(2, '0') : 'QR DESATIVADO';
+    qrTitle.textContent = stageCode ? 'CÓDIGO ' + stageCode : qrEnabled ? 'QR • ETAPA ' + String(Number(s.qrStageNonce || 0) + 1).padStart(2, '0') : 'QR DESATIVADO';
     qrArm.textContent = s.bombDeploymentMode === 'allArmed' && !isDataMode(s) && !isTerminalMode(s) && !isLocatorMode(s) ? 'Time 2: proteção ativa' : qrEnabled ? (isDataMode(s) ? 'QR invasor: ' : isTerminalMode(s) ? 'QR Time 2: ' : isLocatorMode(s) ? 'GPS Time 2: ' : 'QR arme: ') + s.qrArm + '/' + s.armFactors : 'QR invasor: dispensado';
     qrDefuse.textContent = qrEnabled ? (isDataMode(s) ? 'QR defesa: ' : isTerminalMode(s) ? 'QR Time 1: ' : isLocatorMode(s) ? 'GPS Time 1: ' : 'QR desarme: ') + s.qrDefuse + '/' + s.defuseFactors : 'QR defesa: dispensado';
     renderKeys(s);
