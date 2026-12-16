@@ -150,17 +150,19 @@
   <script src="subscription.js?v=20261215-play" defer></script>
   <link rel="stylesheet" href="app-layout.css?v=20261103-intuitive">
   <link rel="stylesheet" href="layout-v2.css?v=20261215-v8">
+  <link rel="stylesheet" href="jogador-v3.css?v=20261216-v3">
   <script src="app-layout.js?v=20261211-v6" defer></script>
 </head>
 <body class="playerPage">
 <section class="phone">
   <header>
-    <div><h1>Meu jogo</h1><p class="muted">Sua missão, seu time e suas ações</p></div>
+    <div class="pTitle"><span class="pKicker" id="headerMode">Preparação</span><h1>Meu jogo</h1><p class="muted">Sua missão, seu time e suas ações</p></div>
     <div>
       <span class="badge" id="roleBadge">Sem time</span>
       <select id="role" hidden><option value="ct">CT</option><option value="terrorist">Terrorista</option></select>
     </div>
   </header>
+  <div class="pLive" id="liveBar" data-state="idle" hidden><i aria-hidden="true"></i><b id="liveText">Aguardando início</b><span id="liveDetail"></span></div>
   <div class="setup" id="setup">
     <h2>Inscrição do jogador</h2>
     <p class="muted">Preencha sua inscrição e aguarde a aprovação do organizador. Se você já reservou sua vaga, seus dados serão usados aqui.</p>
@@ -176,28 +178,48 @@
   </nav>
   <main>
     <div class="module active" id="objectives">
-      <h2>Objetivos da missão</h2>
-      <div class="stat"><span>Ordem do controlador</span><p class="objectiveText" id="objectiveText">Aguardando instruções do Controlador.</p></div>
-      <div class="stat"><span>Modo atual</span><b id="objectiveMode">Preparação</b></div>
+      <section class="pModeCard">
+        <span class="pModeIcon" id="modeIcon" aria-hidden="true"></span>
+        <div><span>Modo de jogo</span><b id="objectiveMode">Preparação</b></div>
+      </section>
+      <div class="stat pOrder"><span>Ordem do Controlador</span><p class="objectiveText" id="objectiveText">Aguardando instruções do Controlador.</p></div>
+      <section class="pGuide">
+        <h2>Como jogar</h2>
+        <ol id="modeGuide"><li>Aguarde o Controlador iniciar a partida.</li></ol>
+      </section>
+      <button type="button" class="primary big" id="goAction">Ir para minha ação</button>
     </div>
     <div class="module" id="terminal">
-      <h2>Terminal operacional</h2>
       <div class="stat resultCard" id="resultCard" hidden><span>Fim de jogo</span><b id="resultText">Partida encerrada</b></div>
-      <div class="stat"><span id="artifactLabel">Estado da bomba</span><b id="bombState">Preparação</b></div>
-      <div class="stat" id="dataStageCard" hidden><span>Etapa dos dados</span><b id="dataStageText">Travado</b></div>
-      <div class="stat" id="nextStepCard" hidden><span>Próxima ação</span><b id="nextStepText">----</b></div>
-      <div class="stat" id="knownCodeCard"><span>Senha no celular</span><b id="knownCode">----</b></div>
-      <div class="stat" id="validatedCard"><span>Validação na bomba</span><b id="validated">Não</b></div>
-      <h2>Decodificação</h2>
-      <p class="muted" id="decodeHelp">Use se o Controlador não passou a senha manualmente.</p>
-      <button class="warn big" id="requestDecode">Pedir decodificação</button>
-      <h2 id="actionTitle">Desarme CT</h2>
-      <p class="muted" id="actionHelp">Ao pedir a ação, o sistema abre a validação de QR em popup. Depois siga a etapa no celular e no artefato.</p>
-      <button class="primary big" id="execute">Pedir ação</button>
+      <section class="pStatus">
+        <div class="stat pStatusMain"><span id="artifactLabel">Estado da bomba</span><b id="bombState">Preparação</b></div>
+        <div class="pStatusRow">
+          <div class="stat" id="dataStageCard" hidden><span>Etapa dos dados</span><b id="dataStageText">Travado</b></div>
+          <div class="stat" id="nextStepCard" hidden><span>Próxima ação</span><b id="nextStepText">----</b></div>
+        </div>
+      </section>
+      <section class="pAction">
+        <span class="pEyebrow">Sua ação agora</span>
+        <h2 id="actionTitle">Desarme CT</h2>
+        <p class="muted" id="actionHelp">Ao pedir a ação, o sistema abre a leitura do QR. Depois siga as instruções no celular e no artefato.</p>
+        <button class="primary big" id="execute">Pedir ação</button>
+      </section>
+      <div class="pPair">
+        <div class="stat pCode" id="knownCodeCard"><span>Sua senha</span><b id="knownCode">----</b></div>
+        <div class="stat pCheck" id="validatedCard"><span>Validado na bomba</span><b id="validated">Não</b></div>
+      </div>
+      <section class="pDecode">
+        <h2 id="decodeTitle">Não tem a senha?</h2>
+        <p class="muted" id="decodeHelp">Use se o Controlador não passou a senha manualmente.</p>
+        <button class="warn big" id="requestDecode">Pedir decodificação</button>
+      </section>
     </div>
     <div class="module" id="locator">
-      <h2>Localização</h2>
-      <p class="muted">Use quando o Controlador esconder um artefato físico no campo e liberar o sinal GPS.</p>
+      <div class="stat movementAlert" id="movementAlert" hidden>
+        <span>Alerta</span>
+        <b>Artefato deslocado</b>
+        <p class="muted" id="movementAlertText">O artefato foi deslocado da posição inicial.</p>
+      </div>
       <div class="stat locatorCard" id="locatorCard">
         <span>Localizador GPS</span>
         <div class="locatorArrow" id="locatorArrow">↑</div>
@@ -209,16 +231,11 @@
         </div>
         <p class="muted" id="locatorUpdated">Sem atualização do artefato.</p>
       </div>
-      <div class="stat movementAlert" id="movementAlert" hidden>
-        <span>Alerta operacional</span>
-        <b>Artefato encontrado</b>
-        <p class="muted" id="movementAlertText">O artefato foi deslocado da posição inicial.</p>
-      </div>
       <button class="blueBtn big" id="locatorRefresh">Ativar localizador</button>
+      <p class="muted pNote">Funciona quando o Controlador esconde um artefato no campo e libera o sinal GPS.</p>
     </div>
     <div class="module" id="squad">
-      <h2>Rastreio da equipe</h2>
-      <p class="muted" id="squadStatus">Aguardando rastreamento.</p>
+      <div class="pSectionHead"><h2>Minha equipe</h2><p class="muted" id="squadStatus">Aguardando rastreamento.</p></div>
       <div class="squadMap" id="squadMap"></div>
       <button type="button" id="squadFit" class="squadFit">Ver campo inteiro</button>
       <div class="squadList" id="squadList"></div>
@@ -530,12 +547,59 @@
     return palette[Math.abs(hash) % palette.length];
   }
   function escapeHtml(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  // Painel v3: modo no topo, faixa "ao vivo", guia do modo e troca automática para a ação quando a partida começa.
+  const MODE_ICONS = {
+    'Bomba clássica': '<circle cx="11" cy="14" r="7"/><path d="M15 8l2-2M17 6l1-2M17 6h2M17 6l2 1"/>',
+    'Roubo de dados': '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+    'Dominação de terminal': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    'Localização de artefato': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+  };
+  function modeGuideSteps(s) {
+    const ct = role.value === 'ct';
+    if (isLocatorMode(s)) return ['Abra a aba Localizar e permita o GPS do celular.', 'Siga a seta: a distância diminui conforme você se aproxima.', 'Quando aparecer “Encontrado”, você está no raio do artefato.', 'Se o artefato for movido, um alerta aparece na tela.'];
+    if (isTerminalMode(s)) return ['Vá até o terminal no campo.', 'Toque em “Capturar terminal” e leia o QR da tela do terminal.', 'Confirme OK no terminal e digite a senha de captura.', 'Segure o domínio. Se o terminal pedir revalidação, valide de novo dentro do prazo.'];
+    if (isDataMode(s)) return ct
+      ? ['Vá até o notebook no campo.', 'Toque no botão da etapa e leia o QR da tela do notebook.', 'Siga as instruções do notebook para bloquear o roubo dos dados.']
+      : ['Vá até o notebook no campo.', 'Toque no botão da etapa e leia o QR da tela do notebook.', 'Siga o notebook: senha, pasta, download, descriptografia e envio.', 'Cada etapa pede um novo QR.'];
+    if (!ct && s.bombDeploymentMode === 'allArmed') return ['As bombas já começam armadas.', 'Proteja os locais e impeça os desarmes do outro time.'];
+    return [
+      'Vá até a bomba no campo.',
+      'Toque em “Pedir ' + actionLabel(currentType(), s) + '” e leia o QR que aparece na bomba.',
+      'Digite a senha no teclado da bomba. Sem senha? Use “Pedir decodificação”.',
+      ct ? 'Desarme antes do tempo acabar.' : 'Depois de armar, defenda a bomba até explodir.'
+    ];
+  }
+  function goToActionTab(s) {
+    const tab = document.querySelector('[data-tab="' + (isLocatorMode(s) ? 'locator' : 'terminal') + '"]');
+    if (tab) tab.click();
+  }
+  let lastRunningSeen = null;
+  function renderPlayerFrame(s) {
+    const registered = Boolean(localStorage.getItem(playerKey));
+    headerMode.textContent = s.mode || 'Preparação';
+    liveBar.hidden = !registered;
+    const state = s.finished ? 'ended' : s.running ? 'live' : 'idle';
+    liveBar.dataset.state = state;
+    liveText.textContent = state === 'ended' ? 'Partida encerrada' : state === 'live' ? 'Partida em andamento' : 'Aguardando início';
+    liveDetail.textContent = state === 'ended' ? (s.winner || '') : state === 'live' ? (s.bombState || '') : 'O Controlador ainda não iniciou';
+    modeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (MODE_ICONS[s.mode] || MODE_ICONS['Bomba clássica']) + '</svg>';
+    const steps = modeGuideSteps(s);
+    const guideKey = steps.join('|');
+    if (modeGuide.dataset.key !== guideKey) { modeGuide.dataset.key = guideKey; modeGuide.innerHTML = steps.map(step => '<li>' + escapeHtml(step) + '</li>').join(''); }
+    goAction.textContent = isLocatorMode(s) ? 'Abrir o localizador' : 'Ir para minha ação';
+    goAction.hidden = !s.running;
+    // Quando a partida começa, leva o jogador direto para a ação.
+    if (registered && s.running && !s.finished && lastRunningSeen === false) goToActionTab(s);
+    if (registered) lastRunningSeen = Boolean(s.running && !s.finished);
+  }
   let lastBombActivationToken = localStorage.getItem('airsoft-bomb-activation-alert-v1') || '';
+  goAction.onclick = () => goToActionTab(AirsoftBus.read());
   function render(s) {
     actionHelp.textContent = s.qrRequired === false
       ? 'A validação por QR foi dispensada pelo Controlador. A ação seguirá diretamente para a próxima etapa.'
-      : 'Ao pedir a ação, o sistema abre a validação do QR desta etapa. Depois siga as instruções no celular e no artefato.';
+      : 'Toque no botão e leia o QR desta etapa. Depois siga as instruções no celular e no artefato.';
     applyRegistration();
+    renderPlayerFrame(s);
     const ct = role.value === 'ct';
     document.body.classList.toggle('dataMode', isDataMode(s));
     document.body.classList.toggle('terminalMode', isTerminalMode(s));
@@ -553,7 +617,7 @@
     dataStageCard.hidden = !isDataMode(s) && !isTerminalMode(s) && !isLocatorMode(s);
     nextStepCard.hidden = !isDataMode(s) && !isTerminalMode(s) && !isLocatorMode(s);
     knownCodeCard.hidden = isLocatorMode(s);
-    validatedCard.hidden = isLocatorMode(s);
+    validatedCard.hidden = isLocatorMode(s) || isDataMode(s) || isTerminalMode(s);
     if (isDataMode(s)) {
       const nextAction = dataActionFor(s);
       dataStageCard.querySelector('span').textContent = 'Etapa dos dados';
@@ -575,6 +639,9 @@
       dataStageCard.querySelector('span').textContent = 'Etapa dos dados';
       nextStepCard.querySelector('span').textContent = 'Próxima ação';
     }
+    // Sem repetição: a próxima ação já é o texto do botão, e a etapa some quando diz o mesmo que o estado.
+    if (isDataMode(s) || isTerminalMode(s)) nextStepCard.hidden = true;
+    if (!dataStageCard.hidden && dataStageText.textContent.trim().toLowerCase() === String(s.bombState || '').trim().toLowerCase()) dataStageCard.hidden = true;
     // Partida encerrada: mostra o resultado e trava as ações, em todos os modos.
     resultCard.hidden = !s.finished;
     resultText.textContent = s.winner || 'Partida encerrada';
@@ -584,19 +651,24 @@
     renderSquad(s);
     validated.textContent = ct ? (s.ctBombValidated ? 'Sim' : 'Não') : (s.terroristBombValidated ? 'Sim' : 'Não');
     const protectionRole = !ct && s.bombDeploymentMode === 'allArmed' && !isDataMode(s) && !isTerminalMode(s) && !isLocatorMode(s);
-    actionTitle.textContent = isDataMode(s) ? (ct ? 'Contramedidas CT' : 'Invasão Terrorista') : isTerminalMode(s) ? 'Dominação de Terminal' : isLocatorMode(s) ? 'Localização de Artefato' : protectionRole ? 'Proteção dos artefatos' : (ct ? 'Desarme CT' : 'Arme Terrorista');
+    actionTitle.textContent = isDataMode(s) ? (ct ? 'Proteger os dados' : 'Invadir o notebook') : isTerminalMode(s) ? 'Dominar o terminal' : isLocatorMode(s) ? 'Achar o artefato' : protectionRole ? 'Proteger as bombas' : (ct ? 'Desarmar a bomba' : 'Armar a bomba');
     execute.textContent = isDataMode(s) ? dataActionFor(s).title : isTerminalMode(s) ? terminalActionFor(s).title : isLocatorMode(s) ? 'Atualizar GPS' : protectionRole ? 'Proteger bombas' : 'Pedir ' + actionLabel(currentType(), s);
     execute.className = ct ? 'primary big' : 'danger big';
     decodeHelp.textContent = protectionRole ? 'As bombas já estão armadas. Proteja os locais e impeça que o Time 1 conclua os desarmes.' : isLocatorMode(s) ? 'Este modo usa GPS do aparelho, sem senha para decodificar.' : isTerminalMode(s) ? (terminalDecodeAvailable(s) ? 'Decodifique a senha randômica antes de validar o domínio.' : 'A decodificação só aparece quando o terminal pedir revalidação randômica.') : 'Use se o Controlador não passou a senha manualmente.';
     requestDecode.textContent = isLocatorMode(s) ? 'Sem decodificação' : isTerminalMode(s) ? (terminalDecodeAvailable(s) ? 'Decodificar revalidação' : 'Sem decodificação') : 'Pedir decodificação';
     requestDecode.disabled = protectionRole || Boolean(s.finished);
     execute.disabled = Boolean(s.finished);
+    execute.closest('.pAction').hidden = Boolean(s.finished);
+    // Decodificação só aparece quando serve para algo; na proteção, a explicação vai para a ação.
+    requestDecode.closest('.pDecode').hidden = protectionRole || isLocatorMode(s) || Boolean(s.finished) || (isTerminalMode(s) && !terminalDecodeAvailable(s));
+    decodeTitle.textContent = isTerminalMode(s) ? 'Senha de revalidação' : 'Não tem a senha?';
+    if (protectionRole) actionHelp.textContent = 'As bombas já estão armadas. Proteja os locais e impeça que o outro time conclua os desarmes.';
     movementAlert.hidden = !s.locatorMovementDetected;
     movementAlertText.textContent = 'O ' + (s.locatorArtifactName || 'artefato') + ' foi deslocado aproximadamente ' + Math.round(Number(s.locatorMovementMeters || 0)) + ' m da posição inicial.';
     if (s.locatorMovementDetected && s.locatorMovementNoticeId > lastMovementNoticeId && localStorage.getItem(playerKey)) {
       lastMovementNoticeId = s.locatorMovementNoticeId;
       localStorage.setItem('airsoft-locator-alert-v1', String(lastMovementNoticeId));
-      showPopup('Artefato encontrado', 'O artefato foi deslocado pela primeira vez. Consulte o Localizador para acompanhar sua posição.', 'Alerta GPS');
+      showPopup('Artefato deslocado', 'O artefato foi deslocado pela primeira vez. Consulte o Localizador para acompanhar sua posição.', 'Alerta GPS');
     }
     const bombActivationToken = String(s.resetId || 0) + ':' + String(s.bombActivationId || 0);
     if (s.bombActivationAlertEnabled !== false && s.bombActivationId > 0 && bombActivationToken !== lastBombActivationToken && localStorage.getItem(playerKey)) {
