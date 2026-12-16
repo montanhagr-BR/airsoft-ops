@@ -1,0 +1,106 @@
+/* Painel do jogador v3 (dez/2026): uma tela por pergunta.
+   Missão = "o que eu faço?", Ações = "o que eu faço agora?", Localizar, Equipe.
+   Só visual; carregar por último (depois de layout-v2.css). */
+body.playerPage {
+  --p-card:#14110c; --p-card2:#1b1710; --p-line:#2c2519; --p-text:#f0e3c6; --p-muted:#a8987a;
+  --p-accent:#ef6817; --p-accent-soft:rgba(239,104,23,.14); --p-green:#5fd49a; --p-red:#ff6b5a; --p-blue:#8fcfee;
+  --p-radius:16px;
+}
+
+/* ---------- Topo ---------- */
+html body.playerPage .phone > header { display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;padding:6px 4px 12px!important;border-bottom:0!important; }
+body.playerPage .pTitle { display:grid;gap:2px;min-width:0; }
+body.playerPage .pKicker { color:var(--p-accent);font:700 12px/1.2 Segoe UI,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+html body.playerPage .phone > header h1 { font:800 24px/1.15 Segoe UI,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--p-text)!important; }
+html body.playerPage #roleBadge { display:inline-flex;align-items:center;gap:6px;border:0!important;border-radius:999px!important;padding:7px 12px!important;background:var(--p-card2)!important;color:var(--p-muted)!important;font:700 12px/1 Segoe UI,Arial,sans-serif!important;text-transform:none!important;white-space:nowrap; }
+html body.playerPage #roleBadge::before { content:"";width:8px;height:8px;border-radius:50%;background:currentColor; }
+html body.playerPage #roleBadge.blue { background:rgba(143,207,238,.12)!important;color:var(--p-blue)!important; }
+html body.playerPage #roleBadge.amber { background:rgba(255,107,90,.12)!important;color:#ffab9d!important; }
+
+/* Faixa "ao vivo" */
+body.playerPage .pLive { display:flex;align-items:center;gap:8px;margin:0 4px 6px;padding:10px 14px;border-radius:999px;background:var(--p-card);color:var(--p-muted);font:500 13px/1.3 Segoe UI,Arial,sans-serif;min-width:0; }
+body.playerPage .pLive[hidden] { display:none!important; }
+body.playerPage .pLive i { flex:none;width:10px;height:10px;border-radius:50%;background:#6f6656; }
+body.playerPage .pLive b { color:var(--p-text);font-weight:700;white-space:nowrap; }
+body.playerPage .pLive span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0; }
+body.playerPage .pLive span:not(:empty)::before { content:"· ";color:#6f6656; }
+body.playerPage .pLive[data-state="live"] i { background:var(--p-green);box-shadow:0 0 0 0 rgba(95,212,154,.6);animation:pPulse 1.8s infinite; }
+body.playerPage .pLive[data-state="ended"] { background:var(--p-accent-soft); }
+body.playerPage .pLive[data-state="ended"] i { background:var(--p-accent); }
+@keyframes pPulse { 0% { box-shadow:0 0 0 0 rgba(95,212,154,.55); } 70% { box-shadow:0 0 0 9px rgba(95,212,154,0); } 100% { box-shadow:0 0 0 0 rgba(95,212,154,0); } }
+@media (prefers-reduced-motion:reduce) { body.playerPage .pLive i { animation:none!important; } }
+
+/* ---------- Telas ---------- */
+html body.playerPage .module { padding:10px 4px 24px!important;gap:12px!important; }
+html body.playerPage .module .stat { margin:0!important;border-radius:var(--p-radius)!important;background:var(--p-card)!important;padding:14px 16px!important;gap:4px!important; }
+html body.playerPage .module .stat > span { color:var(--p-muted)!important;font:600 12px/1.3 Segoe UI,Arial,sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase; }
+html body.playerPage .module .stat > b { font:800 22px/1.2 Segoe UI,Arial,sans-serif!important;color:var(--p-text);overflow-wrap:anywhere; }
+html body.playerPage .module h2 { margin:0!important;font:800 18px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--p-text)!important; }
+html body.playerPage .module .muted { color:var(--p-muted)!important;font-size:14px!important;line-height:1.5!important; }
+html body.playerPage .big { min-height:58px!important;border-radius:14px!important;font:800 17px/1.2 Segoe UI,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important; }
+html.mobileApp body.playerPage button.primary.big,html body.playerPage .primary.big { border:0!important;background:var(--p-accent)!important;color:#120a03!important; }
+html body.playerPage .danger.big { border:0!important;background:#e5533f!important;color:#160604!important; }
+html body.playerPage .big:disabled { opacity:.45!important;filter:grayscale(.6); }
+
+/* Missão */
+body.playerPage .pModeCard { display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--p-radius);background:linear-gradient(135deg,rgba(239,104,23,.18),rgba(239,104,23,.04));border:1px solid rgba(239,104,23,.28); }
+body.playerPage .pModeIcon { flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--p-accent);color:#120a03; }
+body.playerPage .pModeIcon svg { width:28px;height:28px; }
+body.playerPage .pModeCard div { display:grid;gap:2px;min-width:0; }
+body.playerPage .pModeCard span:not(.pModeIcon) { color:var(--p-muted);font:600 12px/1.3 Segoe UI,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase; }
+body.playerPage .pModeCard b { color:var(--p-text);font:800 21px/1.2 Segoe UI,Arial,sans-serif; }
+html body.playerPage .objectiveText { font-size:16px!important;line-height:1.5!important;color:var(--p-text)!important; }
+body.playerPage .pGuide { display:grid;gap:10px;padding:16px;border-radius:var(--p-radius);background:var(--p-card); }
+body.playerPage .pGuide ol { margin:0;padding:0;list-style:none;counter-reset:passo;display:grid;gap:10px; }
+body.playerPage .pGuide li { counter-increment:passo;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;color:var(--p-text);font-size:15px;line-height:1.45; }
+body.playerPage .pGuide li::before { content:counter(passo);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--p-card2);border:1px solid var(--p-line);color:var(--p-accent);font:800 13px/1 Segoe UI,Arial,sans-serif; }
+
+/* Ações: situação, ação principal, senha, decodificação */
+body.playerPage .pStatus { display:grid;gap:8px; }
+body.playerPage .pStatusRow { display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px; }
+body.playerPage .pStatusRow:not(:has(> :not([hidden]))) { display:none; }
+html body.playerPage .module .pStatusRow .stat > b { font-size:17px!important; }
+html body.playerPage .module .pStatusMain > b { font-size:26px!important; }
+body.playerPage .pAction { display:grid;gap:8px;padding:18px 16px 16px;border-radius:20px;background:var(--p-card2);border:1px solid var(--p-line);box-shadow:inset 3px 0 0 var(--p-accent); }
+body.playerPage .pAction[hidden] { display:none!important; }
+body.playerPage .pEyebrow { color:var(--p-accent);font:800 12px/1.2 Segoe UI,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase; }
+html body.playerPage .pAction h2 { font-size:21px!important; }
+html body.playerPage .pAction #execute { margin-top:6px; }
+body.playerPage .pPair { display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px; }
+body.playerPage .pPair:not(:has(> :not([hidden]))) { display:none; }
+html body.playerPage .module .pCode > b { font:800 28px/1.1 Consolas,"Roboto Mono",monospace!important;letter-spacing:.12em; }
+body.playerPage .pDecode { display:grid;gap:8px;padding:16px;border-radius:var(--p-radius);border:1px dashed var(--p-line);background:transparent; }
+body.playerPage .pDecode[hidden] { display:none!important; }
+html body.playerPage .pDecode h2 { font-size:16px!important; }
+html body.playerPage .pDecode .warn.big { min-height:50px!important;background:transparent!important;border:1px solid #7a5a1c!important;color:#f3c76a!important;font-size:16px!important; }
+html body.playerPage .module .resultCard { padding:20px 16px!important;border:1px solid rgba(239,104,23,.45)!important;background:linear-gradient(135deg,rgba(239,104,23,.26),rgba(239,104,23,.06))!important;text-align:center;justify-items:center; }
+html body.playerPage .module .resultCard > b { font-size:26px!important;color:#ffc193!important; }
+
+/* Localizar */
+html body.playerPage .module .locatorCard { justify-items:center;text-align:center;gap:10px!important;padding:20px 16px!important; }
+html body.playerPage .locatorArrow { width:150px;height:150px;font-size:64px;border:0;background:radial-gradient(circle,rgba(143,207,238,.16),rgba(143,207,238,.02) 70%);box-shadow:inset 0 0 0 2px rgba(143,207,238,.55);color:var(--p-blue); }
+html body.playerPage .module #locatorDistance { font:800 40px/1.05 Segoe UI,Arial,sans-serif!important;color:var(--p-text); }
+html body.playerPage .locatorMetrics div { border:0!important;border-radius:12px;background:var(--p-card2)!important; }
+html body.playerPage .module .movementAlert { border:1px solid rgba(243,199,106,.5)!important;background:rgba(243,199,106,.1)!important; }
+html body.playerPage .module .movementAlert > b { color:#f3c76a; }
+html body.playerPage .pNote { text-align:center;font-size:13px!important; }
+
+/* Equipe */
+body.playerPage .pSectionHead { display:grid;gap:4px; }
+html body.playerPage .squadMap { border:0!important;border-radius:var(--p-radius);overflow:hidden; }
+html body.playerPage .squadFit { margin:0!important;min-height:46px!important;border-radius:12px!important;border:1px solid var(--p-line)!important;background:var(--p-card)!important;color:var(--p-text)!important; }
+html body.playerPage .squadMember { border:0!important;border-radius:12px;background:var(--p-card)!important;padding:12px 14px!important;align-items:center; }
+html body.playerPage .squadMember span { color:var(--p-muted);font-size:13px; }
+
+/* Avisos (popup) */
+html body.playerPage .popup { border:1px solid var(--p-line)!important;border-radius:20px!important;background:#16120c!important;padding:20px!important;gap:12px!important; }
+html body.playerPage .popup strong { justify-self:start;display:inline-block!important;padding:4px 10px;border-radius:999px;background:var(--p-accent-soft);color:var(--p-accent)!important;font:800 11px/1.2 Segoe UI,Arial,sans-serif!important;letter-spacing:.08em; }
+html body.playerPage .popup h2 { font:800 21px/1.25 Segoe UI,Arial,sans-serif!important;text-transform:none!important;color:var(--p-text)!important; }
+html body.playerPage .popup p { color:#d8c9a8!important;font-size:15px!important;line-height:1.5!important; }
+html body.playerPage .popup button { min-height:50px!important;border-radius:14px!important;border:0!important;background:var(--p-accent)!important;color:#120a03!important;font-weight:800!important; }
+html body.playerPage .progressTrack { height:12px;border:0;border-radius:999px;background:var(--p-card2); }
+html body.playerPage .progressFill { border-radius:999px;background:var(--p-accent); }
+
+/* Inscrição */
+html body.playerPage .setup { gap:14px!important; }
+html body.playerPage .registrationState { border:0!important;border-radius:var(--p-radius)!important;background:var(--p-card)!important;padding:14px 16px!important; }
