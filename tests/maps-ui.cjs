@@ -118,7 +118,7 @@ async function run(browser,base,which){
 }
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({channel:'chrome',headless:true});
  try{for(const which of ['satelite','grade','esquematico'])await run(browser,base,which);}
  finally{await browser.close();server.close();}
  console.log('PASS: Leaflet com satélite Esri, sem chave e esquemático — campo, áreas, bases, bomba, imagem do campo, GPS, visão por time, sem redesenho e layout no celular.');
