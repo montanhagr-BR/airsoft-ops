@@ -12,7 +12,7 @@ Pacote: `br.com.airsoftops` · Nome na loja: **Montanha Bomb System**
 | Pacote da loja (`.aab`) assinado | `scripts/gerar-pacote-play.ps1` → `tmp/Montanha-Bomb-System-<versão>-play.aab` |
 | Política de privacidade | https://warm-hummingbird-8988f6.netlify.app/privacidade.html |
 | Excluir conta (no app e na web) | https://warm-hummingbird-8988f6.netlify.app/excluir-conta.html · no app: rodapé da tela inicial |
-| Ícone 512×512, imagem de destaque 1024×500 e 7 capturas de tela | `play-store/imagens/` |
+| Ícone 512×512, imagem de destaque 1024×500, 8 capturas com texto e artes para redes sociais | `play-store/imagens/` (textos em `play-store/DIVULGACAO.md`) |
 | Assinatura pela Google Play (app + servidor + banco) | ver seção 6 |
 
 ## Passo a passo
@@ -40,30 +40,8 @@ A cada nova versão para a loja, aumente a versão antes (o `scripts/lancar-vers
 
 ### 4. Página da loja (textos prontos)
 
-**Descrição curta (até 80 caracteres):**
-> Bomba, roubo de dados e dominação para airsoft, controlados pelo celular.
+Textos, ordem das imagens e plano de divulgação: **`play-store/DIVULGACAO.md`**. Imagens novas em `play-store/imagens/loja/` (8 capturas e o destaque).
 
-**Descrição completa:**
-> O Montanha Bomb System transforma celulares e tablets nos equipamentos da sua partida de airsoft.
->
-> MODOS DE JOGO
-> • Bomba clássica: arme e desarme bombas em sequência, com senha, contagem regressiva, alarme e explosão.
-> • Roubo de dados: invada o notebook, baixe, descriptografe e envie os arquivos antes do tempo acabar.
-> • Dominação de terminal: capture e segure o terminal pelo tempo definido, com revalidação.
-> • Localização de artefato: encontre o artefato escondido usando o GPS.
->
-> PARA O ORGANIZADOR
-> • Crie o evento, abra as inscrições antecipadas e compartilhe o link.
-> • Monte as forças (times), aprove os jogadores e cadastre os aparelhos da bomba pelo QR Code.
-> • Configure tempos com atalhos de um toque, senhas e penalidades.
-> • Acompanhe a partida e o mapa de satélite com a posição dos times em tempo real.
->
-> PARA O JOGADOR
-> • Entre no jogo com o código da sala, veja seu time e acompanhe os objetivos.
->
-> Feito para jogos presenciais de airsoft. Mantenha o app aberto durante a partida.
-
-**Recursos gráficos:** `play-store/imagens/icone-512.png`, `destaque-1024x500.png` e as 7 `tela-*.jpg` (capturas de celular).
 **Categoria:** Esportes (ou Ferramentas) · **E-mail de contato:** use um e-mail de suporte (ele fica público na loja).
 
 ### 5. Conteúdo do app (formulários do Play Console)
