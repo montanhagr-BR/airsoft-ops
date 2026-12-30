@@ -44,7 +44,7 @@
     $('chargeWho').textContent = who + ' · ' + money(amount) + ' · ' + description;
     $('chargeQr').innerHTML = AirsoftPix.qrSvg(code, 220); // SVG built locally from our own payload
     $('chargeCode').value = code;
-    const message = 'Olá! Segue o Pix de ' + money(amount) + ' referente a ' + description + ' (Montanha Bomb System).\n\nPix copia e cola:\n' + code;
+    const message = 'Olá! Segue o Pix de ' + money(amount) + ' referente a ' + description + ' (Airsoft Field Ops).\n\nPix copia e cola:\n' + code;
     const digits = String(phone || '').replace(/\D/g, '');
     $('whatsapp').hidden = !digits;
     if (digits) $('whatsapp').href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits) + '?text=' + encodeURIComponent(message);

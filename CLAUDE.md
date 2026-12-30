@@ -1,6 +1,7 @@
-# Airsoft Ops / Montanha Bomb System — contexto para o Claude Code
+# Airsoft Field Ops — contexto para o Claude Code
 
 Responder sempre em português do Brasil. Dono: Gabriel.
+Nome do app desde 30/12/2026: **Airsoft Field Ops** (na loja, "Airsoft Field Ops by Montanha"); antes era Montanha Bomb System / Airsoft Ops. Pacote `br.com.airsoftops`, repositório, site e ID da assinatura continuam os mesmos.
 Projeto separado do "Hollywood Bomb" (Arduino). O app está sendo refeito: não há usuários ativos, mudanças de banco/estrutura são permitidas.
 
 ## Estrutura

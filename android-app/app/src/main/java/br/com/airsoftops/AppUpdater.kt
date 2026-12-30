@@ -19,7 +19,7 @@ import java.net.URI
  * Baixa o APK novo dentro do próprio app e abre o instalador do Android.
  * O Android sempre pede a confirmação do usuário (não existe instalação silenciosa
  * para apps fora da Play Store); na primeira vez também pede para liberar
- * "instalar apps desta origem" para o Montanha Bomb System.
+ * "instalar apps desta origem" para o Airsoft Field Ops.
  */
 class AppUpdater(private val activity: Activity) {
     companion object {
@@ -88,7 +88,7 @@ class AppUpdater(private val activity: Activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
             AlertDialog.Builder(activity)
                 .setTitle("Permitir a atualização")
-                .setMessage("O Android vai abrir uma tela: ative \"Permitir desta fonte\" para o Montanha Bomb System e volte ao app. Isso só é pedido uma vez.")
+                .setMessage("O Android vai abrir uma tela: ative \"Permitir desta fonte\" para o Airsoft Field Ops e volte ao app. Isso só é pedido uma vez.")
                 .setPositiveButton("Abrir") { _, _ ->
                     waitingInstallPermission = true
                     activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,

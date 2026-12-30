@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
         }
         AlertDialog.Builder(this)
             .setTitle("Preparar aparelho para a partida")
-            .setMessage("A tela ficará ligada enquanto o Airsoft Ops estiver aberto. Localização permite o mapa e GPS; câmera permite ler QR codes. Depois você poderá revisar a economia de bateria para este app. O Android pede sua confirmação para essas autorizações.")
+            .setMessage("A tela ficará ligada enquanto o Airsoft Field Ops estiver aberto. Localização permite o mapa e GPS; câmera permite ler QR codes. Depois você poderá revisar a economia de bateria para este app. O Android pede sua confirmação para essas autorizações.")
             .setPositiveButton("Configurar") { _, _ ->
                 preferences.edit().putBoolean("setup-v1", true).apply()
                 val permissions = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,
@@ -128,7 +128,7 @@ class MainActivity : ComponentActivity() {
         }
         AlertDialog.Builder(this)
             .setTitle("Economia de bateria")
-            .setMessage("Nas configurações do Android, procure Airsoft Ops e permita uso sem restrições de bateria, se essa opção estiver disponível. Durante o jogo, mantenha o app aberto. Esta configuração não garante funcionamento após fechar o app ou bloquear manualmente a tela.")
+            .setMessage("Nas configurações do Android, procure Airsoft Field Ops e permita uso sem restrições de bateria, se essa opção estiver disponível. Durante o jogo, mantenha o app aberto. Esta configuração não garante funcionamento após fechar o app ou bloquear manualmente a tela.")
             .setPositiveButton("Abrir configurações") { _, _ ->
                 try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
                 catch (_: Exception) {

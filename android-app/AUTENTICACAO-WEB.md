@@ -1,4 +1,4 @@
-# Contas e autenticação — Airsoft Ops
+# Contas e autenticação — Airsoft Field Ops
 
 O portal usa Supabase Auth para contas, verificação de e-mail, senhas e sessões. Senhas são enviadas diretamente ao serviço pelo SDK e não são gravadas no armazenamento local do site.
 

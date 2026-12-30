@@ -825,7 +825,7 @@ function returnGoogleLoginToApp() {
   const box = document.createElement('section');
   box.className = 'portalBox';
   const title = document.createElement('h2');
-  title.textContent = 'Volte ao Montanha Bomb System';
+  title.textContent = 'Volte ao Airsoft Field Ops';
   const text = document.createElement('p');
   text.textContent = 'Para concluir o acesso, abra o aplicativo. Se ele não abrir automaticamente, toque abaixo.';
   const link = document.createElement('a');

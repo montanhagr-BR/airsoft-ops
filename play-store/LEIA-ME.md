@@ -1,6 +1,6 @@
-# Publicar o Montanha Bomb System na Google Play
+# Publicar o Airsoft Field Ops na Google Play
 
-Pacote: `br.com.airsoftops` · Nome na loja: **Montanha Bomb System**
+Pacote: `br.com.airsoftops` · Nome na loja: **Airsoft Field Ops by Montanha**
 
 ## O que já está pronto no projeto
 
@@ -35,7 +35,7 @@ Envie o `.aab` de `tmp/`. Na primeira vez, aceite a **Assinatura de apps do Goog
 A cada nova versão para a loja, aumente a versão antes (o `scripts/lancar-versao.ps1` já faz isso) — a Play recusa um `versionCode` já enviado.
 
 ### 3. Criar o app no Play Console
-- Nome: **Montanha Bomb System** · Idioma padrão: Português (Brasil)
+- Nome: **Airsoft Field Ops by Montanha** · Idioma padrão: Português (Brasil)
 - App ou jogo: **App** (é uma ferramenta para partidas presenciais) · Gratuito ou pago: **Gratuito**
 
 ### 4. Página da loja (textos prontos)
@@ -73,7 +73,7 @@ O que você precisa fazer (nesta ordem):
 1. **Perfil de pagamentos:** Play Console → *Configurar* → *Perfil de pagamentos* (conta de comerciante, dados bancários para receber).
 2. **Enviar um pacote** (`.aab`) para o teste interno ou fechado. A Play só deixa criar assinaturas depois que recebe um pacote com a biblioteca de cobrança.
 3. **Criar a assinatura:** Play Console → *Monetizar com o Play* → *Produtos* → *Assinaturas* → *Criar assinatura*:
-   - ID do produto: **`montanha_monthly`** · Nome: *Montanha Bomb System mensal*
+   - ID do produto: **`montanha_monthly`** · Nome: *Airsoft Field Ops mensal*
    - Plano básico: ID **`monthly`**, *Renovação automática*, período **1 mês**, preço **R$ 30,00** (deixe a Play converter para outros países ou só disponibilize no Brasil) → **Ativar**.
    - Os IDs precisam ser exatamente esses (estão no código).
 4. **Conta de serviço (para o servidor conferir as compras):**

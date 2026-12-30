@@ -9,7 +9,7 @@ def table(headers,rows): return {'kind':'table','headers':headers,'rows':rows}
 def image(file,caption,height=170): return {'kind':'image','file':file+'.png','caption':caption,'height':height}
 def note(text): return {'kind':'note','text':text}
 chapters=[
-{'id':'inicio','title':'Manual de uso do Montanha Bomb System','subtitle':'Controle, Artefato e Jogador nos modos Bomba, Captura de dados e Dominação','blocks':[
+{'id':'inicio','title':'Manual de uso do Airsoft Field Ops','subtitle':'Controle, Artefato e Jogador nos modos Bomba, Captura de dados e Dominação','blocks':[
 p('Este manual ensina a preparar uma operação, executar as ações no celular e confirmar cada etapa no artefato. Ele acompanha as interfaces revisadas em 13 de outubro de 2026. Leia primeiro a preparação e o papel de cada tela; depois siga o capítulo do modo escolhido.'),
 table(['Tela','Quem usa','Responsabilidade'],[['Controle','Organizador da partida','Configurar regras, organizar os times, aprovar aparelhos, iniciar e acompanhar o jogo.'],['Bomba ou Artefato','Operador no ponto da missão','Exibir a bomba, o notebook ou o terminal. Receber senhas e confirmar solicitações.'],['Jogador','Cada participante','Consultar a missão, obter credenciais e pedir as ações da sua equipe.']]),
 h('Escolha a forma de jogo'),table(['Modo no Controle','Missão do Time 1','Missão do Time 2'],[['Bomba clássica','Neutralizar as bombas ou resistir até o fim do tempo de jogo.','Armar e proteger a bomba até a contagem terminar.'],['Roubo de dados','Impedir o envio do pacote usando contramedidas.','Acessar, baixar, descriptografar e enviar o pacote.'],['Dominação de terminal','Capturar e manter o controle para acumular tempo.','Disputar o mesmo terminal e acumular tempo de domínio.']]),

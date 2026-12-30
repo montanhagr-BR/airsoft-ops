@@ -50,7 +50,7 @@ $tag = "v$Nome"
 $url = "https://github.com/montanhagr-BR/airsoft-ops/releases/download/$tag/$arquivo"
 
 if (-not $SemRelease) {
-  gh release create $tag $apk --repo montanhagr-BR/airsoft-ops --prerelease --title "Montanha Bomb System $Nome" --notes $Novidades
+  gh release create $tag $apk --repo montanhagr-BR/airsoft-ops --prerelease --title "Airsoft Field Ops $Nome" --notes $Novidades
   if ($LASTEXITCODE -ne 0) { throw 'Não consegui criar a Release no GitHub.' }
 }
 
