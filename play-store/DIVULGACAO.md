@@ -185,7 +185,9 @@ Só publique depoimentos que as pessoas realmente escreveram. Avaliação combin
 
 ## 7. Cuidados
 
-- **Libere os testadores:** o período grátis dura 7 dias e o teste do Google, 14. Quando cada testador criar a conta, abra o painel do dono, em "Assinantes do app", e use "Liberar cortesia" (o prazo já vem com 30 dias)., escreva "em breve". O selo oficial "Disponível no Google Play" só pode ser usado depois da publicação.
+- **Libere os testadores:** o período grátis dura 7 dias e o teste do Google, 14. Quando cada testador criar a conta, abra o painel do dono, em "Assinantes do app", e use "Liberar cortesia" (o prazo já vem com 30 dias).
+- Todos pagam depois dos 7 dias, inclusive quem só joga. Não escreva que o app é grátis para jogadores.
+- Enquanto o app não estiver na loja, escreva "em breve". O selo oficial "Disponível no Google Play" só pode ser usado depois da publicação.
 - Capa do Facebook: `capa-1640x624.jpg`.
 
 ## Refazer as artes
