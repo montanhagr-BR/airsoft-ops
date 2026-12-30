@@ -1,6 +1,6 @@
-# Airsoft Ops Android
+# Airsoft Field Ops Android
 
-Primeira base nativa do aplicativo comercial Airsoft Ops.
+Primeira base nativa do aplicativo comercial Airsoft Field Ops.
 
 ## O que já funciona
 

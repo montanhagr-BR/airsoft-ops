@@ -1,4 +1,4 @@
-# Supabase - Airsoft Ops
+# Supabase - Airsoft Field Ops
 
 ## 1. Criar o projeto
 

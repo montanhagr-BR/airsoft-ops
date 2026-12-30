@@ -1,4 +1,4 @@
-# Divulgação do Montanha Bomb System
+# Divulgação do Airsoft Field Ops
 
 Textos prontos para copiar. As artes estão em `play-store/imagens/loja` (Google Play) e `play-store/imagens/redes` (Instagram, WhatsApp, Facebook).
 
@@ -7,7 +7,7 @@ Textos prontos para copiar. As artes estão em `play-store/imagens/loja` (Google
 **Nome (até 30 caracteres)**
 
 ```
-Montanha Bomb System
+Airsoft Field Ops by Montanha
 ```
 
 **Descrição curta (até 80 caracteres)**
@@ -21,7 +21,7 @@ Bomba, invasão, domínio e GPS: seu celular vira a missão da partida de airsof
 ```
 O cronômetro está correndo. Um time corre para desarmar, o outro segura a posição, e a bomba no meio do campo é um celular.
 
-O Montanha Bomb System transforma celulares, tablets e notebooks nos objetivos da sua partida de airsoft. O organizador monta a missão, os times leem o QR Code no local e a partida acontece ao vivo na tela de todo mundo.
+O Airsoft Field Ops transforma celulares, tablets e notebooks nos objetivos da sua partida de airsoft. O organizador monta a missão, os times leem o QR Code no local e a partida acontece ao vivo na tela de todo mundo.
 
 QUATRO MODOS DE JOGO
 
@@ -80,7 +80,7 @@ As 8 capturas formam um panorama contínuo: a paisagem vai do pôr do sol à noi
 ```
 A bomba está armada. 💣
 
-O Montanha Bomb System transforma o celular no objetivo da sua partida de airsoft:
+O Airsoft Field Ops transforma o celular no objetivo da sua partida de airsoft:
 
 💣 Bomba clássica
 💻 Roubo de dados
@@ -93,7 +93,7 @@ Em breve no Android.
 
 👇 Qual modo o seu time joga primeiro? Marque a equipe.
 
-#airsoft #airsoftbrasil #airsoftbr #airsoftgame #milsim #milsimbrasil #montanhabombsystem
+#airsoft #airsoftbrasil #airsoftbr #airsoftgame #milsim #milsimbrasil #airsoftfieldops
 ```
 
 **Publicação 2, busca por testadores** (`post-testadores`)
@@ -101,7 +101,7 @@ Em breve no Android.
 ```
 PROCURAM-SE 12 OPERADORES 🎯
 
-Antes de abrir para todo mundo, precisamos de 12 jogadores para testar o Montanha Bomb System durante 14 dias.
+Antes de abrir para todo mundo, precisamos de 12 jogadores para testar o Airsoft Field Ops durante 14 dias.
 
 Você precisa de:
 ✅ Celular Android
@@ -111,7 +111,7 @@ Você precisa de:
 
 Comente EU VOU que a gente chama no direct.
 
-#airsoft #airsoftbrasil #betatester #montanhabombsystem
+#airsoft #airsoftbrasil #betatester #airsoftfieldops
 ```
 
 **Publicação 3, uma por modo** (`carrossel-2` a `carrossel-5`, um por dia)
@@ -146,7 +146,7 @@ Envie junto com `link-1200x630.jpg`.
 ```
 Fala, operadores! 💣
 
-Estou lançando o *Montanha Bomb System*, um app que transforma o celular em objetivo de partida de airsoft: bomba com senha e QR, roubo de dados, dominação de terminal e caça ao artefato por GPS.
+Estou lançando o *Airsoft Field Ops*, um app que transforma o celular em objetivo de partida de airsoft: bomba com senha e QR, roubo de dados, dominação de terminal e caça ao artefato por GPS.
 
 Procuro *12 jogadores com Android* para testar durante 14 dias, antes do lançamento na Google Play.
 
@@ -197,4 +197,5 @@ As artes são geradas a partir das telas reais do app, com jogadores fictícios.
 ```
 node play-store/fonte/capturar-telas.cjs
 node play-store/fonte/gerar-artes.cjs
+node play-store/fonte/gerar-marca.cjs   # só se mudar o logotipo
 ```

@@ -605,7 +605,7 @@ const AirsoftCloud = (() => {
     document.documentElement.classList.add('cloudLocked');
     gate = document.createElement('section');
     gate.className = 'cloudGate';
-    gate.innerHTML = '<div class="cloudGateBox"><div class="cloudGateBrand">AIRSOFT OPS</div>' +
+    gate.innerHTML = '<div class="cloudGateBox"><div class="cloudGateBrand">AIRSOFT FIELD OPS</div>' +
       '<div data-account-start><h1>Acesse sua conta</h1><p>Entre pelo painel para acessar Controle, Artefato ou Jogador com a mesma conta.</p></div>' +
       '<h1 data-controller-start>Criar sala</h1><div data-controller-start><p>Cadastre a operação antes de abrir o controle.</p><label class="cloudField">Nome da operação<input data-operation-name maxlength="60" placeholder="Ex.: Operação Montanha"></label><button data-gate-create type="button">Criar nova sala</button></div>' +
       '<h1 data-member-start>Entrar na sala</h1><div data-member-start><p>Digite o código fornecido pelo Controlador ou leia o QR Code.</p><div class="cloudCodeEntry"><input data-gate-code maxlength="6" inputmode="text" placeholder="CÓDIGO"><button data-gate-join type="button">Entrar</button></div><button class="secondary" data-gate-scan type="button">Ler QR Code</button></div>' +

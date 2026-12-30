@@ -1,8 +1,8 @@
-# Airsoft Ops - Manual do Beta Tester
+# Airsoft Field Ops - Manual do Beta Tester
 
 ## Visao geral
 
-Este pacote contem um prototipo HTML do sistema Airsoft Ops para jogos cenograficos de airsoft. Ele simula tres interfaces ao mesmo tempo:
+Este pacote contem um prototipo HTML do sistema Airsoft Field Ops para jogos cenograficos de airsoft. Ele simula tres interfaces ao mesmo tempo:
 
 - Controle do Controlador: configura o jogo, cadastra times, inicia, encerra e aplica comandos.
 - Bomba / Artefato: tela principal do tablet ou notebook cenografico.

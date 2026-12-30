@@ -4,7 +4,7 @@ enum class AppRole(val title: String, val description: String) {
     CONTROLLER("Controlador", "Configura e acompanha a operação"),
     ARTIFACT("Artefato", "Transforma este aparelho em uma bomba"),
     PLAYER("Jogador", "Recebe objetivos e interage com o artefato"),
-    PORTAL("Portal Web / Conta", "Acesse sua conta do Montanha Bomb System")
+    PORTAL("Portal Web / Conta", "Acesse sua conta do Airsoft Field Ops")
 }
 
 enum class Team(val title: String) {

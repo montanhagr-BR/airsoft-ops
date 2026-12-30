@@ -23,10 +23,10 @@ $p2 = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropService
 if ($p1 -ne $p2) { throw 'As senhas não conferem.' }
 if ($p1.Length -lt 8) { throw 'Use pelo menos 8 caracteres.' }
 $nome = Read-Host 'Seu nome (aparece só dentro do certificado)'
-if (-not $nome) { $nome = 'Montanha Bomb System' }
+if (-not $nome) { $nome = 'Airsoft Field Ops' }
 
 & $keytool -genkeypair -v -keystore $chave -alias upload -keyalg RSA -keysize 4096 -validity 10000 `
-  -storepass $p1 -keypass $p1 -dname "CN=$nome, O=Montanha Bomb System, C=BR"
+  -storepass $p1 -keypass $p1 -dname "CN=$nome, O=Airsoft Field Ops, C=BR"
 if ($LASTEXITCODE -ne 0) { throw 'O keytool falhou.' }
 
 $texto = "storeFile=upload-key.jks`nstorePassword=$p1`nkeyAlias=upload`nkeyPassword=$p1`n"

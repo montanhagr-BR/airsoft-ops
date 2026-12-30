@@ -50,7 +50,7 @@
   overlay.style.cssText='position:fixed;inset:0;z-index:99999;background:#100e0a;color:#f5e9ce;display:grid;place-items:center;padding:24px;overflow:auto';
   const box=document.createElement('div');box.style.cssText='max-width:440px;width:100%';
   const h=document.createElement('h1');h.textContent=access.play_until?'Sua assinatura terminou':'Seu teste gratuito terminou';box.append(h);
-  const p=document.createElement('p');p.textContent='Para continuar organizando jogos, assine o Montanha Bomb System. A assinatura é mensal e pode ser cancelada quando quiser na Google Play.';box.append(p);
+  const p=document.createElement('p');p.textContent='Para continuar organizando jogos, assine o Airsoft Field Ops. A assinatura é mensal e pode ser cancelada quando quiser na Google Play.';box.append(p);
   if(billing){
    buyButton=button(price?'Assinar por '+price+'/mês':'Carregando preço…',async()=>{
     say('Abrindo a Google Play…');billing.buy(await accountHash(session.user.id));
@@ -61,7 +61,7 @@
    manage.style.cssText='display:block;margin-top:16px;color:#e0a46b';box.append(manage);
    billing.loadProduct();
   }else{
-   const note=document.createElement('p');note.textContent='A assinatura é feita pelo app Montanha Bomb System, instalado pela Google Play. Depois de assinar lá, entre com esta mesma conta aqui.';box.append(note);
+   const note=document.createElement('p');note.textContent='A assinatura é feita pelo app Airsoft Field Ops, instalado pela Google Play. Depois de assinar lá, entre com esta mesma conta aqui.';box.append(note);
    box.append(button('Verificar de novo',()=>{checking=false;check();},true));
   }
   statusLine=document.createElement('p');statusLine.setAttribute('role','status');statusLine.style.cssText='min-height:1.4em;color:#e0a46b';box.append(statusLine);
