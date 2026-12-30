@@ -42,7 +42,7 @@ try {
 } finally { Pop-Location }
 
 $apkOrigem = Join-Path $raiz 'android-app/app/build/outputs/apk/debug/app-debug.apk'
-$arquivo = "Montanha-Bomb-System-$Nome.apk"
+$arquivo = "Airsoft-Field-Ops-$Nome.apk"
 $apk = Join-Path $raiz "tmp/$arquivo"
 New-Item -ItemType Directory -Force (Split-Path $apk) | Out-Null
 Copy-Item $apkOrigem $apk -Force
